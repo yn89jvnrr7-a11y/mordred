@@ -52,7 +52,7 @@ textarea { resize: vertical; } input:focus, select:focus, textarea:focus { outli
 #ordine .ora .volto { box-shadow: 0 0 0 4px var(--giallo); } #ordine .ora .rombo { background: var(--giallo); color: var(--su-giallo); } #ordine .mira .volto { box-shadow: 0 0 0 4px var(--male); }
 #ordine .fatto .volto, #ordine .fatto .rombo { opacity: .42; } #ordine .giu { filter: grayscale(1); opacity: .35; }
 .volto { position: relative; display: block; flex: none; width: 48px; height: 48px; background: var(--velo); } .volto img { width: 100%; height: 100%; object-fit: cover; } .volto i { position: absolute; inset: 0; display: grid; place-items: center; font: 700 22px/1 var(--nome); font-style: normal; color: var(--rosso); } .volto.voi i { color: var(--inchiostro); } .volto.grande { width: 84px; height: 84px; }
-.barra { display: block; height: 6px; background: var(--riga); } .barra i { display: block; height: 100%; background: var(--voi); transition: width .5s; } .nemici .barra i, #nemici .barra i { background: var(--male); } .barra.poca i { background: var(--male); } .nemici .barra.poca i, #nemici .barra.poca i { background: var(--male); }
+.barra { display: block; height: 6px; background: var(--riga); } .barra i { display: block; height: 100%; background: var(--voi); transition: width .5s; } .nemici .barra i { background: var(--male); } .barra.poca i { background: var(--male); }
 
 .campo { display: flex; flex-direction: column; padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); } .centro, .lati { display: contents; }
 .campo section { padding: 18px var(--g); } .campo section:empty { display: none; } #azione { padding-top: 0; display: grid; gap: 14px; } #esito { order: 1; } #nemici { order: 2; } #voi { order: 3; } #registro { order: 4; }
@@ -66,6 +66,10 @@ textarea { resize: vertical; } input:focus, select:focus, textarea:focus { outli
 .scelta { display: grid; gap: 14px; justify-items: start; } .scelta > .t { margin-bottom: -8px; } .scelta > .b, .scelta > .bersagli, .scelta > .spunte, .scelta > label { width: 100%; } .scelta > .b { min-height: 54px; font-size: 18px; } .scelta h3 { font-size: 21px; }
 .spunte { display: grid; gap: 2px; } .spunta { display: flex; gap: 12px; align-items: center; min-height: 46px; padding: 6px 0; } .spunta i { flex: none; width: 24px; height: 24px; border: 2px solid var(--inchiostro); display: grid; place-items: center; } .spunta[aria-checked=true] i { background: var(--giallo); border-color: var(--giallo); } .spunta[aria-checked=true] i::after { content: ""; width: 7px; height: 12px; margin-top: -3px; border: solid var(--su-giallo); border-width: 0 3px 3px 0; transform: rotate(45deg); } .spunta[aria-disabled=true] { opacity: .45; }
 .bersagli { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } .bers { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--riga); padding: 6px; } .bers span:last-child { display: grid; line-height: 1.25; overflow-wrap: anywhere; } .bers small { color: var(--tenue); } .bers[aria-checked=true] { border-color: var(--giallo); outline: 3px solid var(--giallo); }
+
+/* preparazione: contro chi, e con chi */
+.modi { display: grid; grid-template-columns: 1fr 1fr; } .modi .b { min-height: 50px; } .modi .b + .b { border-left: 0; } .modi .b:disabled { opacity: 1; } .modi .b:disabled:not(.pieno) { color: var(--tenue); }
+.squadre { border-top: 1.5px solid var(--riga); } .squadre li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1.5px solid var(--riga); } .squadre li > span:nth-child(2) { flex: 1; display: grid; line-height: 1.25; } .squadre small { color: var(--tenue); } .squadre select { width: auto; flex: 0 0 140px; } .squadre em { font-style: normal; color: var(--tenue); }
 
 /* il clash */
 #esito { display: grid; gap: 12px; } .campo #esito:empty { display: none; } .note > span, .mezzo small > span { display: block; } .duello { display: grid; gap: 8px; } .duello + .duello { border-top: 1.5px solid var(--riga); padding-top: 12px; }
@@ -230,7 +234,7 @@ const ARMI = {
     { id: 'mich1', nome: 'Michael: colpisci', rupt: [1, 1], x: ['A segno: 1 Rupture'] },
     { id: 'mich2', nome: 'Michael: lancia', rupt: [10, 20], lancia: 1, x: ['A segno: 10 Rupture, 20 con un direct hit', 'La spada si perde'] }] },
   camael: { nome: 'Camael, enveloping fire', costo: 4, x: 'Un raggio di fuoco, poi si distrugge.', mosse: [
-    { id: 'cama1', nome: 'Camael: raggio di fuoco', unColpo: 1, x: ['Dopo un colpo a segno si distrugge', 'Il Burn lo decide il master'] }] },
+    { id: 'cama1', nome: 'Camael: raggio di fuoco', unColpo: 1, x: ['Dopo un colpo a segno si distrugge', 'Il Burn non è scritto sulla scheda: si aggiunge a mano'] }] },
 };
 const LIBERO = { id: 'libero', nome: 'Attacco libero', costo: 0, base: 0, dado: 20, dadi: [{ t: 'atk' }], x: ['Racconti come attacchi: se va a segno, il tiro è il danno'] };
 
@@ -261,7 +265,12 @@ const Motore = (() => {
   };
 
   /* ── letture ── */
-  const vivo = u => !!u && u.pv > 0;
+  /* tra giocatori ognuno fa parte per sé (o per la sua squadra) e i nemici restano fuori; altrimenti giocatori contro nemici */
+  const pvp = () => S.modo === 'pvp';
+  const inCampo = u => !pvp() || (u.lato === 'voi' && !u.fuori);
+  const parte = u => u.lato === 'nemici' ? 'nemici' : !pvp() ? 'voi' : u.sq ? 'sq' + u.sq : u.id;
+  const contro = (a, b) => parte(a) !== parte(b);
+  const vivo = u => !!u && u.pv > 0 && inCampo(u);
   const tutti = () => Object.values(S.unita);
   const vivi = () => tutti().filter(vivo);
   const nomeSt = k => STATUS[k].b || STATUS[k].n;
@@ -316,15 +325,14 @@ const Motore = (() => {
   function onde() {
     if (!S.attacco) return [];
     const A = S.unita[S.attacco.da], l = [];
-    for (const u of vivi()) if (u.lato !== A.lato) for (const k of skillDi(u)) if (k.annulla && k.chiunque && !motivo(u, k, 'risposta')) l.push([u, k]);
+    for (const u of vivi()) if (contro(u, A)) for (const k of skillDi(u)) if (k.annulla && k.chiunque && !motivo(u, k, 'risposta')) l.push([u, k]);
     return l;
   }
+  /* '' se si combatte ancora, altrimenti la parte rimasta in piedi ('nessuno' se sono tutti a terra) */
   function vincitore() {
     if (S.fase !== 'gioco') return '';
-    const v = l => vivi().some(u => u.lato === l), c = l => tutti().some(u => u.lato === l);
-    if (c('nemici') && !v('nemici')) return 'voi';
-    if (c('voi') && !v('voi')) return 'nemici';
-    return '';
+    const tutte = new Set(tutti().filter(inCampo).map(parte)), vive = [...new Set(vivi().map(parte))];
+    return tutte.size < 2 || vive.length > 1 ? '' : vive[0] || 'nessuno';
   }
   function extraDi(u) {
     if (!vivo(u) || S.fase !== 'gioco') return [];
@@ -383,7 +391,7 @@ const Motore = (() => {
       if (o > p) scatta(u, k, p, o);
     }
     /* Enchain: gli status che Rhea infligge a un nemico arrivano anche a chi è incatenato */
-    if (n > 0 && da && da.sch === 'rhea' && da.lato !== u.lato && D.su !== 'io') for (const e of vivi()) if (e.enchain && e !== u && e.lato === u.lato) dai(e, k, n, q, null);
+    if (n > 0 && da && da.sch === 'rhea' && contro(da, u) && D.su !== 'io') for (const e of vivi()) if (e.enchain && e !== u && !contro(e, u)) dai(e, k, n, q, null);
   }
   /* soglie */
   function scatta(u, k, prima, ora) {
@@ -406,7 +414,7 @@ const Motore = (() => {
     if (conta(u, 'invincibile')) return 0;
     const p = u.pv; u.pv = Math.max(0, p - n);
     if (vivo(u)) { if (u.sch === 'alexei') dai(u, 'haste', 1); }
-    else { u.azioni = 0; nota(u, 'è a terra'); uccisi.push([da && da.lato !== u.lato ? da : null, u]); }
+    else { u.azioni = 0; nota(u, 'è a terra'); uccisi.push([da && contro(da, u) ? da : null, u]); }
     return p - u.pv;
   }
   /* ferisce e scrive il perché prima di un eventuale "è a terra" */
@@ -584,7 +592,7 @@ const Motore = (() => {
 
   /* ── skill senza dadi ── */
   function girata(u, e) {
-    const v = d(12), nem = vivi().filter(x => x.lato !== u.lato), ami = vivi().filter(x => x.lato === u.lato);
+    const v = d(12), nem = vivi().filter(x => contro(x, u)), ami = vivi().filter(x => !contro(x, u));
     e.dadi.push(['1d12', v]);
     if (v === 1) dai(u, 'insanity', 2);
     dai(u, 'funny', [0, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5][v]);
@@ -598,7 +606,7 @@ const Motore = (() => {
       if (v === 11) { x.dono = true; nota(x, 'sceglie: 10 PV o uno status in meno'); }
       if (v === 12) dai(x, 'invincibile', 1);
     }
-    if (v === 12) nota(u, 'JACKPOT! Il total nerf ai nemici lo applica il master');
+    if (v === 12) nota(u, `JACKPOT! Il total nerf ${haMaster() ? 'lo applica il master' : 'si decide insieme'}`);
     return v;
   }
   const SPECIALI = {
@@ -636,7 +644,8 @@ const Motore = (() => {
     u.ini = Math.max(0, r + piu); u.iniF = [r, piu]; u.sorte = d(1000);
     delete u.s.haste; delete u.s.bind;
   }
-  function riordina() { S.ordine = tutti().sort((a, b) => b.ini - a.ini || b.sorte - a.sorte).map(u => u.id); }
+  function rifaiOrdine() { S.ordine = tutti().filter(inCampo).map(u => u.id); }
+  function riordina() { S.ordine = tutti().filter(inCampo).sort((a, b) => b.ini - a.ini || b.sorte - a.sorte).map(u => u.id); }
   function apriTurno(e) {
     S.turno++; N = e.n;
     for (const u of vivi()) {
@@ -668,7 +677,9 @@ const Motore = (() => {
   const vuota = o => ({ id: 'u' + (++S.ui), chi: '', sch: '', umano: true, cyber: false, st: null, stMax: null, s: {}, t: [], azioni: 1, passato: false, ini: 0, sorte: 0, usate: {}, armi: [], ...o });
   function entraInCampo(u) {
     S.unita[u.id] = u;
-    if (S.fase === 'gioco') { iniziativa(u); riordina(); } else S.ordine = Object.keys(S.unita);
+    if (S.fase !== 'gioco') rifaiOrdine();
+    else if (pvp()) { u.fuori = true; u.dopo = true; scrivi({ k: 'nota', da: u.nome, l: u.lato, x: 'entra dal prossimo scontro' }); }
+    else { iniziativa(u); riordina(); }
     return u;
   }
   function unico(nome) {
@@ -682,12 +693,14 @@ const Motore = (() => {
       att: (x.att || []).slice(0, 8).map(q => ({ nome: String(q.nome || '').trim().slice(0, 40) || 'Attacco', base: intero(q.base, 0, 99, 0), dado: intero(q.dado, 2, 100, 6), colpi: intero(q.colpi, 1, 8, 1), costo: intero(q.costo, 0, 99, 0),
         tipo: ['atk', 'area', 'evade', 'block'].includes(q.tipo) ? q.tipo : 'atk', st: STATUS[q.st] ? q.st : '', stn: intero(q.stn, 0, 99, 0) })) };
   }
-  const nuovo = codice => ({ v: 1, codice, ep: 1, n: 0, host: '', persone: {}, unita: {}, ordine: [], turno: 0, fase: 'prima', attacco: null, scelta: null, registro: [], ri: 0, ui: 0, regole: { finaleClash: true, poiseZero: false, vitaNascosta: false } });
+  const VERSIONE = 2;
+  const nuovo = codice => ({ v: VERSIONE, modo: 'pvp', codice, ep: 1, n: 0, host: '', persone: {}, unita: {}, ordine: [], turno: 0, fase: 'prima', attacco: null, scelta: null, registro: [], ri: 0, ui: 0, regole: { finaleClash: true, poiseZero: false, vitaNascosta: false } });
 
   /* ── azioni ── */
   const haMaster = () => Object.values(S.persone).some(p => p.master && !p.via);
   const daMaster = cid => { const p = S.persone[cid]; return !!p && (p.master || !haMaster()); };
-  const comanda = (cid, u) => !!u && (u.chi === cid || daMaster(cid));
+  const presente = id => !!(id && S.persone[id] && S.persone[id].on);
+  const comanda = (cid, u) => !!u && (u.chi === cid || !!(S.persone[cid] || {}).master || (daMaster(cid) && (u.lato === 'nemici' || !presente(u.chi))));
   const nomeDi = cid => (S.persone[cid] || {}).nome || '';
 
   function controllaCosti(u, sk, opz) {
@@ -700,6 +713,12 @@ const Motore = (() => {
   const puliteOpz = (u, sk, o) => { const r = {}; for (const z of opzioni(u, sk)) if (o && o[z.id]) r[z.id] = 1; return r; };
   function pronti() { if (S.attacco && S.attacco.bers.every(b => b.r)) risolvi(); }
 
+  /* cosa manca per cominciare */
+  function manca() {
+    const l = vivi();
+    if (pvp()) return l.length < 2 ? 'Servono almeno due personaggi.' : new Set(l.map(parte)).size < 2 ? 'Siete tutti nella stessa squadra: qualcuno deve stare contro.' : '';
+    return !l.some(u => u.lato === 'voi') ? 'Serve almeno un personaggio.' : !l.some(u => u.lato === 'nemici') ? 'Serve almeno un nemico.' : '';
+  }
   const AZ = {
     master(cid, m) { S.persone[cid].master = !!m.v; },
     prendi(cid, m) {
@@ -714,9 +733,10 @@ const Motore = (() => {
       if (u.chi && u.chi !== cid && S.persone[u.chi] && S.persone[u.chi].on) no(`${u.nome} è già di ${nomeDi(u.chi)}.`);
       u.chi = cid;
     },
-    lascia(cid, m) { const u = S.unita[m.id]; if (u && comanda(cid, u)) { u.chi = ''; if (S.fase === 'prima') { delete S.unita[u.id]; S.ordine = Object.keys(S.unita); } } },
+    lascia(cid, m) { const u = S.unita[m.id]; if (u && comanda(cid, u)) { u.chi = ''; if (S.fase === 'prima') { delete S.unita[u.id]; rifaiOrdine(); } } },
     nuova(cid, m) {
       const lato = m.lato === 'voi' ? 'voi' : 'nemici'; if (lato === 'nemici' && !daMaster(cid)) no('I nemici li mette il master.');
+      if (lato === 'nemici' && pvp()) { if (S.fase !== 'prima') no('Questo è uno scontro tra giocatori.'); S.modo = 'pve'; }
       const p = pulisci(m.dati || {});
       for (let i = 0, q = intero(m.quanti, 1, 8, 1); i < q; i++) entraInCampo(vuota({ ...JSON.parse(JSON.stringify(p)), nome: unico(p.nome), lato, pv: p.pvMax, st: p.stMax, chi: lato === 'voi' ? cid : '' }));
     },
@@ -731,14 +751,26 @@ const Motore = (() => {
       if (S.scelta && S.scelta.chi === u.id) S.scelta = null;
       delete S.unita[u.id]; S.ordine = S.ordine.filter(id => id !== u.id);
     },
+    modo(cid, m) {
+      if (!daMaster(cid)) no('Lo decide il master.'); if (S.fase !== 'prima') no('A scontro iniziato non si può.');
+      S.modo = m.v === 'pve' ? 'pve' : 'pvp'; rifaiOrdine();
+    },
+    /* '' da solo, '1' '2' '3' una squadra, 'fuori' a guardare */
+    squadra(cid, m) {
+      const u = S.unita[m.id] || no('Non c’è più.'); if (u.lato !== 'voi') return;
+      if (!daMaster(cid) && !(u.chi === cid && S.fase === 'prima')) no('Lo decide il master.');
+      if (S.fase !== 'prima') no('Si cambia prima dello scontro.');
+      u.fuori = m.v === 'fuori'; u.dopo = false; u.sq = ['1', '2', '3'].includes(m.v) ? m.v : ''; rifaiOrdine();
+    },
     inizia(cid) {
       if (!daMaster(cid)) no('Lo scontro lo inizia il master.'); if (S.fase !== 'prima') return;
-      if (!vivi().some(u => u.lato === 'voi')) no('Serve almeno un personaggio.'); if (!vivi().some(u => u.lato === 'nemici')) no('Serve almeno un nemico.');
+      const x = manca(); if (x) no(x);
       S.fase = 'gioco'; S.turno = 0; const e = { k: 'turno', n: [] }; apriTurno(e); scrivi(e);
     },
-    nuovoTurno(cid) {
+    nuovoTurno(cid, m) {
       if (!daMaster(cid)) no('Il turno nuovo lo apre il master.'); if (S.fase !== 'gioco') no('Lo scontro non è iniziato.');
-      if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.');
+      if (m && m.da != null && m.da !== S.turno) return;   // premuto in due nello stesso momento
+      if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); if (attuale()) no('C’è ancora chi deve agire.');
       const e = { k: 'turno', n: [] }; chiudiTurno(e); apriTurno(e); scrivi(e);
     },
     attacca(cid, m) {
@@ -764,7 +796,7 @@ const Motore = (() => {
       const at = S.attacco || no('Non c’è nessun attacco in corso.'), u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.');
       const A = S.unita[at.da];
       if (m.modo === 'annulla') {
-        const sk = trova(u, m.skill), x = motivo(u, sk, 'risposta'); if (x) no(x + '.'); if (!sk.annulla || u.lato === A.lato) no('Non puoi annullare questo attacco.');
+        const sk = trova(u, m.skill), x = motivo(u, sk, 'risposta'); if (x) no(x + '.'); if (!sk.annulla || !contro(u, A)) no('Non puoi annullare questo attacco.');
         if (!sk.chiunque && !at.bers.some(b => b.id === u.id)) no('Vale solo quando attaccano te.');
         const e = { k: 'mossa', da: u.nome, l: u.lato, sk: sk.nome, dadi: [], n: [] }; N = e.n;
         nota(A, `${trova(A, at.skill).nome} annullato`);
@@ -809,12 +841,13 @@ const Motore = (() => {
     scegli(cid, m) {
       const s = S.scelta || no('Non c’è niente da scegliere.'), u = S.unita[s.chi]; if (!comanda(cid, u)) no('La scelta è di chi ha tirato.');
       S.scelta = null; const e = { k: 'mossa', da: u.nome, l: u.lato, sk: m.v === 'ancora' ? 'Jackpot, secondo tiro' : 'Jackpot, premio della scommessa', dadi: [], n: [] }; N = e.n;
-      if (m.v === 'ancora') { dai(u, 'insanity', 2); girata(u, e); } else for (const x of vivi()) if (x.lato !== u.lato) { dai(x, 'insanity', 4, '', u); dai(x, 'defdown', 1, '', u); }
+      if (m.v === 'ancora') { dai(u, 'insanity', 2); girata(u, e); } else for (const x of vivi()) if (contro(x, u)) { dai(x, 'insanity', 4, '', u); dai(x, 'defdown', 1, '', u); }
       scrivi(e);
     },
     sorpresa(cid, m) {
       const u = S.unita[m.chi], T = S.unita[m.bers]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (!vivo(u) || !vivo(T) || u === T) no('Scegli un bersaglio.');
       if (S.fase !== 'prima' && !daMaster(cid)) no('A scontro iniziato lo decide il master.'); if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.');
+      if (u.usate.sorpresa) no(`${u.nome} ha già fatto il suo attacco a sorpresa.`); u.usate.sorpresa = 1;
       const a = d(20), b = d(20), e = { k: 'mossa', da: u.nome, l: u.lato, sk: `Attacco a sorpresa a ${T.nome}`, dadi: [[u.nome, a], [T.nome, b]], n: [] }; N = e.n; uccisi = [];
       if (b > a) nota(T, 'reagisce in tempo'); else ferita(T, Math.max(0, a - conta(T, 'protection')), u, { sempre: t => `${t} danni` });
       dopoUccisioni(); scrivi(e);
@@ -827,20 +860,21 @@ const Motore = (() => {
       else if (m.cosa === 'azione') { u.azioni++; u.passato = false; nota(u, 'ha un’azione in più'); }
       else if (m.cosa === 'status' && STATUS[m.k]) { if (n > 0) dai(u, m.k, n); else { togliStatus(u, m.k); nota(u, `via ${nomeSt(m.k)}`); } }
       else if (m.cosa === 'campo') {
-        const max = { canto: 6, sign: 2, inebriata: 1, follia: 3, friend: 20, enchain: 1 }[m.k]; if (max == null) return;
-        const v = lim(+(u[m.k] || 0) + n, 0, max); u[m.k] = m.k === 'inebriata' ? !!v : v; if (m.k === 'follia') u.folliaDa = S.turno; nota(u, `${{ canto: 'canto', sign: 'The Sign', inebriata: 'Inebriation', follia: 'Madness', friend: 'F.R.I.E.N.D.', enchain: 'Enchain' }[m.k]}: ${v}`);
+        const max = { canto: 6, sign: 2, inebriata: 1, follia: 3, friend: 20, enchain: 1, cyber: 1 }[m.k]; if (max == null) return;
+        const v = lim(+(u[m.k] || 0) + n, 0, max); u[m.k] = m.k === 'inebriata' || m.k === 'cyber' ? !!v : v; if (m.k === 'follia') u.folliaDa = S.turno; nota(u, `${{ canto: 'canto', sign: 'The Sign', inebriata: 'Inebriation', follia: 'Madness', friend: 'F.R.I.E.N.D.', enchain: 'Enchain', cyber: 'cyberware' }[m.k]}: ${v}`);
       } else return;
       uccisi = []; if (e.n.length) scrivi(e);
     },
     regola(cid, m) { if (!daMaster(cid)) no('Le regole le cambia il master.'); if (m.k in S.regole) S.regole[m.k] = !!m.v; },
     ricomincia(cid, m) {
-      if (!daMaster(cid)) no('Lo decide il master.');
+      if (!daMaster(cid)) no('Lo decide il master.'); if (m.subito && !vincitore()) return;
       for (const u of tutti()) {
         if (m.via && u.lato === 'nemici') { delete S.unita[u.id]; continue; }
-        const { id, chi, sch, nome, lato, pvMax, sp, stMax, umano, cyber, att, friend } = u;
-        S.unita[id] = vuota({ id, chi, sch, nome, lato, pvMax, pv: pvMax, sp, stMax, st: stMax, umano, cyber, ...(att ? { att } : {}), ...(friend ? { friend } : {}) });
+        const { id, chi, sch, nome, lato, pvMax, sp, stMax, umano, cyber, att, friend, sq, fuori, dopo } = u;
+        S.unita[id] = vuota({ id, chi, sch, nome, lato, pvMax, pv: pvMax, sp, stMax, st: stMax, umano, cyber, ...(att ? { att } : {}), ...(friend ? { friend } : {}), ...(sq ? { sq } : {}), ...(fuori && !dopo ? { fuori } : {}) });
       }
-      S.ordine = Object.keys(S.unita); S.fase = 'prima'; S.turno = 0; S.attacco = S.scelta = null; scrivi({ k: 'nota', da: '', l: '', x: 'Si ricomincia: tutti di nuovo in forze' });
+      rifaiOrdine(); S.fase = 'prima'; S.turno = 0; S.attacco = S.scelta = null; scrivi({ k: 'nota', da: '', l: '', x: 'Si ricomincia: tutti di nuovo in forze' });
+      if (m.subito && !manca()) AZ.inizia(cid);
     },
   };
   function togliStatus(u, k) { if (STATUS[k].t) { u.t = u.t.filter(x => x.k !== k); if (k === 'fermo' && S.fase === 'gioco' && vivo(u) && !u.azioni) u.azioni = 1; } else delete u.s[k]; }
@@ -848,9 +882,12 @@ const Motore = (() => {
   return {
     Stop, nuovo, STATI: () => S,
     leggi(s) { S = s; return this; },
+    /* uno stato salvato da una versione precedente */
+    aggiorna(s) { if (!s.modo) s.modo = 'pve'; s.v = VERSIONE; return s; },
+    segna(s, x) { S = s; scrivi({ k: 'nota', da: '', l: '', x }); },
     esegui(s, cid, m) { S = s; N = []; uccisi = []; if (!S.persone[cid]) no('Non sei nella stanza.'); if (!Object.prototype.hasOwnProperty.call(AZ, m.t)) no('Mossa sconosciuta.'); AZ[m.t](cid, m); },
     trucca(f) { d = f; },
-    vivo, conta, skillDi, opzioni, motivo, attuale, libero, extraDi, onde, vincitore, haStatus, nomeSt, comanda, daMaster, haMaster, puoRispondere, daAtt,
+    VERSIONE, vivo, inCampo, parte, contro, manca, presente, conta, skillDi, opzioni, motivo, attuale, libero, extraDi, onde, vincitore, haStatus, nomeSt, comanda, daMaster, haMaster, puoRispondere, daAtt,
   };
 })();
 
@@ -941,7 +978,7 @@ const Stanza = (() => {
   let S = null, codice = '', nome = '', tengo = false, storia = [], visto = {}, fatte = new Map(), attese = new Map(), eco = 0, giro = 0, sospeso = false, lineaDa = 0, ultimoQui = 0;
   const su = { cambia() {}, avviso() {} };
   const piuNuovo = s => !S || s.ep > S.ep || (s.ep === S.ep && s.n > S.n);
-  const SENZA_STORIA = ['master', 'prendi', 'prendiU', 'lascia', 'regola'];
+  const SENZA_STORIA = ['master', 'prendi', 'prendiU', 'lascia', 'regola', 'modo', 'squadra'];
 
   function pubblica() { S.n++; S.host = cid; mem.scrivi('arena:stanza', { codice, s: S, ts: Date.now() }); Rete.manda({ t: 'st', s: S }); su.cambia(S); }
   function registra(id, n) {
@@ -965,7 +1002,7 @@ const Stanza = (() => {
         if (!storia.length) return 'Non c’è niente da annullare.';
         const v = JSON.parse(storia.pop()); v.persone = S.persone; v.ep = S.ep; v.n = S.n; v.host = S.host; v.regole = S.regole;
         for (const k in v.unita) if (S.unita[k]) v.unita[k].chi = S.unita[k].chi;
-        S = v; return '';
+        S = v; Motore.segna(S, `${S.persone[id].nome} ha annullato l’ultima mossa`); return '';
       }
       Motore.esegui(S, id, m);
       if (!SENZA_STORIA.includes(m.t)) { storia.push(prima); if (storia.length > 40) storia.shift(); }
@@ -1025,7 +1062,7 @@ const Stanza = (() => {
       su.cambia(S);
     }, 7000);
   }
-  function tieni(s) { tengo = true; S = s; S.ep++; const ora = Date.now(); for (const id in S.persone) visto[id] = ora; registra(cid, nome); pubblica(); }
+  function tieni(s) { tengo = true; S = Motore.aggiorna(s); S.ep++; const ora = Date.now(); for (const id in S.persone) visto[id] = ora; registra(cid, nome); pubblica(); }
   const pulisci = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
   async function apri(n) { nome = n; codice = casuale(5); tengo = false; S = null; storia = []; sospeso = true; await Rete.accendi(codice); sospeso = false; eco = Date.now(); tieni(Motore.nuovo(codice)); ciclo(); return codice; }
@@ -1066,12 +1103,19 @@ function disegna(el, html) {
 const cid = Stanza.cid;
 let S = null, vista = 'ingresso', registro = [], chiave = '', avevoDaFare = false, ultimoVisto = '';
 const Mia = { skill: '', opz: {}, bers: [], x: '', scelta: '', amici: false, altri: '' };
-const M = Motore, VERSIONE = 1;
+const M = Motore, VERSIONE = Motore.VERSIONE;
 
 /* ── pezzi ── */
-const mio = u => !!u && (u.chi === cid || (u.lato === 'nemici' && M.daMaster(cid)) || (M.daMaster(cid) && (!u.chi || !S.persone[u.chi] || !S.persone[u.chi].on)));
+/* mio: lo muovo io senza chiedere (il mio personaggio, oppure i nemici se faccio il master). alSuoPosto: posso, ma solo se lo scelgo */
+const mio = u => !!u && (u.chi === cid || (M.daMaster(cid) && (u.lato === 'nemici' || !u.chi)));
+const alSuoPosto = u => !!u && !mio(u) && M.comanda(cid, u);
+const pvp = () => S.modo === 'pvp';
+const miaParte = () => { const u = Object.values(S.unita).find(x => x.chi === cid && M.inCampo(x)); return u ? M.parte(u) : ''; };
+/* blu chi sta con me, rosso chi sta contro */
+const tinta = u => { if (!pvp()) return u.lato; const p = miaParte(); return p && M.parte(u) !== p ? 'nemici' : 'voi'; };
+const tintaNome = (n, l) => { const u = Object.values(S.unita).find(x => x.nome === n); return u ? tinta(u) : l || 'voi'; };
 const chiE = u => u.chi && S.persone[u.chi] ? S.persone[u.chi].nome : u.lato === 'nemici' ? (Object.values(S.persone).find(p => p.master && p.on) || {}).nome || 'master' : '';
-const volto = (u, k = '') => `<span class="volto ${u.lato} ${k}">${u.sch ? `<img src="${VOLTI[u.sch]}" alt="">` : `<i>${esc((u.nome || '?')[0].toUpperCase())}</i>`}</span>`;
+const volto = (u, k = '') => `<span class="volto ${tinta(u)} ${k}">${u.sch ? `<img src="${VOLTI[u.sch]}" alt="">` : `<i>${esc((u.nome || '?')[0].toUpperCase())}</i>`}</span>`;
 const nascosta = u => S.regole.vitaNascosta && u.lato === 'nemici' && !M.daMaster(cid);
 const pvTesto = u => nascosta(u) ? (u.pv ? '' : 'a terra') : `${u.pv}/${u.pvMax}`;
 const barra = u => `<span class="barra${u.pv <= u.pvMax * .3 ? ' poca' : ''}"><i style="width:${Math.round(u.pv / u.pvMax * 100)}%"></i></span>`;
@@ -1117,22 +1161,24 @@ function dado(r, lato, w) {
   return `<span class="dado ${lato} ${w}">${rombo(r.v)}<small>${n ? n + ' ' : ''}${c === String(r.v) ? '' : c}</small></span>`;
 }
 function tavola(e, c) {
+  const la = tintaNome(e.da, e.l), lc = tintaNome(c.a, c.l), ld = lc !== la ? lc : la === 'voi' ? 'nemici' : 'voi';
   const riga = (r, i) => {
     const t = []; if (r.cd) t.push(`<strong>−${r.dd} a ${esc(c.a)}</strong>`); if (r.ca) t.push(`<strong>−${r.da} a ${esc(e.da)}</strong>`);
-    if (!t.length) { const v = r.w === 'a' ? r.a : r.w === 'd' ? r.d : null; t.push(!r.a || !r.d ? '' : r.w === '=' ? 'Pari' : v.t === 'evade' ? 'Schivato' : v.t === 'block' ? 'Parato' : 'Vinto'); }
-    return `<li style="--i:${i}">${dado(r.a, e.l, r.w === 'a' ? 'vince' : 'perde')}<span class="mezzo">${t.join('')}${r.n.length ? `<small>${note(r.n)}</small>` : ''}</span>${dado(r.d, c.l, r.w === 'd' ? 'vince' : 'perde')}</li>`;
+    if (!t.length) { const v = r.w === 'a' ? r.a : r.w === 'd' ? r.d : null; t.push(!r.a || !r.d ? '' : r.w === '=' ? 'Pari' : !v ? '' : v.t === 'evade' ? 'Schivato' : v.t === 'block' ? 'Parato' : 'Vinto'); }
+    return `<li style="--i:${i}">${dado(r.a, la, r.w === 'a' ? 'vince' : 'perde')}<span class="mezzo">${t.join('')}${r.n.length ? `<small>${note(r.n)}</small>` : ''}</span>${dado(r.d, ld, r.w === 'd' ? 'vince' : 'perde')}</li>`;
   };
   return `<div class="duello"><p class="testa"><span><b>${esc(e.da)}</b> ${esc(e.sk)}</span><span><b>${esc(c.a)}</b> ${c.sk ? esc(c.sk) : 'subisce'}</span></p>
     <ol>${c.righe.map(riga).join('')}</ol>${c.n.length ? `<p class="note">${note(c.n)}</p>` : ''}</div>`;
 }
 const persi = ([a, b]) => a === b ? 'nessun danno' : `${b < a ? '−' : '+'}${Math.abs(a - b)} PV`;
 const totali = e => `${elenco(e.contro.map(c => `${esc(c.a)}${c.sk ? ` (clash con ${esc(c.sk)})` : ''} ${persi(c.pv)}`))}${e.pv[0] !== e.pv[1] ? `; ${esc(e.da)} ${persi(e.pv)}` : ''}`;
-function voce(e, grande) {
+function voce(e, grande) { try { return voce1(e, grande); } catch (x) { console.error(x); return `<p class="note"><b>${esc(e.da)}</b> ${esc(e.sk || e.x)}</p>`; } }
+function voce1(e, grande) {
   if (e.k === 'att') {
     const t = `${e.x ? `<p class="detto">${esc(e.x)}</p>` : ''}${e.n.length ? `<p class="note">${note(e.n)}</p>` : ''}${e.contro.map(c => tavola(e, c)).join('')}`;
     return grande ? t : `<details><summary><b>${esc(e.da)}</b> ${esc(e.sk)}: ${totali(e)}</summary>${t}</details>`;
   }
-  if (e.k === 'mossa') return `<p><b>${esc(e.da)}</b> ${esc(e.sk)}</p>${e.x ? `<p class="detto">${esc(e.x)}</p>` : ''}${e.dadi.length ? `<p class="tiri">${e.dadi.map(([f, v]) => `<span class="dado ${e.l} vince">${rombo(v)}<small>${esc(f)}</small></span>`).join('')}</p>` : ''}${e.n.length ? `<p class="note">${note(e.n)}</p>` : ''}`;
+  if (e.k === 'mossa') return `<p><b>${esc(e.da)}</b> ${esc(e.sk)}</p>${e.x ? `<p class="detto">${esc(e.x)}</p>` : ''}${e.dadi.length ? `<p class="tiri">${e.dadi.map(([f, v]) => `<span class="dado ${tintaNome(e.da, e.l)} vince">${rombo(v)}<small>${esc(f)}</small></span>`).join('')}</p>` : ''}${e.n.length ? `<p class="note">${note(e.n)}</p>` : ''}`;
   if (e.k === 'turno') return `<p class="titoletto">Turno ${e.t}</p><p class="note">Iniziativa: ${e.ordine.map(([n, , i]) => `${esc(n)} (${i})`).join(', ')}</p>${e.n.length ? `<p class="note">${note(e.n)}</p>` : ''}`;
   if (e.k === 'corr') return `<p class="note">${esc(e.chi)} corregge ${note(e.n)}</p>`;
   return `<p class="note">${e.da ? `<b>${esc(e.da)}</b> ` : ''}${esc(e.x)}</p>`;
@@ -1164,14 +1210,14 @@ function ruoli() {
   return `<div class="soglia larga"><h1>Chi sei?</h1><p class="sotto">Stanza ${esc(S.codice)}. Puoi cambiare quando vuoi.</p>
     <div class="schede">${Object.keys(SCHEDE).map(card).join('')}</div>
     <div class="fila sinistra"><button class="b${S.persone[cid] && S.persone[cid].master ? ' pieno' : ''}" data-az="faiMaster">${S.persone[cid] && S.persone[cid].master ? 'Sei il master' : 'Faccio il master'}</button><button class="b" data-az="nuovoEroe">Un altro personaggio</button></div>
-    ${ma ? `<p class="note">Il master adesso è ${esc(ma.nome)}.</p>` : '<p class="note">Il master muove i nemici e può correggere tutto. Finché non c’è, i nemici li può muovere chiunque.</p>'}
+    ${ma ? `<p class="note">Il master adesso è ${esc(ma.nome)}.</p>` : '<p class="note">Il master muove i nemici e può correggere tutto. Per combattere tra di voi non serve.</p>'}
     <button class="b giallo" data-az="campo">${miei.length || (S.persone[cid] && S.persone[cid].master) ? 'Vai in campo' : 'Entro solo a guardare'}</button></div>`;
 }
 
 /* ── azione ── */
 function azzeraSe(k) { if (k !== chiave) { chiave = k; Object.assign(Mia, { skill: '', opz: {}, bers: [], x: '', scelta: '', amici: false, altri: '' }); } }
-const nemiciDi = u => S.ordine.map(id => S.unita[id]).filter(x => M.vivo(x) && x.lato !== u.lato);
-const amiciDi = u => S.ordine.map(id => S.unita[id]).filter(x => M.vivo(x) && x.lato === u.lato && x !== u);
+const nemiciDi = u => S.ordine.map(id => S.unita[id]).filter(x => M.vivo(x) && M.contro(x, u));
+const amiciDi = u => S.ordine.map(id => S.unita[id]).filter(x => M.vivo(x) && !M.contro(x, u) && x !== u);
 function mossaRiga(u, sk, modo) {
   const no = M.motivo(u, sk, modo), d = dadiTesto(sk);
   return `<button class="mossa" data-az="mossa" data-id="${esc(sk.id)}" ${no ? 'aria-disabled="true"' : ''}><span class="m1"><b>${esc(sk.nome)}</b>${sk.costo ? `<span>${sk.costo} stamina</span>` : ''}</span>${d ? `<span class="m2">${d}</span>` : ''}${(sk.x || []).map(x => `<span class="m3">${esc(x)}</span>`).join('')}${(sk.opz || []).map(o => `<span class="m3">A scelta, ${esc(o.x[0].toLowerCase() + o.x.slice(1))}</span>`).join('')}${no ? `<span class="m4">${esc(no)}</span>` : ''}</button>`;
@@ -1179,7 +1225,8 @@ function mossaRiga(u, sk, modo) {
 const spunta = (id, on, x, no) => `<button class="spunta" role="checkbox" aria-checked="${!!on}" data-az="opz" data-id="${id}" ${no ? 'aria-disabled="true"' : ''}><i></i><span>${esc(x)}</span></button>`;
 const bersaglio = u => `<button class="bers" role="checkbox" aria-checked="${Mia.bers.includes(u.id)}" data-az="bers" data-id="${u.id}">${volto(u)}<span><b>${esc(u.nome)}</b><small>${pvTesto(u)}${pvTesto(u) && !nascosta(u) ? ' PV' : ''}</small></span></button>`;
 function dettaglio(u, modo) {
-  if (Mia.skill === '_libera') return `<div class="scelta"><button class="t" data-az="indietro">Indietro</button><h3>Azione libera</h3><p class="note">Racconta cosa fai e tira 1d20: come va lo decide il master.</p><label>Cosa fai<textarea id="testo" rows="2" maxlength="200">${esc(Mia.x)}</textarea></label><button class="b pieno" data-az="libera">Tira 1d20</button></div>`;
+  Mia.bers = Mia.bers.filter(id => M.vivo(S.unita[id]));
+  if (Mia.skill === '_libera') return `<div class="scelta"><button class="t" data-az="indietro">Indietro</button><h3>Azione libera</h3><p class="note">Racconta cosa fai e tira 1d20: come va ${M.haMaster() ? 'lo decide il master' : 'lo decidete insieme'}.</p><label>Cosa fai<textarea id="testo" rows="2" maxlength="200">${esc(Mia.x)}</textarea></label><button class="b pieno" data-az="libera">Tira 1d20</button></div>`;
   const ex = Mia.skill.startsWith('+') && M.extraDi(u).find(x => x.id === Mia.skill.slice(1));
   if (ex) { const l = nemiciDi(u); return `<div class="scelta"><button class="t" data-az="indietro">Indietro</button><h3>${esc(ex.nome)}</h3><p class="note">${esc(ex.x)}</p><p class="etichetta">Su chi?</p><div class="bersagli">${l.map(bersaglio).join('')}</div><button class="b pieno" data-az="extraVia" ${Mia.bers.length ? '' : 'disabled'}>Usa</button></div>`; }
   const sk = M.skillDi(u).find(k => k.id === Mia.skill); if (!sk) return '';
@@ -1205,10 +1252,10 @@ const intesta = (u, t, k = '') => `<header class="tocca ${k}">${volto(u)}<div><h
 function azione() {
   if (Stanza.muta()) return `<div class="fermata"><h2>Chi tiene la stanza non risponde</h2><p>Aspetta che torni, oppure continua tu: la partita riparte da qui, sulla tua pagina.</p><button class="b pieno" data-az="continua">Continuo io</button></div>`;
   if (Stanza.solo()) return '<div class="fermata"><h2>Sei senza linea</h2><p>Controlla la connessione: appena torna, la partita riprende da sola.</p></div>';
-  const att = S.attacco, puo = M.daMaster(cid);
+  const att = S.attacco;
   if (S.scelta) {
     const u = S.unita[S.scelta.chi]; azzeraSe('s' + S.turno);
-    if (!mio(u)) return `${intesta(u, `${esc(u.nome)} ha indovinato`, 'altri')}<p class="aspetta">Sta scegliendo il premio.</p>${puo ? '<button class="t" data-az="perAltri">Scelgo io al suo posto</button>' : ''}${Mia.altri ? premi() : ''}`;
+    if (!mio(u)) return `${intesta(u, `${esc(u.nome)} ha indovinato`, 'altri')}<p class="aspetta">Sta scegliendo il premio.</p>${alSuoPosto(u) ? '<button class="t" data-az="perAltri">Scelgo io al suo posto</button>' : ''}${Mia.altri ? premi() : ''}`;
     return intesta(u, 'Hai indovinato: cosa scegli?') + premi();
   }
   if (att) {
@@ -1220,42 +1267,56 @@ function azione() {
     if (T) return `${intesta(T, `${esc(A.nome)} ${T.chi === cid ? 'ti attacca' : `attacca ${esc(T.nome)}`} con ${esc(sk.nome)}`, 'sotto-tiro')}${cosa}
       ${Mia.skill ? dettaglio(T, 'risposta') : `<div class="fila sinistra"><button class="b male" data-az="subisci" data-u="${T.id}">Subisci l’attacco</button>${onda}</div><p class="etichetta">Oppure fai un clash, usando la tua azione</p>${menuMosse(T, 'risposta')}`}`;
     return `${intesta(A, `${esc(A.nome)} attacca ${esc(elenco(att.bers.map(b => S.unita[b.id].nome)))} con ${esc(sk.nome)}`, 'altri')}${cosa}<p class="aspetta">Si aspetta la risposta di ${esc(elenco(attesi.map(u => u.nome + (chiE(u) ? ` (${chiE(u)})` : ''))))}.</p>
-      <div class="fila sinistra">${onda}${mio(A) ? '<button class="t" data-az="ritira">Ritira l’attacco</button>' : ''}${puo ? attesi.map(u => `<button class="t" data-az="perAltri" data-u="${u.id}">Rispondo io per ${esc(u.nome)}</button>`).join('') : ''}</div>`;
+      <div class="fila sinistra">${onda}${mio(A) ? '<button class="t" data-az="ritira">Ritira l’attacco</button>' : ''}${attesi.filter(alSuoPosto).map(u => `<button class="t" data-az="perAltri" data-u="${u.id}">Rispondo io per ${esc(u.nome)}</button>`).join('')}</div>`;
   }
   if (S.fase === 'prima') {
     azzeraSe('p'); const us = Object.values(S.unita), eroi = us.filter(u => u.lato === 'voi'), nem = us.filter(u => u.lato === 'nemici'), ms = M.daMaster(cid);
-    if (Mia.skill === '_sorpresa') { const chi = us.filter(u => M.vivo(u) && mio(u)), a = S.unita[Mia.altri];
-      return `<div class="scelta"><button class="t" data-az="indietro">Indietro</button><h3>Attacco a sorpresa</h3><p class="note">Un d20 a testa: chi viene attaccato si salva se fa di più, altrimenti prende tanti danni quanto il tiro.</p><p class="etichetta">Chi attacca?</p><div class="bersagli">${chi.map(u => `<button class="bers" role="checkbox" aria-checked="${Mia.altri === u.id}" data-az="chiSorprende" data-id="${u.id}">${volto(u)}<span><b>${esc(u.nome)}</b></span></button>`).join('')}</div>${a ? `<p class="etichetta">Chi colpisce?</p><div class="bersagli">${us.filter(u => M.vivo(u) && u.lato !== a.lato).map(bersaglio).join('')}</div>` : ''}<button class="b pieno" data-az="sorprendi" ${a && Mia.bers.length ? '' : 'disabled'}>Attacca di sorpresa</button></div>`; }
-    const manca = !eroi.length ? 'Serve almeno un personaggio.' : !nem.length ? (ms ? 'Aggiungi almeno un nemico.' : 'Il master sta preparando i nemici.') : '';
-    return `<header class="tocca altri"><div><h2>Si prepara lo scontro</h2><p>${Object.values(S.persone).filter(p => p.on).length} nella stanza, ${eroi.length} ${eroi.length === 1 ? 'personaggio' : 'personaggi'}, ${nem.length} ${nem.length === 1 ? 'nemico' : 'nemici'}</p></div></header>
-      ${manca ? `<p class="aspetta">${manca}</p>` : ''}<div class="fila sinistra">${ms ? `<button class="b${nem.length ? '' : ' giallo'}" data-az="nuovoNemico">Aggiungi un nemico</button><button class="b${manca ? '' : ' giallo'}" data-az="inizia" ${manca ? 'disabled' : ''}>Inizia lo scontro</button>` : manca ? '' : '<p class="aspetta">Lo scontro lo fa partire il master.</p>'}
-      ${!manca && us.some(mio) ? '<button class="b" data-az="mossa" data-id="_sorpresa">Attacco a sorpresa</button>' : ''}<button class="b" data-az="stanza">Invita gli altri</button><button class="b" data-az="ruoli">Cambia personaggio</button></div>`;
+    if (Mia.skill === '_sorpresa') { const chi = us.filter(u => M.vivo(u) && mio(u) && !u.usate.sorpresa), a = S.unita[Mia.altri];
+      return `<div class="scelta"><button class="t" data-az="indietro">Indietro</button><h3>Attacco a sorpresa</h3><p class="note">Un d20 a testa: chi viene attaccato si salva se fa di più, altrimenti prende tanti danni quanto il tiro.</p><p class="etichetta">Chi attacca?</p><div class="bersagli">${chi.map(u => `<button class="bers" role="checkbox" aria-checked="${Mia.altri === u.id}" data-az="chiSorprende" data-id="${u.id}">${volto(u)}<span><b>${esc(u.nome)}</b></span></button>`).join('')}</div>${a ? `<p class="etichetta">Chi colpisce?</p><div class="bersagli">${us.filter(u => M.vivo(u) && M.contro(u, a)).map(bersaglio).join('')}</div>` : ''}<button class="b pieno" data-az="sorprendi" ${a && Mia.bers.length ? '' : 'disabled'}>Attacca di sorpresa</button></div>`; }
+    const tra = pvp(), x = M.manca(), manca = x === 'Serve almeno un nemico.' ? (ms ? 'Aggiungi almeno un nemico.' : 'Il master sta preparando i nemici.') : x;
+    const modi = `<div class="modi" role="group" aria-label="Contro chi combattete">${[['pvp', 'Tra di voi'], ['pve', 'Contro i nemici']].map(([k, n]) => `<button class="b${S.modo === k ? ' pieno' : ''}" aria-pressed="${S.modo === k}" data-az="modo" data-k="${k}" ${ms ? '' : 'disabled'}>${n}</button>`).join('')}</div>`;
+    const posto = u => u.fuori ? 'fuori' : u.sq || '', posti = [['', 'Da solo'], ['1', 'Squadra 1'], ['2', 'Squadra 2'], ['3', 'Squadra 3'], ['fuori', 'Guarda']];
+    const squadre = tra && eroi.length ? `<ul class="squadre">${eroi.map(u => `<li>${volto(u)}<span><b>${esc(u.nome)}</b><small>${esc(chiE(u))}</small></span>${ms || u.chi === cid ? `<select id="sq-${u.id}" data-sq="${u.id}" aria-label="Come combatte ${esc(u.nome)}">${posti.map(([k, n]) => `<option value="${k}" ${posto(u) === k ? 'selected' : ''}>${n}</option>`).join('')}</select>` : `<em>${posti.find(p => p[0] === posto(u))[1]}</em>`}</li>`).join('')}</ul>` : '';
+    return `<header class="tocca altri"><div><h2>Si prepara lo scontro</h2><p>${Object.values(S.persone).filter(p => p.on).length} nella stanza, ${eroi.length} ${eroi.length === 1 ? 'personaggio' : 'personaggi'}${tra ? '' : `, ${nem.length} ${nem.length === 1 ? 'nemico' : 'nemici'}`}</p></div></header>
+      ${modi}${tra ? `<p class="note">${eroi.length > 1 ? 'Vince chi resta in piedi. Per uno contro uno, metti gli altri su “Guarda”.' : 'Ognuno per sé oppure a squadre: vince chi resta in piedi.'}</p>` : ''}${squadre}
+      ${manca ? `<p class="aspetta">${manca}</p>` : ''}<div class="fila sinistra">${ms ? `${tra ? '' : `<button class="b${nem.length ? '' : ' giallo'}" data-az="nuovoNemico">Aggiungi un nemico</button>`}<button class="b${manca ? '' : ' giallo'}" data-az="inizia" ${manca ? 'disabled' : ''}>Inizia lo scontro</button>` : manca ? '' : '<p class="aspetta">Lo scontro lo fa partire il master.</p>'}
+      ${!manca && us.some(u => M.vivo(u) && mio(u) && !u.usate.sorpresa) ? '<button class="b" data-az="mossa" data-id="_sorpresa">Attacco a sorpresa</button>' : ''}<button class="b" data-az="stanza">Invita gli altri</button><button class="b" data-az="ruoli">Cambia personaggio</button></div>`;
   }
   const fine = M.vincitore(), id = M.attuale();
-  if (fine) { azzeraSe('f' + S.turno); return `<header class="tocca ${fine === 'voi' ? '' : 'sotto-tiro'}"><div><h2>${fine === 'voi' ? 'Avete vinto' : 'Siete tutti a terra'}</h2><p>Turno ${S.turno}</p></div></header>${M.daMaster(cid) ? '<div class="fila sinistra"><button class="b giallo" data-az="ricomincia" data-via="1">Nuovo scontro</button><button class="b" data-az="ricomincia">Rifai lo stesso</button><button class="b" data-az="nuovoNemico">Arrivano rinforzi</button></div>' : '<p class="aspetta">Il master può preparare un altro scontro.</p>'}`; }
+  if (fine) {
+    azzeraSe('f' + S.turno); const tra = pvp(), w = Object.values(S.unita).filter(u => M.inCampo(u) && M.parte(u) === fine), io = w.some(u => u.chi === cid), gioco = !!miaParte();
+    const t = !w.length || fine === 'nessuno' ? 'Tutti a terra: pari' : !tra ? (fine === 'voi' ? 'Avete vinto' : 'Siete tutti a terra') : io ? (w.length > 1 ? 'La tua squadra ha vinto' : 'Hai vinto') : `${w.length > 1 ? 'Vincono' : 'Vince'} ${esc(elenco(w.map(u => u.nome)))}`;
+    const bene = tra ? io : fine === 'voi';
+    return `<header class="tocca ${bene ? '' : gioco || !tra ? 'sotto-tiro' : 'altri'}"><div><h2>${t}</h2><p>Turno ${S.turno}</p></div></header>${!M.daMaster(cid) ? '<p class="aspetta">Il master può preparare un altro scontro.</p>'
+      : tra ? '<div class="fila sinistra"><button class="b giallo" data-az="rivincita">Rivincita</button><button class="b" data-az="ricomincia">Cambia sfidanti</button></div>'
+      : '<div class="fila sinistra"><button class="b giallo" data-az="ricomincia" data-via="1">Nuovo scontro</button><button class="b" data-az="ricomincia">Rifai lo stesso</button><button class="b" data-az="nuovoNemico">Arrivano rinforzi</button></div>'}`;
+  }
   if (!id) {
     azzeraSe('n' + S.turno); const miei = Object.values(S.unita).filter(u => u.chi === cid);
     return `<header class="tocca altri"><div><h2>Turno ${S.turno} finito</h2><p>Hanno agito tutti.</p></div></header>${M.daMaster(cid) ? '<button class="b giallo" data-az="nuovoTurno">Nuovo turno: tira l’iniziativa</button>' : '<p class="aspetta">Il turno nuovo lo apre il master.</p>'}${Mia.skill.startsWith('+') && miei[0] ? dettaglio(miei[0], 'attacco') : miei.map(extraRiga).join('')}`;
   }
-  const u = S.unita[id]; azzeraSe(`t${S.turno}${id}${u.azioni}`);
+  const u = S.unita[id], sua = [...S.registro].reverse().find(e => (e.k === 'att' || e.k === 'mossa') && e.da === u.nome); azzeraSe(`t${S.turno}${id}${sua ? sua.i : 0}`);
   if (mio(u) || Mia.altri === id) return `${intesta(u, u.chi === cid ? 'Tocca a te' : `Tocca a ${esc(u.nome)}`)}${Mia.skill ? dettaglio(u, 'attacco') : `${menuMosse(u, 'attacco')}<button class="t" data-az="passa">Passa: tieni l’azione per un clash</button>`}`;
   const miei = Object.values(S.unita).filter(x => x.chi === cid);
-  return `${intesta(u, `Tocca a ${esc(u.nome)}`, 'altri')}<p class="aspetta">${esc(chiE(u) || 'Il master')} sta scegliendo la mossa.</p>${puo ? '<button class="t" data-az="perAltri" data-u="' + u.id + '">Gioco io al suo posto</button>' : ''}${Mia.skill.startsWith('+') && miei[0] ? dettaglio(miei[0], 'attacco') : miei.map(extraRiga).join('')}`;
+  return `${intesta(u, `Tocca a ${esc(u.nome)}`, 'altri')}<p class="aspetta">${esc(chiE(u) || 'Il master')} sta scegliendo la mossa.</p>${alSuoPosto(u) ? '<button class="t" data-az="perAltri" data-u="' + u.id + '">Gioco io al suo posto</button>' : ''}${Mia.skill.startsWith('+') && miei[0] ? dettaglio(miei[0], 'attacco') : miei.map(extraRiga).join('')}`;
 }
 const premi = () => '<div class="fila sinistra"><button class="b pieno" data-az="premio" data-v="ancora">Tira ancora 1d12 (+2 Insanity)</button><button class="b" data-az="premio" data-v="nemici">4 Insanity e 1 Defense Power Down a ogni nemico</button></div>';
 
 /* ── campo ── */
 function ordine() {
   const ora = M.attuale(), at = S.attacco && S.attacco.bers.map(b => b.id) || [];
-  return S.ordine.map(id => S.unita[id]).filter(Boolean).map(u => `<li><button data-az="unita" data-id="${u.id}" class="${u.lato}${u.id === ora ? ' ora' : ''}${at.includes(u.id) ? ' mira' : ''}${!M.vivo(u) ? ' giu' : S.fase === 'gioco' && (!M.libero(u)) ? ' fatto' : ''}" aria-label="${esc(u.nome)}">${volto(u)}${S.fase === 'gioco' && M.vivo(u) ? rombo(u.ini) : ''}${barra(u)}</button></li>`).join('');
+  return S.ordine.map(id => S.unita[id]).filter(Boolean).map(u => `<li><button data-az="unita" data-id="${u.id}" class="${tinta(u)}${u.id === ora ? ' ora' : ''}${at.includes(u.id) ? ' mira' : ''}${!M.vivo(u) ? ' giu' : S.fase === 'gioco' && (!M.libero(u)) ? ' fatto' : ''}" aria-label="${esc(u.nome)}">${volto(u)}${S.fase === 'gioco' && M.vivo(u) ? rombo(u.ini) : ''}${barra(u)}</button></li>`).join('');
 }
-function schiera(lato) {
-  const l = S.ordine.map(id => S.unita[id]).filter(u => u && u.lato === lato);
-  return `<header><h2>${lato === 'voi' ? 'Giocatori' : 'Nemici'}</h2>${lato === 'nemici' && M.daMaster(cid) ? '<button class="t" data-az="nuovoNemico">Aggiungi</button>' : ''}</header>${l.length ? `<ul>${l.map(u => `<li><button class="riga${M.vivo(u) ? '' : ' giu'}" data-az="unita" data-id="${u.id}">${volto(u)}<span class="dati"><span class="r1"><b>${esc(u.nome)}</b><small>${esc(chiE(u) && lato === 'voi' ? chiE(u) : '')}</small></span>${barra(u)}<span class="r2">${M.vivo(u) ? `<span>${nascosta(u) ? '' : `${u.pv}/${u.pvMax} PV`}</span>${u.stMax != null ? `<span>${u.st} stamina</span>` : ''}` : '<span>a terra</span>'}</span>${chips(u)}</span></button></li>`).join('')}</ul>` : `<p class="note">${lato === 'voi' ? 'Nessun personaggio in campo.' : 'Nessun nemico in campo.'}</p>`}`;
+function schiera(q) {
+  const tra = pvp(), p = tra ? miaParte() : '', l = S.ordine.map(id => S.unita[id]).filter(Boolean).filter(u => !tra ? u.lato === q : p ? (M.parte(u) === p) === (q === 'voi') : q === 'voi');
+  if (tra && !p && q === 'nemici') return '';
+  const titolo = !tra ? (q === 'voi' ? 'Giocatori' : 'Nemici') : !p ? 'In campo' : q === 'nemici' ? 'Avversari' : l.length > 1 ? 'La tua squadra' : 'Tu';
+  const guarda = tra && q === 'voi' ? Object.values(S.unita).filter(u => u.lato === 'voi' && u.fuori) : [];
+  return `<header><h2>${titolo}</h2>${!tra && q === 'nemici' && M.daMaster(cid) ? '<button class="t" data-az="nuovoNemico">Aggiungi</button>' : ''}</header>${l.length ? `<ul>${l.map(u => `<li><button class="riga ${tinta(u)}${M.vivo(u) ? '' : ' giu'}" data-az="unita" data-id="${u.id}">${volto(u)}<span class="dati"><span class="r1"><b>${esc(u.nome)}</b><small>${u.lato === 'voi' ? esc(chiE(u)) : ''}</small></span>${barra(u)}<span class="r2">${M.vivo(u) ? `<span>${nascosta(u) ? '' : `${u.pv}/${u.pvMax} PV`}</span>${u.stMax != null ? `<span>${u.st} stamina</span>` : ''}` : '<span>a terra</span>'}</span>${chips(u)}</span></button></li>`).join('')}</ul>` : `<p class="note">${tra ? (q === 'nemici' ? 'Ancora nessun avversario.' : 'Nessuno in campo.') : q === 'voi' ? 'Nessun personaggio in campo.' : 'Nessun nemico in campo.'}</p>`}${guarda.length ? `<p class="note">Guarda${guarda.length > 1 ? 'no' : ''}: ${esc(elenco(guarda.map(u => u.nome)))}</p>` : ''}`;
 }
 function testata() {
   const n = Rete.attive();
-  return `<h1>${S.fase === 'prima' ? 'Arena' : `Turno ${S.turno}`}</h1><p class="linea ${!n ? 'giu' : ''}">${!n ? 'Senza linea, riprovo…' : Stanza.inviando() ? 'Invio…' : ''}</p>${M.daMaster(cid) && S.registro.length ? '<button class="t" data-az="annulla">Annulla mossa</button>' : ''}<button class="t" data-az="guida">Regole</button><button class="b" data-az="stanza" aria-label="Stanza ${esc(S.codice)}"><span class="largo">Stanza&nbsp;</span>${esc(S.codice)}</button>`;
+  return `<h1>${S.fase === 'prima' ? 'Arena' : `Turno ${S.turno}`}</h1><p class="linea ${!n ? 'giu' : ''}">${!n ? 'Senza linea, riprovo…' : Stanza.inviando() ? 'Invio…' : ''}</p>${M.daMaster(cid) && S.registro.length ? '<button class="t" data-az="annulla" aria-label="Annulla l’ultima mossa">Annulla<span class="largo">&nbsp;mossa</span></button>' : ''}<button class="t" data-az="guida">Regole</button><button class="b" data-az="stanza" aria-label="Stanza ${esc(S.codice)}"><span class="largo">Stanza&nbsp;</span>${esc(S.codice)}</button>`;
 }
 
 /* ── disegno ── */
@@ -1269,8 +1330,8 @@ function tutto() {
   if (vista === 'ruoli') { app.className = ''; disegna(app, ruoli()); return; }
   if (!$('#azione')) { app._h = null; app.className = 'gioco'; disegna(app, '<div class="alto"><header id="testata"></header><ol id="ordine"></ol></div><main class="campo"><div class="centro"><section id="azione"></section><section id="esito" aria-live="polite"></section><section id="registro"></section></div><div class="lati"><section id="nemici" class="schiera"></section><section id="voi" class="schiera"></section></div></main>'); ultimoVisto = ''; }
   if (S.registro.length) registro = registro.filter(e => e.i < S.registro[0].i).concat(S.registro); else registro = [];
-  disegna($('#testata'), testata()); disegna($('#ordine'), ordine());
-  disegna($('#azione'), azione()); disegna($('#nemici'), schiera('nemici')); disegna($('#voi'), schiera('voi'));
+  const pezzo = (id, f) => { try { disegna($(id), f()); } catch (e) { console.error(e); } };
+  pezzo('#testata', testata); pezzo('#ordine', ordine); pezzo('#azione', azione); pezzo('#nemici', () => schiera('nemici')); pezzo('#voi', () => schiera('voi'));
   const u = registro[registro.length - 1], g = [...registro].reverse().find(e => e.k === 'att' || e.k === 'mossa' || e.k === 'turno'), segno = g ? JSON.stringify(g) : '';
   if (segno !== ultimoVisto) { const el = $('#esito'); el.classList.remove('nuovo'); disegna(el, g && g.k !== 'turno' ? `<h2>${u === g || g.k !== 'att' ? 'Ultima mossa' : 'Ultimo attacco'}</h2>${voce(g, true)}` : ''); if (ultimoVisto) { void el.offsetWidth; el.classList.add('nuovo'); } ultimoVisto = segno || '-'; }
   disegna($('#registro'), registro.length ? `<h2>Cosa è successo</h2><ol>${[...registro].reverse().filter(e => e !== g || g.k === 'turno').map(e => `<li class="${e.k}">${voce(e)}</li>`).join('')}</ol>` : '');
@@ -1303,14 +1364,14 @@ function foglioStanza() {
   const h = () => `${capo(`Stanza ${esc(S.codice)}`)}<p>Manda questo link agli altri: si apre e si entra col proprio nome.</p><p class="link">${esc(link())}</p><div class="fila sinistra"><button class="b pieno" data-az="invita">${navigator.share ? 'Manda il link' : 'Copia il link'}</button></div>
     <h3>Chi c’è</h3><ul class="gente">${Object.entries(S.persone).map(([k, p]) => `<li class="${p.on ? '' : 'via'}"><b>${esc(p.nome)}</b> ${esc([p.master ? 'master' : '', ...Object.values(S.unita).filter(u => u.chi === k).map(u => u.nome), k === S.host ? 'tiene la stanza' : '', p.on ? '' : 'assente'].filter(Boolean).join(', '))}</li>`).join('')}</ul>
     ${M.daMaster(cid) ? `<h3>Regole della stanza</h3><div class="spunte">${[['finaleClash', 'I danni finali di Rhea valgono solo se vince almeno un clash'], ['poiseZero', 'Il Poise torna a 0 dopo il colpo doppio'], ['vitaNascosta', 'I giocatori non vedono la vita dei nemici']].map(([k, x]) => `<button class="spunta" role="checkbox" aria-checked="${!!S.regole[k]}" data-az="regola" data-id="${k}"><i></i><span>${x}</span></button>`).join('')}</div>` : ''}
-    <div class="fila sinistra"><button class="b" data-az="ruoli">Cambia personaggio o ruolo</button>${M.daMaster(cid) && S.fase !== 'prima' ? '<button class="b" data-az="ricomincia" data-via="1">Chiudi lo scontro e prepara il prossimo</button>' : ''}<button class="t" data-az="esci">Esci dalla stanza</button></div>
+    <div class="fila sinistra"><button class="b" data-az="ruoli">Cambia personaggio o ruolo</button>${M.daMaster(cid) && S.fase !== 'prima' ? `<button class="b" data-az="ricomincia" ${pvp() ? '' : 'data-via="1"'}>Chiudi lo scontro e prepara il prossimo</button>` : ''}<button class="t" data-az="esci">Esci dalla stanza</button></div>
     <p class="note">${Stanza.tengo() ? 'I conti li tiene questa pagina: lasciala aperta.' : ''} Collegato a ${Rete.attive()} server su ${Rete.quante()}.</p>`;
   Foglio.apri(h(), () => disegna($('#foglio'), h()));
 }
 function foglioUnita(id) {
   const h = () => {
     const u = S.unita[id]; if (!u) return `${capo('Non c’è più')}`;
-    const c = u.sch ? SCHEDE[u.sch] : null, posso = M.comanda(cid, u), l = Object.keys(STATUS).filter(k => M.haStatus(u, k)), campi = [u.sch === 'alexei' && ['canto', 'Righe del canto', 6], u.sch === 'rhea' && ['sign', 'The Sign', 2], u.sch === 'femme' && ['inebriata', 'Inebriation', 1], u.sch === 'nice' && ['follia', 'Madness', 3], u.sch === 'nice' && ['friend', 'F.R.I.E.N.D.', 20], u.lato === 'nemici' && ['enchain', 'Enchain', 1]].filter(Boolean);
+    const c = u.sch ? SCHEDE[u.sch] : null, posso = M.comanda(cid, u), l = Object.keys(STATUS).filter(k => M.haStatus(u, k)), campi = [u.sch === 'alexei' && ['canto', 'Righe del canto', 6], u.sch === 'rhea' && ['sign', 'The Sign', 2], u.sch === 'femme' && ['inebriata', 'Inebriation', 1], u.sch === 'nice' && ['follia', 'Madness', 3], u.sch === 'nice' && ['friend', 'F.R.I.E.N.D.', 20], (u.lato === 'nemici' || pvp()) && u.sch !== 'rhea' && ['enchain', 'Enchain', 1], u.sch && ['cyber', 'Ha cyberware', 1]].filter(Boolean);
     return `${capo(esc(c ? c.nome : u.nome))}<div class="tocca altri">${volto(u, 'grande')}<div><p>${c ? esc(c.titolo) : u.umano ? 'Umano' : 'Non umano'}${u.cyber ? ', con cyberware' : ''}</p><p>${[pvTesto(u) && !nascosta(u) ? pvTesto(u) + ' PV' : pvTesto(u), u.stMax != null ? `${u.st}/${u.stMax} stamina` : '', `Speed ${u.sp[0]}-${u.sp[1]}`, c ? `Difesa ${c.dif}` : ''].filter(Boolean).join(', ')}</p>${chips(u)}</div></div>
       ${posso ? `<h3>Correggi</h3><div class="corr"><label>Quanto<input id="quanto" type="number" inputmode="numeric" min="1" value="5"></label><button class="b" data-az="corr" data-u="${id}" data-c="pv" data-s="-1">Togli PV</button><button class="b" data-az="corr" data-u="${id}" data-c="pv" data-s="1">Dai PV</button>${u.stMax != null ? `<button class="b" data-az="corr" data-u="${id}" data-c="st" data-s="-1">Togli stamina</button><button class="b" data-az="corr" data-u="${id}" data-c="st" data-s="1">Dai stamina</button>` : ''}</div>
         <div class="corr"><label>Status<select id="quale">${Object.keys(STATUS).map(k => `<option value="${k}">${STATUS[k].n}</option>`).join('')}</select></label><label>Count<input id="count" type="number" inputmode="numeric" min="1" value="1"></label><button class="b" data-az="corrSt" data-u="${id}">Aggiungi</button></div>
@@ -1329,7 +1390,8 @@ function foglioGuida() {
     <li>Chi viene attaccato subisce, oppure fa un clash. Il clash consuma la sua azione del turno: chi ha già agito può solo subire.</li>
     <li>Nel clash i dadi si confrontano uno alla volta. Chi fa di più colpisce con tutto il valore, in parità spariscono entrambi, i dadi rimasti senza avversario colpiscono.</li>
     <li>Evade che vince schiva e resta per il dado dopo. Block toglie il suo valore dal danno.</li>
-    <li>Quando hanno agito tutti, il master apre il turno nuovo.</li></ol>
+    <li>Quando hanno agito tutti, si apre il turno nuovo. Se c’è un master, lo apre lui.</li></ol>
+    <p>Potete combattere tra di voi, tutti contro tutti o a squadre, oppure insieme contro i nemici del master: si sceglie prima di iniziare. Tra di voi vince chi resta in piedi.</p>
     <h3>Status</h3><ul class="lista">${Object.values(STATUS).map(s => `<li><b>${s.n}</b> ${s.x}</li>`).join('')}</ul>`);
 }
 
@@ -1361,6 +1423,7 @@ document.addEventListener('input', e => {
   if (t.dataset.a != null) { Bozza.att[+t.dataset.a][k] = t.value; if (k === 'tipo') { const y = $('#foglio').scrollTop; Foglio.apri(editor()); $('#foglio').scrollTop = y; } }
   else if (k === 'sp0') Bozza.sp[0] = t.value; else if (k === 'sp1') Bozza.sp[1] = t.value; else Bozza[k] = t.value;
 });
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.sq; if (k) via({ t: 'squadra', id: k, v: e.target.value }); });
 document.addEventListener('submit', e => {
   e.preventDefault(); const q = e.target.dataset.invio;
   if (q === 'entra') { const c = location.hash.slice(1) || ($('#codice') || {}).value; entraIn(c); }
@@ -1383,8 +1446,9 @@ const AZIONI = {
   campo() { vista = 'campo'; $('#app')._h = null; tutto(); scrollTo(0, 0); },
   ruoli() { Foglio.chiudi(); vista = 'ruoli'; $('#app')._h = null; tutto(); scrollTo(0, 0); },
   nuovoNemico() { apriEditor(daModello(2)); },
-  inizia() { via({ t: 'inizia' }); }, nuovoTurno() { via({ t: 'nuovoTurno' }); }, annulla() { via({ t: 'annulla' }); }, ritira() { via({ t: 'ritira' }); },
+  inizia() { via({ t: 'inizia' }); }, nuovoTurno() { via({ t: 'nuovoTurno', da: S.turno }); }, annulla() { via({ t: 'annulla' }); }, ritira() { via({ t: 'ritira' }); },
   ricomincia(b) { Foglio.chiudi(); via({ t: 'ricomincia', via: !!b.dataset.via }); },
+  rivincita() { via({ t: 'ricomincia', subito: true }); }, modo(b) { via({ t: 'modo', v: b.dataset.k }); },
   continua() { Stanza.continua(); },
   mossa(b) {
     Mia.skill = b.dataset.id; Mia.opz = {}; Mia.scelta = ''; Mia.bers = [];
@@ -1406,7 +1470,7 @@ const AZIONI = {
   subisci(b) { via({ t: 'rispondi', chi: b.dataset.u, modo: 'subisce' }); },
   clash() { const u = corrente(), sk = u && M.skillDi(u).find(k => k.id === Mia.skill); if (sk) via({ t: 'rispondi', chi: u.id, modo: sk.annulla ? 'annulla' : 'skill', skill: sk.id, opz: Mia.opz }); },
   onda(b) { via({ t: 'rispondi', chi: b.dataset.u, modo: 'annulla', skill: b.dataset.id }); },
-  extra(b) { if (b.dataset.b) { Mia.skill = '+' + b.dataset.id; const c = Object.values(S.unita).filter(x => M.vivo(x) && x.cyber && x.lato === 'nemici'); Mia.bers = c.length === 1 ? [c[0].id] : []; Mia.exU = b.dataset.u; tutto(); } else via({ t: 'extra', chi: b.dataset.u, id: b.dataset.id }); },
+  extra(b) { if (b.dataset.b) { Mia.skill = '+' + b.dataset.id; const io = S.unita[b.dataset.u], c = Object.values(S.unita).filter(x => M.vivo(x) && x.cyber && M.contro(x, io)); Mia.bers = c.length === 1 ? [c[0].id] : []; Mia.exU = b.dataset.u; tutto(); } else via({ t: 'extra', chi: b.dataset.u, id: b.dataset.id }); },
   extraVia() { via({ t: 'extra', chi: Mia.exU, id: Mia.skill.slice(1), bers: Mia.bers[0] }); Mia.skill = ''; tutto(); },
   premio(b) { via({ t: 'scegli', v: b.dataset.v }); },
   perAltri(b) { Mia.altri = b.dataset.u || 'si'; tutto(); },
