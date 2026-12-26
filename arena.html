@@ -30,7 +30,7 @@ h3 { font-size: 18px; }
 label { display: grid; gap: 4px; font-size: 16px; font-weight: 500; color: var(--tenue); }
 input, select, textarea { width: 100%; min-height: 46px; padding: 9px 12px; background: var(--velo); color: var(--inchiostro); border: 0; border-bottom: 1.5px solid var(--tenue); font-size: 17px; font-weight: 400; }
 textarea { resize: vertical; } input:focus, select:focus, textarea:focus { outline: 0; box-shadow: none; border-bottom: 3px solid var(--giallo); padding-bottom: 7.5px; }
-.fila { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; } .fila > label { flex: 1 1 160px; } .fila > .stretta { flex: 0 1 150px; } .fila.sinistra { align-items: center; gap: 10px 14px; }
+.fila { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; } .fila > label { flex: 1 1 160px; } .fila > .stretta { flex: 0 1 150px; } .fila > label.b { flex: none; } .fila.sinistra { align-items: center; gap: 10px 14px; }
 .note { color: var(--tenue); font-size: 16px; } .note b { color: var(--inchiostro); } .etichetta { font-weight: 600; }
 
 /* ingresso e ruoli */
@@ -55,7 +55,7 @@ textarea { resize: vertical; } input:focus, select:focus, textarea:focus { outli
 .barra { display: block; height: 6px; background: var(--riga); } .barra i { display: block; height: 100%; background: var(--voi); transition: width .5s; } .nemici .barra i { background: var(--male); } .barra.poca i { background: var(--male); }
 
 .campo { display: flex; flex-direction: column; padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); } .centro, .lati { display: contents; }
-.campo section { padding: 18px var(--g); } .campo section:empty { display: none; } #azione { padding-top: 0; display: grid; gap: 14px; } #esito { order: 1; } #nemici { order: 2; } #voi { order: 3; } #registro { order: 4; }
+.campo section { padding: 18px var(--g); } .campo section:empty { display: none; } #azione { padding-top: 0; display: grid; gap: 14px; } #esito { order: 1; } #nemici { order: 2; } #voi { order: 3; } #chat { order: 4; } #registro { order: 5; }
 .campo section > h2, .schiera h2 { font-size: 18px; } .campo section + section, .lati section { border-top: 1.5px solid var(--riga); }
 .tocca { display: flex; gap: 14px; align-items: flex-start; } #azione > .tocca { margin: 0 calc(-1 * var(--g)); padding: 16px var(--g); background: var(--giallo); color: var(--su-giallo); } #azione > .tocca.altri { background: var(--velo); color: var(--inchiostro); } #azione > .tocca.sotto-tiro { background: var(--male); color: #fff; }
 .tocca > div { display: grid; gap: 4px; flex: 1; } .tocca h2 { font-size: 22px; overflow-wrap: anywhere; } .tocca .volto { width: 60px; height: 60px; } .tocca.altri .volto { background: var(--carta); } .tocca .volto.grande { width: 84px; height: 84px; } #azione > .tocca:not(.altri) .chip { color: inherit; } #azione > .tocca:not(.altri) .rombo { background: rgba(255,255,255,.55); color: #0c0a3c; }
@@ -85,21 +85,37 @@ textarea { resize: vertical; } input:focus, select:focus, textarea:focus { outli
 .schiera header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; } .schiera ul { display: grid; } .riga { display: flex; gap: 12px; width: 100%; padding: 10px 0; border-top: 1.5px solid var(--riga); } .riga.giu { opacity: .45; } .dati { flex: 1; display: grid; gap: 4px; align-content: start; } .r1, .r2 { display: flex; justify-content: space-between; gap: 10px; line-height: 1.3; } .r1 b { font-size: 18px; overflow-wrap: anywhere; } .r1 small, .r2 { color: var(--tenue); font-size: 15px; }
 #registro ol { display: grid; } #registro li { padding: 8px 0; border-top: 1.5px solid var(--riga); font-size: 16px; } #registro h2 { padding-bottom: 8px; } #registro summary { cursor: pointer; min-height: 30px; } #registro details[open] summary { padding-bottom: 10px; } #registro .titoletto { font: 700 17px/1.4 var(--nome); } #registro li.turno { background: var(--velo); margin: 0 calc(-1 * var(--g)); padding: 8px var(--g); } #registro .dado .rombo { width: 44px; height: 50px; font-size: 19px; } #registro .duello li { border: 0; padding: 0; min-height: 66px; } #registro .tiri { padding: 4px 0; }
 
+/* chat ed emote */
+#chat { display: grid; gap: 10px; } #chatlista { display: grid; align-content: start; gap: 5px; max-height: 260px; min-height: 60px; overflow-y: auto; overscroll-behavior: contain; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; } #chatlista .mio b { color: var(--tenue); } #chatlista .emo-r { font-size: 17px; }
+#chat form { display: flex; gap: 8px; } #chat form input { flex: 1; } #emoteriga { display: grid; gap: 6px; } .emotes { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 -7px; } .emotes button { width: 46px; height: 44px; display: grid; place-items: center; font-size: 27px; line-height: 1; }
+@media (hover: hover) { .emotes button:hover { background: var(--velo); transform: scale(1.12); } } .emotes button:active { transform: scale(.86); }
+.mira { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .mira button:not(.t) { display: grid; justify-items: center; gap: 2px; max-width: 74px; } .mira small { font-size: 14px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+#vaichat { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 6; gap: 6px; min-height: 48px; } #vaichat .rombo { background: var(--giallo); color: var(--su-giallo); }
+#strato { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; } #strato > * { position: absolute; }
+.emo { transform: translateX(-50%); display: grid; justify-items: center; } .emo-s { font-size: 54px; line-height: 1.1; } .emo-x { display: grid; justify-items: center; padding: 3px 11px 5px; background: var(--inchiostro); color: var(--carta); line-height: 1.2; white-space: nowrap; } .emo-x b { font: 700 18px/1.25 var(--nome); } .emo-x small { font-size: 14px; }
+.volante { font-size: 40px; line-height: 1; } .goccia { font-size: 25px; line-height: 1; } .macchia { transform: translate(-50%, -50%); display: grid; place-items: center; width: 104px; height: 104px; } .macchia > * { grid-area: 1 / 1; } .macchia svg { width: 118px; height: 118px; margin: -7px; } .macchia span { font-size: 38px; line-height: 1; } .macchia b { align-self: end; padding: 1px 9px 3px; background: var(--inchiostro); color: var(--carta); font: 700 16px/1.3 var(--nome); }
+
 dialog { width: min(620px, 100vw); max-width: none; max-height: 100vh; max-height: 100dvh; margin: auto; padding: 0 var(--g) 24px; border: 0; background: var(--carta); color: var(--inchiostro); overflow-y: auto; overscroll-behavior: contain; } dialog::backdrop { background: rgba(8,6,40,.6); }
 dialog[open] { display: grid; gap: 14px; align-content: start; } dialog h3 { margin-top: 10px; } .capo { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 calc(-1 * var(--g)); padding: 12px var(--g); background: var(--carta); border-bottom: 1.5px solid var(--riga); } .capo h2 { font-size: 21px; overflow-wrap: anywhere; }
 .link { padding: 12px; background: var(--velo); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; } .gente li, .lista li { padding: 7px 0; border-top: 1.5px solid var(--riga); } .gente .via { opacity: .5; } .passi { counter-reset: p; display: grid; gap: 10px; } .passi li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; gap: 10px; } .passi li::before { content: counter(p); display: grid; place-items: center; width: 32px; height: 38px; background: var(--giallo); color: var(--su-giallo); font-weight: 600; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .corr { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; } .corr label { flex: 0 0 92px; } .corr label:has(select) { flex: 1 1 180px; } .corr .b { padding: 8px 12px; } .passo { display: flex; align-items: center; gap: 12px; } .passo span { flex: 1; } .passo .b { width: 46px; padding: 0; } .passo b { min-width: 24px; text-align: center; }
-.editor { display: grid; gap: 14px; } .editor fieldset { display: grid; gap: 10px; padding-top: 12px; border-top: 1.5px solid var(--riga); } .quattro { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; align-items: end; }
+.solo-lettori { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); } label.b { position: relative; cursor: pointer; color: inherit; font-size: inherit; } label.b:focus-within { outline: 3px solid var(--giallo); outline-offset: 2px; }
+input[type=range] { min-height: 40px; padding: 0; border: 0; background: none; accent-color: var(--blu); } input[type=range]:focus { border: 0; padding: 0; outline: 3px solid var(--giallo); }
+.editor { display: grid; gap: 14px; } .sks { border-top: 1.5px solid var(--riga); } .sk { border-bottom: 1.5px solid var(--riga); } .sk summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 48px; padding: 11px 0; cursor: pointer; list-style: none; } .sk summary::-webkit-details-marker { display: none; } .sk summary::before { content: ""; flex: none; align-self: center; width: 9px; height: 9px; border: solid var(--inchiostro); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); transition: transform .15s; } .sk[open] > summary::before, .eff[open] > summary::before { transform: rotate(45deg); } .sk summary b { flex: 1 1 auto; font-size: 18px; } .sk summary small { color: var(--tenue); }
+.corpo { display: grid; gap: 14px; padding: 4px 0 14px; } .pezzi { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding-top: 6px; } .pezzo { min-height: 44px; padding: 4px 12px; background: var(--male); color: #fff; font-weight: 600; } .pezzo.evade, .pezzo.block { background: var(--blu); }
+.effetti { display: grid; justify-items: start; } .eff { width: 100%; border-top: 1.5px solid var(--riga); } .eff summary { min-height: 44px; padding: 9px 0; cursor: pointer; list-style: none; text-decoration: underline; text-decoration-color: var(--riga); text-decoration-thickness: 2px; text-underline-offset: 4px; } .eff summary::-webkit-details-marker { display: none; } .eff[open] summary { font-weight: 600; } .campi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 10px; align-items: end; padding: 2px 0 12px; } .campi .t { justify-self: start; }
+.foto { display: flex; gap: 16px; align-items: center; } .cornice { position: relative; flex: none; width: 136px; height: 136px; background: var(--velo); } .cornice canvas, .cornice img { display: block; width: 100%; height: 100%; object-fit: cover; } .cornice canvas { touch-action: none; cursor: grab; } .cornice i { position: absolute; inset: 0; display: grid; place-items: center; font: 700 48px/1 var(--nome); font-style: normal; color: var(--tenue); } .fotocomandi { flex: 1; display: grid; gap: 4px; justify-items: start; } .fotocomandi > label:not(.b) { width: 100%; }
+.segreti li { display: flex; gap: 14px; padding: 12px 0; border-top: 1.5px solid var(--riga); } .segreti li > div { flex: 1; display: grid; gap: 6px; } .segreti b { font: 700 18px/1.3 var(--nome); } .quattro { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; align-items: end; }
 #avvisi { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; display: grid; justify-items: center; padding: 0 var(--g); pointer-events: none; } #avvisi p { max-width: 560px; padding: 14px 18px; background: var(--inchiostro); color: var(--carta); font-weight: 500; }
 
 @media (min-width: 760px) { :root { --g: 24px; }
   .campo { display: grid; grid-template-columns: minmax(0, 1fr) 330px; align-items: start; } .centro, .lati { display: block; } .lati { border-left: 1.5px solid var(--riga); min-height: calc(100vh - 130px); } .lati section { padding: 14px 18px; } .lati section:first-child { border-top: 0; } #ordine { gap: 14px; } }
-@media (min-width: 1160px) { .campo { grid-template-columns: 330px minmax(0, 1fr) 330px; max-width: 1500px; margin: 0 auto; } .lati { display: contents; } .centro { grid-column: 2; grid-row: 1; border: solid var(--riga); border-width: 0 1.5px; min-height: calc(100vh - 130px); } #voi { grid-column: 1; grid-row: 1; border-top: 0; } #nemici { grid-column: 3; grid-row: 1; border-top: 0; } }
+@media (min-width: 1160px) { .campo { grid-template-columns: 330px minmax(0, 1fr) 330px; grid-template-rows: auto 1fr; max-width: 1500px; margin: 0 auto; } .lati { display: contents; } .centro { grid-column: 2; grid-row: 1 / 3; border: solid var(--riga); border-width: 0 1.5px; min-height: calc(100vh - 130px); } #voi { grid-column: 1; grid-row: 1; border-top: 0; } #nemici { grid-column: 3; grid-row: 1 / 3; border-top: 0; } #chat { grid-column: 1; grid-row: 2; padding: 14px 18px; } }
 @media (max-width: 759px) { .largo { display: none; } }
 @media (max-width: 420px) { #testata { gap: 4px 12px; } #testata h1 { font-size: 19px; } .duello li { grid-template-columns: 64px minmax(0, 1fr) 64px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style></head>
-<body><div id="app"></div><dialog id="foglio"></dialog><div id="avvisi" role="status"></div><noscript>Serve JavaScript.</noscript>
+<body><div id="app"></div><div id="strato" aria-hidden="true"></div><dialog id="foglio"></dialog><div id="avvisi" role="status"></div><noscript>Serve JavaScript.</noscript>
 <script>'use strict';
 /* ───────── Status ─────────
    t: a tempo (valgono per certi turni e poi spariscono); gli altri sono count che restano.
@@ -251,6 +267,104 @@ const MODELLI = [
   { m: 'Mostro (non umano)', nome: 'Mostro', pv: 90, sp: [1, 5], umano: false, att: [A('Morso', 5, 12, 1, { st: 'bleed', stn: 2 }), A('Spazzata', 2, 8, 2, { tipo: 'area' })] },
 ];
 
+/* ───────── Righe: una skill scritta in modo che si possa modificare ─────────
+   { id, o: da quale scheda viene, nome, costo, base, dado, d: [tipi dei dadi in ordine],
+     e: [{ w quando, d quale dado (0 tutti), a a chi, k cosa, n quanto, q dal turno dopo, pk/pn quanto costa }],
+     f: { area, una, duro }, x: testo (solo skill speciali) } */
+const Righe = (() => {
+  const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'], TIPI = ['atk', 'evade', 'block'];
+  const QUANDO = { uso: 'Quando la usi', colpo: 'A segno', vinci: 'Se vinci il clash', perdi: 'Se perdi il clash', uccide: 'Se uccidi' };
+  const PAGA = { st: 'stamina', mana: 'Mana loading', charge: 'Charge', funny: 'Funny', insanity: 'Insanity', poise: 'Poise', reject: 'Rejection' };
+  const COSE = { danno: 'danni in più', cura: 'PV curati', stamina: 'stamina', bonus: 'a ogni dado' };
+  const FISSE = ['finale', 'katana', 'distrugge', 'ritorce', 'veloce', 'tag'];
+  const ha = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+  const nomeSt = k => STATUS[k].b || STATUS[k].n;
+  const origine = o => { const [s, i] = String(o || '').split(':'); return ha(SCHEDE, s) ? SCHEDE[s].skill.find(k => k.id === i) || null : null; };
+  const speciale = r => { const k = origine(r.o); return !!k && !!(k.speciale || k.annulla); };
+
+  function daSkill(k, o) {
+    const e = [], metti = (w, d, l, p) => { for (const [a, s, n, q] of l || []) e.push({ w, d, a, k: s, n, q: q === 'dopo' ? 1 : 0, pk: p ? Object.keys(p)[0] : '', pn: p ? Object.values(p)[0] : 0 }); };
+    metti('uso', 0, k.uso);
+    for (const z of k.opz || []) { metti('uso', 0, z.fa, z.paga); metti('colpo', 0, z.colpo, z.alColpo); if (z.bonus) metti('uso', 0, [['io', 'bonus', z.bonus]], z.paga); }
+    (k.dadi || []).forEach((z, i) => { metti('colpo', i + 1, z.colpo); metti('vinci', i + 1, z.vinci); });
+    metti('vinci', 0, k.vinci); metti('perdi', 0, k.perdi); metti('uccide', 0, k.uccide);
+    return { id: k.id, o: o || '', nome: k.nome, costo: k.costo || 0, base: k.base || 0, dado: k.dado || 6, d: (k.dadi || []).map(z => z.t), e, f: { area: !!k.area, una: !!k.unaVolta, duro: (k.dadi || []).some(z => z.duro) }, x: k.speciale || k.annulla ? (k.x || []).join('\n') : '' };
+  }
+  const diScheda = s => SCHEDE[s].skill.map(k => daSkill(k, s + ':' + k.id));
+  /* il formato semplice delle prime versioni: una riga di numeri per attacco */
+  function daVecchio(a, i) {
+    const dif = a.tipo === 'evade' || a.tipo === 'block', mio = a.st && STATUS[a.st] && STATUS[a.st].su === 'io';
+    return { id: 'a' + i, o: '', nome: a.nome, costo: a.costo || 0, base: a.base || 0, dado: a.dado || 6, d: Array.from({ length: Math.max(1, Math.min(8, a.colpi || 1)) }, () => dif ? a.tipo : 'atk'),
+      e: a.st && +a.stn && !dif ? [{ w: 'colpo', d: 0, a: mio ? 'io' : 'lui', k: a.st, n: +a.stn, q: 0, pk: '', pn: 0 }] : [], f: { area: a.tipo === 'area', una: false, duro: false }, x: '' };
+  }
+
+  /* ── parole ── */
+  function cosa(z) {
+    const io = z.a === 'io', dopo = z.q ? ' il turno dopo' : '';
+    if (z.k === 'bonus') return `+${z.n} a ogni dado`;
+    if (z.k === 'cura') return `+${z.n} PV${io ? '' : ' al bersaglio'}`;
+    if (z.k === 'stamina') return `+${z.n} stamina${io ? '' : ' al bersaglio'}`;
+    if (z.k === 'danno') return io ? `${z.n} danni a te` : `altri ${z.n} danni`;
+    const D = STATUS[z.k], n = nomeSt(z.k);
+    if (z.k === 'fermo' && io) return `tu vai in Stun${z.n > 1 ? ` per ${z.n} turni` : ''}${dopo}`;
+    if (D.uno) return `${n}${z.n > 1 ? ` per ${z.n} turni` : ''}${io ? ' a te' : ''}${dopo}`;
+    return (io ? (D.su === 'io' ? `+${z.n} ${n}` : `tu prendi ${z.n} ${n}`) : `${z.n} ${n}${D.su === 'io' ? ' al bersaglio' : ''}`) + dopo;
+  }
+  const quando = z => ({ uso: 'All’uso', colpo: 'A segno', vinci: 'Clash vinto', perdi: 'Clash perso', uccide: 'Se uccide' })[z.w];
+  /* un effetto in una frase */
+  const dire = z => z.pk ? `A scelta${z.w === 'colpo' ? ', se va a segno' : ''}, ${z.pn} ${PAGA[z.pk]}: ${cosa(z)}` : `${z.d ? `${ROM[z.d]}, ${quando(z).toLowerCase()}` : quando(z)}: ${cosa(z)}`;
+  function testi(r, k) {
+    const g = [], unisci = l => l.length < 2 ? l[0] : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+    if (r.f.area) g.push(['Colpisce più bersagli', null]);
+    for (const z of r.e) if (!z.pk) { const q = quando(z), p = z.d ? `${ROM[z.d]}, ${q.toLowerCase()}` : q, v = g.find(x => x[0] === p); if (v) v[1].push(cosa(z)); else g.push([p, [cosa(z)]]); }
+    const t = g.map(([p, l]) => l ? `${p}: ${unisci(l)}` : p);
+    if (k.veloce) t.push(`A segno: altri ${k.veloce} Bleed se la tua iniziativa è più di 6`);
+    if (k.distrugge) t.push('Clash vinto: gli altri dadi del nemico spariscono');
+    if (k.ritorce) t.push(`Clash vinto: ogni altro dado del nemico fa ${k.ritorce} danni a lui`);
+    if (k.finale) t.push('Con The Sign I: 10 danni finali, con The Sign II: 20, una volta sola e se vinci almeno un clash');
+    if (r.f.duro) t.push('Unbreakable: colpisce anche se perde il clash');
+    if (r.f.una) t.push('Una volta per scontro');
+    return t;
+  }
+
+  /* ── dalla riga alla skill che usa il motore ── */
+  const uguali = (a, b) => JSON.stringify([a.nome, a.costo, a.base, a.dado, a.d, a.e, a.f]) === JSON.stringify([b.nome, b.costo, b.base, b.dado, b.d, b.e, b.f]);
+  function aSkill(r) {
+    const k0 = origine(r.o);
+    if (k0 && speciale(r)) return { ...k0, nome: r.nome, costo: r.costo, x: r.x ? r.x.split('\n').map(s => s.trim()).filter(Boolean) : k0.x };
+    if (k0 && uguali(r, daSkill(k0, r.o))) return k0;
+    const k = { id: r.id, nome: r.nome, costo: r.costo, base: r.base, dado: r.dado, area: r.f.area ? 1 : 0, unaVolta: r.f.una ? 1 : 0 };
+    if (k0) for (const f of FISSE) if (k0[f]) k[f] = k0[f];
+    const eff = z => [z.a, z.k, z.n, z.q ? 'dopo' : undefined], prendi = f => { const l = r.e.filter(f).map(eff); return l.length ? l : undefined; };
+    if (r.d.length) k.dadi = r.d.map((t, i) => { const z = { t }; if (t === 'atk' && r.f.duro) z.duro = 1; if (t === 'atk') z.colpo = prendi(x => x.w === 'colpo' && !x.pk && (!x.d || x.d === i + 1)); z.vinci = prendi(x => x.w === 'vinci' && !x.pk && x.d === i + 1); return z; });
+    k.uso = prendi(x => x.w === 'uso' && !x.pk && x.k !== 'bonus');
+    k.vinci = prendi(x => x.w === 'vinci' && !x.pk && !x.d); k.perdi = prendi(x => x.w === 'perdi' && !x.pk); k.uccide = prendi(x => x.w === 'uccide' && !x.pk);
+    k.fisso = r.e.filter(x => x.k === 'bonus' && !x.pk).reduce((a, x) => a + x.n, 0);
+    k.opz = r.e.map((z, i) => { if (!z.pk) return null; const p = { [z.pk]: z.pn }, x = `${z.pn} ${PAGA[z.pk]}: ${cosa(z)}`; return z.w === 'colpo' ? { id: 'o' + i, x: 'Se va a segno, ' + x, alColpo: p, colpo: [eff(z)] } : z.k === 'bonus' ? { id: 'o' + i, x, paga: p, bonus: z.n } : { id: 'o' + i, x, paga: p, fa: [eff(z)] }; }).filter(Boolean);
+    if (!r.d.length && r.e.some(z => z.a === 'lui' && z.w === 'uso')) k.bersaglio = 1;
+    k.x = testi(r, k);
+    return k;
+  }
+
+  /* ── controllo di quello che arriva dalla rete o dal modulo ── */
+  const intero = (v, a, b, se) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : se; };
+  function pulisci(r, i) {
+    r = r || {}; const o = origine(r.o) ? r.o : '';
+    const q = { id: o ? o.split(':')[1] : /^[a-z][a-z0-9]{0,11}$/.test(r.id) ? r.id : 'r' + i, o, nome: String(r.nome || '').trim().slice(0, 60) || 'Attacco', costo: intero(r.costo, 0, 99, 0), base: intero(r.base, 0, 99, 0), dado: intero(r.dado, 2, 100, 6),
+      d: (Array.isArray(r.d) ? r.d : []).filter(t => TIPI.includes(t)).slice(0, 8), e: [], f: { area: !!(r.f && r.f.area), una: !!(r.f && r.f.una), duro: !!(r.f && r.f.duro) }, x: String(r.x || '').slice(0, 600) };
+    q.e = (Array.isArray(r.e) ? r.e : []).slice(0, 16).filter(z => z && ha(QUANDO, z.w) && (ha(COSE, z.k) || ha(STATUS, z.k))).map(z => {
+      if (z.k === 'bonus') z = { ...z, w: 'uso' };
+      const pk = ha(PAGA, z.pk) && (z.w === 'uso' || z.w === 'colpo') ? z.pk : '';
+      return { w: z.w, d: z.w === 'colpo' || z.w === 'vinci' ? Math.min(intero(z.d, 0, 8, 0), q.d.length) : 0, a: z.a === 'io' || z.k === 'bonus' ? 'io' : 'lui', k: z.k, n: intero(z.n, 1, 99, 1), q: z.q && ha(STATUS, z.k) ? 1 : 0, pk, pn: pk ? intero(z.pn, 1, 99, 1) : 0 };
+    });
+    return q;
+  }
+  function pulisciTutte(l) { const visti = new Set(); return (Array.isArray(l) ? l : []).slice(0, 10).map(pulisci).map((r, i) => { while (visti.has(r.id) || r.id === 'libero') r.id = 'r' + i + casualeRiga(); visti.add(r.id); return r; }); }
+  const casualeRiga = () => Math.random().toString(36).slice(2, 7);
+  const nuova = n => ({ id: 'r' + casualeRiga(), o: '', nome: n, costo: 0, base: 3, dado: 6, d: ['atk'], e: [], f: { area: false, una: false, duro: false }, x: '' });
+  return { ROM, QUANDO, PAGA, COSE, origine, speciale, daSkill, diScheda, daVecchio, aSkill, testi, dire, pulisci, pulisciTutte, nuova, intero };
+})();
+
 /* ───────── Motore: tutte le regole, senza pagina e senza rete ─────────
    Lavora su uno stato semplice (JSON). Solo chi tiene la stanza lo fa girare; gli altri lo usano per leggere. */
 const Motore = (() => {
@@ -278,17 +392,12 @@ const Motore = (() => {
     if (!STATUS[k].t) return u.s[k] || 0;
     return u.t.reduce((a, x) => a + (x.k === k && x.da <= turno && x.fino >= turno ? x.n : 0), 0);
   }
-  function daAtt(a, i) {
-    const dif = a.tipo === 'evade' || a.tipo === 'block', mio = a.st && STATUS[a.st].su === 'io';
-    const colpo = a.st && a.stn ? [[mio ? 'io' : 'lui', a.st, a.stn]] : null;
-    const x = [];
-    if (a.tipo === 'area') x.push('Colpisce più bersagli');
-    if (colpo && !dif) x.push(`A segno: ${a.stn} ${nomeSt(a.st)}${mio ? ' a sé' : ''}`);
-    return { id: 'a' + i, nome: a.nome, costo: a.costo || 0, base: a.base, dado: a.dado, difesa: dif ? 1 : 0, area: a.tipo === 'area' ? 1 : 0, x,
-      dadi: Array.from({ length: a.colpi }, () => dif ? { t: a.tipo } : { t: 'atk', colpo }) };
-  }
+  /* la scheda: quella di partenza, oppure quella modificata nella stanza */
+  const schedaDi = u => u.sch ? (S.schede || {})[u.sch] || null : u;
+  const pronte = new WeakMap(), compila = r => { let k = pronte.get(r); if (!k) { k = Righe.aSkill(r); pronte.set(r, k); } return k; };
+  const soloDifesa = sk => !!sk.dadi && !sk.dadi.some(z => z.t === 'atk');
   function skillDi(u) {
-    const l = u.sch ? SCHEDE[u.sch].skill.slice() : (u.att || []).map(daAtt);
+    const f = schedaDi(u), l = f && f.sk ? f.sk.map(compila) : u.sch ? SCHEDE[u.sch].skill.slice() : [];
     for (const k of u.armi || []) for (const m of ARMI[k].mosse) l.push({ base: 0, dado: 20, dadi: [{ t: 'atk' }], costo: 0, arma: k, tag: 'Arma', ...m });
     l.push(LIBERO);
     return l;
@@ -307,7 +416,8 @@ const Motore = (() => {
   function motivo(u, sk, modo) {
     if (!vivo(u)) return 'È a terra';
     if (conta(u, 'fermo')) return 'È in stun';
-    if (modo === 'attacco' && (sk.difesa || sk.annulla)) return 'Solo quando ti attaccano';
+    if (modo === 'attacco' && sk.annulla) return 'Solo quando ti attaccano';
+    if (modo === 'attacco' && soloDifesa(sk) && !(sk.uso || []).length && !(sk.opz || []).length) return 'Da sola, nel tuo turno, non fa niente';
     if (modo === 'risposta' && !sk.dadi && !sk.annulla) return 'Non ha dadi per il clash';
     if (modo === 'risposta' && !sk.gratis && u.azioni < 1) return 'Hai già usato l’azione';
     if (sk.unaVolta && u.usate[sk.id]) return 'Già usata in questo scontro';
@@ -373,7 +483,7 @@ const Motore = (() => {
     if (k === 'cura') { if (!vivo(u)) return; const p = u.pv; u.pv = lim(p + n, 0, u.pvMax); if (u.pv !== p) nota(u, `+${u.pv - p} PV`); return; }
     if (k === 'danno') { ferita(u, Math.max(0, n - conta(u, 'protection')), da, t => `altri ${t} danni`); return; }
     if (!vivo(u)) return;
-    const D = STATUS[k];
+    const D = STATUS[k]; if (!D) return;
     if (D.t) {
       let a = S.turno, z = S.turno;
       if (q === 'dopo') a = z = S.turno + 1;
@@ -452,7 +562,7 @@ const Motore = (() => {
     if (u.stMax != null) u.st = Math.max(0, u.st - (sk.costo || 0));
     if (sk.unaVolta) u.usate[sk.id] = 1;
     effetti(sk.uso, u, altro);
-    const X = { u, sk, opz, bonus: 0, cache: {}, alColpo: [], piu: [], colpiTot: 0 };
+    const X = { u, sk, opz, bonus: sk.fisso || 0, cache: {}, alColpo: [], piu: [], colpiTot: 0 };
     for (const o of opzioni(u, sk)) if (opz[o.id]) {
       paga(u, o.paga); X.bonus += o.bonus || 0; effetti(o.fa, u, altro);
       if (o.alColpo) X.alColpo.push(o);
@@ -461,6 +571,10 @@ const Motore = (() => {
     X.poise = u.s.poise || 0;
     X.dadi = [...X.piu, ...(sk.dadi || []).map((z, i) => ({ base: sk.base || 0, dado: sk.dado, ...z, i }))];
     return X;
+  }
+  function suiBersagli(sk, u, opz, T) {
+    const l = x => (x || []).filter(z => z[0] === 'lui');
+    effetti(l(sk.uso), u, T); for (const o of opzioni(u, sk)) if (opz[o.id]) effetti(l(o.fa), u, T);
   }
   const passivo = u => ({ u, sk: {}, opz: {}, bonus: 0, cache: {}, alColpo: [], dadi: [], poise: 0, colpiTot: 0 });
 
@@ -573,6 +687,7 @@ const Motore = (() => {
     const primo = S.unita[at.bers[0].id];
     N = e.n;
     const L = schiera(U, sk, at.opz, primo); L.area = at.bers.length > 1; L.primo = primo;
+    for (const b of at.bers.slice(1)) suiBersagli(sk, U, at.opz, S.unita[b.id]);
     for (const b of at.bers) {
       const T = S.unita[b.id]; if (!vivo(T)) continue;
       const c = { a: T.nome, l: T.lato, sk: '', righe: [], n: [], pv: [T.pv, 0] }; e.contro.push(c); N = c.n;
@@ -583,6 +698,7 @@ const Motore = (() => {
       c.pv[1] = T.pv;
     }
     N = e.n;
+    if (U.sch === 'nice' && sk.id !== 'libero') dai(U, 'insanity', 1);
     if (L.scarica && S.regole.poiseZero) delete U.s.poise;
     if (sk.arma && (sk.lancia || (sk.unColpo && L.colpiTot))) U.armi = U.armi.filter(k => k !== sk.arma);
     dopoUccisioni();
@@ -690,11 +806,10 @@ const Motore = (() => {
   function pulisci(x) {
     const a = intero(x.sp && x.sp[0], 0, 50, 1), b = intero(x.sp && x.sp[1], 0, 50, 4), sm = intero(x.stMax, 0, 999, null);
     return { nome: String(x.nome || '').trim().slice(0, 32) || 'Senza nome', pvMax: intero(x.pvMax, 1, 9999, 30), sp: [Math.min(a, b), Math.max(a, b)], stMax: sm, umano: x.umano !== false, cyber: !!x.cyber,
-      att: (x.att || []).slice(0, 8).map(q => ({ nome: String(q.nome || '').trim().slice(0, 40) || 'Attacco', base: intero(q.base, 0, 99, 0), dado: intero(q.dado, 2, 100, 6), colpi: intero(q.colpi, 1, 8, 1), costo: intero(q.costo, 0, 99, 0),
-        tipo: ['atk', 'area', 'evade', 'block'].includes(q.tipo) ? q.tipo : 'atk', st: STATUS[q.st] ? q.st : '', stn: intero(q.stn, 0, 99, 0) })) };
+      img: /^[0-9a-f]{16}$/.test(x.img) ? x.img : '', sk: Righe.pulisciTutte(x.sk || (x.att || []).map(Righe.daVecchio)) };
   }
-  const VERSIONE = 2;
-  const nuovo = codice => ({ v: VERSIONE, modo: 'pvp', codice, ep: 1, n: 0, host: '', persone: {}, unita: {}, ordine: [], turno: 0, fase: 'prima', attacco: null, scelta: null, registro: [], ri: 0, ui: 0, regole: { finaleClash: true, poiseZero: false, vitaNascosta: false } });
+  const VERSIONE = 3;
+  const nuovo = codice => ({ v: VERSIONE, modo: 'pvp', codice, ep: 1, n: 0, host: '', persone: {}, unita: {}, ordine: [], schede: {}, segreti: [], turno: 0, fase: 'prima', attacco: null, scelta: null, registro: [], ri: 0, ui: 0, regole: { finaleClash: true, poiseZero: false, vitaNascosta: false } });
 
   /* ── azioni ── */
   const haMaster = () => Object.values(S.persone).some(p => p.master && !p.via);
@@ -713,6 +828,14 @@ const Motore = (() => {
   const puliteOpz = (u, sk, o) => { const r = {}; for (const z of opzioni(u, sk)) if (o && o[z.id]) r[z.id] = 1; return r; };
   function pronti() { if (S.attacco && S.attacco.bers.every(b => b.r)) risolvi(); }
 
+  /* vita, speed e stamina di una scheda pronta, con le modifiche della stanza */
+  const numeri = s => { const c = SCHEDE[s], m = (S.schede || {})[s]; return m ? { pvMax: m.pvMax, sp: m.sp.slice(), stMax: m.stMax } : { pvMax: c.pv, sp: c.sp.slice(), stMax: 20 }; };
+  function applica(u, p) {
+    const pieno = u.pv === u.pvMax, su = p.pvMax - u.pvMax, stp = u.st === u.stMax;
+    if (u.pv) u.pv = pieno ? p.pvMax : lim(u.pv + Math.max(0, su), 1, p.pvMax);
+    u.st = p.stMax == null ? null : u.st == null || stp ? p.stMax : Math.min(u.st, p.stMax);
+    Object.assign(u, p);
+  }
   /* cosa manca per cominciare */
   function manca() {
     const l = vivi();
@@ -725,7 +848,7 @@ const Motore = (() => {
       if (!SCHEDE[m.sch]) no('Scheda sconosciuta.');
       let u = tutti().find(x => x.sch === m.sch);
       if (u && u.chi && u.chi !== cid && S.persone[u.chi] && S.persone[u.chi].on) no(`${u.nome} è già di ${nomeDi(u.chi)}.`);
-      if (!u) { const c = SCHEDE[m.sch]; u = entraInCampo(vuota({ sch: m.sch, nome: c.breve, lato: 'voi', pv: c.pv, pvMax: c.pv, sp: c.sp.slice(), st: 20, stMax: 20, umano: c.umano !== false, cyber: !!c.cyber })); }
+      if (!u) { const c = SCHEDE[m.sch]; u = entraInCampo(vuota({ sch: m.sch, nome: c.breve, lato: 'voi', ...numeri(m.sch), umano: c.umano !== false, cyber: !!c.cyber })); u.pv = u.pvMax; u.st = u.stMax; }
       u.chi = cid;
     },
     prendiU(cid, m) {
@@ -738,12 +861,26 @@ const Motore = (() => {
       const lato = m.lato === 'voi' ? 'voi' : 'nemici'; if (lato === 'nemici' && !daMaster(cid)) no('I nemici li mette il master.');
       if (lato === 'nemici' && pvp()) { if (S.fase !== 'prima') no('Questo è uno scontro tra giocatori.'); S.modo = 'pve'; }
       const p = pulisci(m.dati || {});
-      for (let i = 0, q = intero(m.quanti, 1, 8, 1); i < q; i++) entraInCampo(vuota({ ...JSON.parse(JSON.stringify(p)), nome: unico(p.nome), lato, pv: p.pvMax, st: p.stMax, chi: lato === 'voi' ? cid : '' }));
+      for (let i = 0, q = intero(m.quanti, 1, 8, 1); i < q; i++) entraInCampo(vuota({ ...JSON.parse(JSON.stringify(p)), nome: unico(p.nome), lato, pv: p.pvMax, st: p.stMax, chi: lato === 'voi' ? cid : '', ...(m.segreto ? { segreto: true, di: cid } : {}) }));
     },
     cambia(cid, m) {
       const u = S.unita[m.id] || no('Non c’è più.'); if (!comanda(cid, u) || u.sch) no('Questa scheda non la puoi cambiare.');
-      const p = pulisci(m.dati || {}), su = p.pvMax - u.pvMax; if (p.nome !== u.nome) p.nome = unico(p.nome);
-      Object.assign(u, p); u.pv = lim(u.pv + Math.max(0, su), 0, u.pvMax); u.st = p.stMax == null ? null : u.st == null ? p.stMax : Math.min(u.st, p.stMax);
+      if (S.attacco) no('Prima va chiusa la mossa in corso.');
+      const p = pulisci(m.dati || {}); if (p.nome !== u.nome) p.nome = unico(p.nome);
+      applica(u, p);
+    },
+    /* una delle cinque schede: dati nuovi, oppure niente per tornare a quella originale */
+    scheda(cid, m) {
+      if (!SCHEDE[m.sch]) no('Scheda sconosciuta.'); const u = tutti().find(x => x.sch === m.sch);
+      if (u && !comanda(cid, u)) no('La può cambiare chi la gioca, o il master.'); if (S.attacco) no('Prima va chiusa la mossa in corso.');
+      if (m.dati) { const p = pulisci(m.dati); S.schede[m.sch] = { pvMax: p.pvMax, sp: p.sp, stMax: p.stMax, img: p.img, sk: p.sk }; } else delete S.schede[m.sch];
+      if (u) applica(u, numeri(m.sch));
+      scrivi({ k: 'nota', da: '', l: '', x: `${nomeDi(cid)} ${m.dati ? 'ha cambiato la scheda di' : 'ha rimesso la scheda originale di'} ${SCHEDE[m.sch].breve}` });
+    },
+    /* solo le etichette dei personaggi segreti: il contenuto gira cifrato, a parte */
+    segreti(cid, m) {
+      if (m.via) S.segreti = S.segreti.filter(x => x !== m.via);
+      for (const x of (m.ids || []).slice(0, 60)) if (/^[0-9a-f]{16}$/.test(x) && !S.segreti.includes(x) && S.segreti.length < 80) S.segreti.push(x);
     },
     togli(cid, m) {
       const u = S.unita[m.id]; if (!u) return; if (!comanda(cid, u)) no('Lo può togliere solo il master.');
@@ -779,13 +916,20 @@ const Motore = (() => {
       const sk = trova(u, m.skill), x = motivo(u, sk, 'attacco'); if (x) no(x + '.');
       let b = [...new Set(m.bers || [])].map(id => S.unita[id]).filter(vivo).filter(t => t !== u); if (!sk.area) b = b.slice(0, 1);
       const opz = puliteOpz(u, sk, m.opz), testo = String(m.x || '').slice(0, 200);
-      if ((sk.dadi || sk.bersaglio) && !b.length) no('Scegli un bersaglio.');
+      const secca = !sk.speciale && (!sk.dadi || soloDifesa(sk)); if (secca && !sk.bersaglio) b = [];
+      if ((secca ? sk.bersaglio : sk.dadi || sk.bersaglio) && !b.length) no('Scegli un bersaglio.');
       controllaCosti(u, sk, opz);
       if (sk.speciale) {
         if (sk.scelta && !sk.scelta.some(s => s[0] === m.scelta)) no('Scegli pari o dispari.');
         const e = { k: 'mossa', da: u.nome, l: u.lato, sk: sk.nome, dadi: [], n: [] }; N = e.n; uccisi = [];
         u.azioni--; if (u.stMax != null) u.st -= sk.costo || 0; if (sk.unaVolta) u.usate[sk.id] = 1;
         SPECIALI[sk.speciale](u, b, e, m); if (u.sch === 'nice' && sk.speciale !== 'supernova') dai(u, 'insanity', 1);
+        dopoUccisioni(); scrivi(e); return;
+      }
+      if (secca) {
+        const e = { k: 'mossa', da: u.nome, l: u.lato, sk: sk.nome, x: testo, dadi: [], n: [] }; N = e.n; uccisi = [];
+        schiera(u, sk, opz, b[0] || null); for (const T of b.slice(1)) suiBersagli(sk, u, opz, T);
+        if (u.sch === 'nice') dai(u, 'insanity', 1);
         dopoUccisioni(); scrivi(e); return;
       }
       S.attacco = { da: u.id, skill: sk.id, opz, x: testo, bers: b.map(t => ({ id: t.id, r: null })) };
@@ -870,8 +1014,8 @@ const Motore = (() => {
       if (!daMaster(cid)) no('Lo decide il master.'); if (m.subito && !vincitore()) return;
       for (const u of tutti()) {
         if (m.via && u.lato === 'nemici') { delete S.unita[u.id]; continue; }
-        const { id, chi, sch, nome, lato, pvMax, sp, stMax, umano, cyber, att, friend, sq, fuori, dopo } = u;
-        S.unita[id] = vuota({ id, chi, sch, nome, lato, pvMax, pv: pvMax, sp, stMax, st: stMax, umano, cyber, ...(att ? { att } : {}), ...(friend ? { friend } : {}), ...(sq ? { sq } : {}), ...(fuori && !dopo ? { fuori } : {}) });
+        const { id, chi, sch, nome, lato, pvMax, sp, stMax, umano, cyber, sk, img, segreto, di, friend, sq, fuori, dopo } = u;
+        S.unita[id] = vuota({ id, chi, sch, nome, lato, pvMax, pv: pvMax, sp, stMax, st: stMax, umano, cyber, ...(sk ? { sk } : {}), ...(img ? { img } : {}), ...(segreto ? { segreto, di } : {}), ...(friend ? { friend } : {}), ...(sq ? { sq } : {}), ...(fuori && !dopo ? { fuori } : {}) });
       }
       rifaiOrdine(); S.fase = 'prima'; S.turno = 0; S.attacco = S.scelta = null; scrivi({ k: 'nota', da: '', l: '', x: 'Si ricomincia: tutti di nuovo in forze' });
       if (m.subito && !manca()) AZ.inizia(cid);
@@ -883,11 +1027,11 @@ const Motore = (() => {
     Stop, nuovo, STATI: () => S,
     leggi(s) { S = s; return this; },
     /* uno stato salvato da una versione precedente */
-    aggiorna(s) { if (!s.modo) s.modo = 'pve'; s.v = VERSIONE; return s; },
+    aggiorna(s) { if (!s.modo) s.modo = 'pve'; s.schede = s.schede || {}; s.segreti = s.segreti || []; for (const u of Object.values(s.unita)) if (u.att) { u.sk = Righe.pulisciTutte(u.att.map(Righe.daVecchio)); delete u.att; } s.v = VERSIONE; return s; },
     segna(s, x) { S = s; scrivi({ k: 'nota', da: '', l: '', x }); },
     esegui(s, cid, m) { S = s; N = []; uccisi = []; if (!S.persone[cid]) no('Non sei nella stanza.'); if (!Object.prototype.hasOwnProperty.call(AZ, m.t)) no('Mossa sconosciuta.'); AZ[m.t](cid, m); },
     trucca(f) { d = f; },
-    VERSIONE, vivo, inCampo, parte, contro, manca, presente, conta, skillDi, opzioni, motivo, attuale, libero, extraDi, onde, vincitore, haStatus, nomeSt, comanda, daMaster, haMaster, puoRispondere, daAtt,
+    VERSIONE, vivo, inCampo, parte, contro, manca, presente, conta, skillDi, opzioni, motivo, attuale, libero, extraDi, onde, vincitore, haStatus, nomeSt, comanda, daMaster, haMaster, puoRispondere, soloDifesa, schedaDi, numeri,
   };
 })();
 
@@ -975,10 +1119,10 @@ const Stanza = (() => {
   const mem = { leggi(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, scrivi(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   let cid = ''; try { cid = sessionStorage.getItem('arena:cid') || ''; } catch (e) {}
   if (!cid) { cid = casuale(8); try { sessionStorage.setItem('arena:cid', cid); } catch (e) {} }
-  let S = null, codice = '', nome = '', tengo = false, storia = [], visto = {}, fatte = new Map(), attese = new Map(), eco = 0, giro = 0, sospeso = false, lineaDa = 0, ultimoQui = 0;
+  let S = null, codice = '', nome = '', tengo = false, storia = [], visto = {}, fatte = new Map(), attese = new Map(), eco = 0, giro = 0, sospeso = false, lineaDa = 0, ultimoQui = 0; const storiaA = {};
   const su = { cambia() {}, avviso() {} };
   const piuNuovo = s => !S || s.ep > S.ep || (s.ep === S.ep && s.n > S.n);
-  const SENZA_STORIA = ['master', 'prendi', 'prendiU', 'lascia', 'regola', 'modo', 'squadra'];
+  const SENZA_STORIA = ['master', 'prendi', 'prendiU', 'lascia', 'regola', 'modo', 'squadra', 'segreti'];
 
   function pubblica() { S.n++; S.host = cid; mem.scrivi('arena:stanza', { codice, s: S, ts: Date.now() }); Rete.manda({ t: 'st', s: S }); su.cambia(S); }
   function registra(id, n) {
@@ -1000,11 +1144,11 @@ const Stanza = (() => {
       if (m.t === 'annulla') {
         if (!Motore.leggi(S).daMaster(id)) return 'Le mosse le annulla il master.';
         if (!storia.length) return 'Non c’è niente da annullare.';
-        const v = JSON.parse(storia.pop()); v.persone = S.persone; v.ep = S.ep; v.n = S.n; v.host = S.host; v.regole = S.regole;
+        const v = JSON.parse(storia.pop()); v.persone = S.persone; v.ep = S.ep; v.n = S.n; v.host = S.host; v.regole = S.regole; v.segreti = S.segreti;
         for (const k in v.unita) if (S.unita[k]) v.unita[k].chi = S.unita[k].chi;
         S = v; Motore.segna(S, `${S.persone[id].nome} ha annullato l’ultima mossa`); return '';
       }
-      Motore.esegui(S, id, m);
+      Motore.esegui(S, id, m); if (m.t === 'scheda') mem.scrivi('arena:schede', S.schede);
       if (!SENZA_STORIA.includes(m.t)) { storia.push(prima); if (storia.length > 40) storia.shift(); }
       return '';
     } catch (e) {
@@ -1022,6 +1166,7 @@ const Stanza = (() => {
   }
   Rete.su.stato = () => { if (!Rete.attive()) lineaDa = 0; else if (!lineaDa) lineaDa = Date.now(); if (Rete.attive() && !tengo && !sospeso) Rete.manda({ t: 'ciao', cid, nome }); if (tengo && S) Rete.manda({ t: 'st', s: S }); su.cambia(S); };
   Rete.su.messaggio = o => {
+    if (Allegati.messaggio(o) || Chiacchiere.messaggio(o)) return;
     if (o.t === 'st') {
       if (tengo) { if (o.s.host === cid) return; if (o.s.ep > S.ep || (o.s.ep === S.ep && o.s.host > cid)) { tengo = false; storia = []; } else { if (o.s.ep === S.ep) { S.ep++; pubblica(); } else Rete.manda({ t: 'st', s: S }); return; } }
       eco = Date.now(); if (!piuNuovo(o.s) && !(S && o.s.ep === S.ep && o.s.host !== S.host)) return;
@@ -1036,7 +1181,7 @@ const Stanza = (() => {
     }
     if (!S || !o.cid || o.cid === cid) return;
     visto[o.cid] = Date.now();
-    if (o.t === 'ciao') { registra(o.cid, o.nome); pubblica(); }
+    if (o.t === 'ciao') { registra(o.cid, o.nome); pubblica(); if (Date.now() - (storiaA[o.cid] || 0) > 5000) { storiaA[o.cid] = Date.now(); Chiacchiere.storia(o.cid); } }
     else if (o.t === 'qui') {
       const p = S.persone[o.cid]; if (!p) return Rete.manda({ t: 'chi', per: o.cid });
       if (!p.on || p.via) { p.on = true; p.via = false; pubblica(); } else if (o.ep !== S.ep || o.n !== S.n) Rete.manda({ t: 'st', s: S }); else Rete.manda({ t: 'eco', per: o.cid });
@@ -1065,12 +1210,16 @@ const Stanza = (() => {
   function tieni(s) { tengo = true; S = Motore.aggiorna(s); S.ep++; const ora = Date.now(); for (const id in S.persone) visto[id] = ora; registra(cid, nome); pubblica(); }
   const pulisci = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-  async function apri(n) { nome = n; codice = casuale(5); tengo = false; S = null; storia = []; sospeso = true; await Rete.accendi(codice); sospeso = false; eco = Date.now(); tieni(Motore.nuovo(codice)); ciclo(); return codice; }
+  async function apri(n) { nome = n; codice = casuale(5); tengo = false; S = null; storia = []; sospeso = true; await Rete.accendi(codice); sospeso = false; eco = Date.now();
+    /* le schede cambiate su questo dispositivo valgono anche nella stanza nuova */
+    const s = Motore.nuovo(codice), m = mem.leggi('arena:schede') || {}; for (const k in m) if (SCHEDE[k] && m[k]) s.schede[k] = { ...m[k], sk: Righe.pulisciTutte(m[k].sk) };
+    Allegati.pulizia(new Set([...(mem.leggi('arena:segreti') || []), ...Object.values(s.schede).map(x => x.img)])); Chiacchiere.apri(codice); tieni(s); ciclo(); return codice; }
   /* rientra: se la stanza l'avevo aperta io e nessuno la tiene, la riapro da dove era */
   async function entra(c, n) {
     nome = n; codice = pulisci(c); tengo = false; S = null; storia = []; eco = Date.now(); sospeso = false;
     const m = mem.leggi('arena:stanza'), mia = m && m.codice === codice && Date.now() - m.ts < 86400000 ? m.s : null;
-    await Rete.accendi(codice); ciclo();
+    Allegati.pulizia(new Set([...(mem.leggi('arena:segreti') || []), ...Object.values(mem.leggi('arena:schede') || {}).map(x => x && x.img), ...(mia ? [...Object.values(mia.unita), ...Object.values(mia.schede || {})].map(x => x.img) : [])]));
+    Chiacchiere.apri(codice); await Rete.accendi(codice); ciclo();
     if (mia) { const t0 = Date.now(), v = setInterval(() => { if (S || codice !== mia.codice) return clearInterval(v); if ((Rete.attive() && Date.now() - t0 > 3500) || Date.now() - t0 > 9000) { clearInterval(v); tieni(mia); } }, 400); }
     return codice;
   }
@@ -1087,6 +1236,124 @@ const Stanza = (() => {
     continua() { if (S && !tengo) { const p = S.persone[S.host]; if (p) { p.on = false; p.via = true; } attese.clear(); tieni(S); } },
     storia: () => storia.length,
   };
+})();
+
+/* ───────── Allegati: immagini e personaggi segreti ─────────
+   Viaggiano una volta sola, a parte dallo stato: nello stato c'è solo l'etichetta (l'impronta del contenuto). */
+const Allegati = (() => {
+  const mem = new Map(), chiesti = new Map(), passati = new Map(), K = 'arena:all:', enc = new TextEncoder(), su = { arrivo() {} };
+  const impronta = async v => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(v))).slice(0, 8), x => x.toString(16).padStart(2, '0')).join('');
+  function tieni(id, v) { mem.set(id, v); try { localStorage.setItem(K + id, v); } catch (e) { /* memoria piena: resta per questa volta */ } }
+  function dammi(id, chiedi = true) {
+    if (!id) return null; if (mem.has(id)) return mem.get(id);
+    let v = null; try { v = localStorage.getItem(K + id); } catch (e) {}
+    if (v) { mem.set(id, v); return v; }
+    if (chiedi && Rete.attive() && Date.now() - (chiesti.get(id) || 0) > 3000) { chiesti.set(id, Date.now()); Rete.manda({ t: 'vuoi', id }); }
+    return null;
+  }
+  async function metti(v) { const id = await impronta(v); tieni(id, v); passati.set(id, Date.now()); Rete.manda({ t: 'all', id, v }); return id; }
+  function messaggio(o) {
+    if (o.t === 'vuoi') {
+      if (typeof o.id !== 'string' || !dammi(o.id, false)) return true;
+      /* risponde uno solo: chi tiene la stanza subito, gli altri se nessuno l'ha fatto */
+      setTimeout(() => { if (Date.now() - (passati.get(o.id) || 0) < 1500) return; passati.set(o.id, Date.now()); Rete.manda({ t: 'all', id: o.id, v: mem.get(o.id) }); }, Stanza.tengo() ? 0 : 300 + Math.random() * 900);
+      return true;
+    }
+    if (o.t === 'all') {
+      if (typeof o.id !== 'string' || typeof o.v !== 'string' || o.v.length > 90000) return true; passati.set(o.id, Date.now());
+      if (!mem.has(o.id)) impronta(o.v).then(h => { if (h === o.id) { tieni(o.id, o.v); su.arrivo(o.id); } });
+      return true;
+    }
+    return false;
+  }
+  const FOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+  const foto = id => { const v = dammi(id); return v && FOTO.test(v) ? v : ''; };
+  /* via quello che non serve più a nessuno */
+  function pulizia(usati) { try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.startsWith(K) && !usati.has(k.slice(K.length))) localStorage.removeItem(k); } } catch (e) {} }
+  const salvato = id => { try { return !!localStorage.getItem(K + id); } catch (e) { return false; } };
+  return { su, salvato, dammi, metti, tieni, impronta, messaggio, foto, FOTO, pulizia };
+})();
+
+/* ───────── Personaggi segreti ─────────
+   Ogni personaggio è chiuso con la sua password: fuori si vede solo un blocco cifrato, nemmeno il nome. */
+const Segreti = (() => {
+  const enc = new TextEncoder(), dec = new TextDecoder(), mem = Stanza.mem;
+  const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+  const un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const miei = () => (mem.leggi('arena:segreti') || []).filter(x => /^[0-9a-f]{16}$/.test(x));
+  async function chiave(pw, sale) {
+    const k = await crypto.subtle.importKey('raw', enc.encode(pw.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: sale, iterations: 120000 }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function chiudi(dati, pw) {
+    const sale = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await chiave(pw, sale), enc.encode(JSON.stringify(dati)));
+    return JSON.stringify({ arena: 1, s: b64(sale), i: b64(iv), c: b64(new Uint8Array(c)) });
+  }
+  async function apri(blocco, pw) {
+    try { const o = JSON.parse(blocco), t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un64(o.i) }, await chiave(pw, un64(o.s)), un64(o.c)); return JSON.parse(dec.decode(t)); } catch (e) { return null; }
+  }
+  /* prova la password su tutti: quelli di questo dispositivo e quelli portati nella stanza dagli altri */
+  async function prova(pw) {
+    const S = Stanza.stato(), ids = [...new Set([...miei(), ...((S && S.segreti) || [])])], fine = Date.now() + 4500;
+    while (Date.now() < fine && ids.some(id => !Allegati.dammi(id))) await new Promise(r => setTimeout(r, 200));
+    const l = [];
+    for (const id of ids) { const v = Allegati.dammi(id, false), d = v && await apri(v, pw); if (d) { l.push({ id, dati: d }); if (!miei().includes(id)) mem.scrivi('arena:segreti', [...miei(), id]); } }
+    return l;
+  }
+  async function salva(dati, pw, vecchio) {
+    const id = await Allegati.metti(await chiudi(dati, pw));
+    mem.scrivi('arena:segreti', [...miei().filter(x => x !== vecchio), id]);
+    if (Stanza.stato()) Stanza.azione({ t: 'segreti', ids: [id], via: vecchio || '' });
+    return miei().includes(id) && Allegati.salvato(id);
+  }
+  function togli(id) { mem.scrivi('arena:segreti', miei().filter(x => x !== id)); if (Stanza.stato()) Stanza.azione({ t: 'segreti', ids: [], via: id }); }
+  function condividi() { const S = Stanza.stato(), n = miei().filter(x => !S.segreti.includes(x) && Allegati.dammi(x, false)); if (n.length) Stanza.azione({ t: 'segreti', ids: n }); }
+  function importa(blocchi) { return Promise.all(blocchi.filter(b => typeof b === 'string' && b.length < 90000 && b.startsWith('{"arena":1')).map(b => Allegati.metti(b))).then(ids => { mem.scrivi('arena:segreti', [...new Set([...miei(), ...ids])]); return ids.length; }); }
+  return { miei, prova, salva, togli, condividi, importa, apri, chiudi };
+})();
+
+/* ───────── Chat ed emote ─────────
+   Non passano dallo scontro: vanno dritte da uno a tutti. */
+const EMOTE = [
+  { id: 'ride', s: '😂', n: 'Risata', m: 'scuoti' }, { id: 'piange', s: '😭', n: 'Pianto', m: 'piovi', p: '💧' }, { id: 'clown', s: '🤡', n: 'Clown', m: 'rimbalza' }, { id: 'morto', s: '💀', n: 'Morto', m: 'cade', x: 'Sono morto' },
+  { id: 'gg', s: '🏆', n: 'GG', m: 'rimbalza', x: 'GG' }, { id: 'skill', s: '📉', n: 'Skill issue', m: 'timbro', x: 'Skill issue' }, { id: 'popcorn', s: '🍿', n: 'Popcorn', m: 'dondola', x: 'Continuate pure' }, { id: 'rabbia', s: '😡', n: 'Rabbia', m: 'trema' },
+  { id: 'cuore', s: '❤️', n: 'Cuori', m: 'piovi', p: '❤️', su: 1 }, { id: 'pensa', s: '🤔', n: 'Mah', m: 'dondola', x: 'Mah…' }, { id: 'nat1', s: '🎲', n: 'Fallimento critico', m: 'rotola', x: '1…' }, { id: 'brindisi', s: '🍻', n: 'Brindisi', m: 'rimbalza', x: 'Salute!' },
+];
+const FIRME = {
+  mordred: { id: 'f-mordred', s: '⚡', n: 'Clarent', m: 'piovi', p: '⚡', x: 'Clarent!' }, femme: { id: 'f-femme', s: '🍹', n: 'Hic', m: 'dondola', x: 'Hic!' }, nice: { id: 'f-nice', s: '🎉', n: 'Tadah', m: 'timbro', x: 'Tadah!!' },
+  rhea: { id: 'f-rhea', s: '🙅‍♀️', n: 'Rifiuto', m: 'scuoti', x: 'Mi rifiuto' }, alexei: { id: 'f-alexei', s: '🗡️', n: 'Copia', m: 'piovi', p: '🗡️', x: 'Copiata!' },
+};
+const LANCI = [
+  { id: 'pomodoro', s: '🍅', n: 'Pomodoro', c: '#d42a1e' }, { id: 'ciabatta', s: '🩴', n: 'Ciabatta', c: '#f8d347', x: 'SCIAF!' }, { id: 'torta', s: '🎂', n: 'Torta', c: '#ffe9d2' }, { id: 'pesce', s: '🐟', n: 'Pesce', c: '#7fb4d8', x: 'SPLASH' }, { id: 'rosa', s: '🌹', n: 'Rosa', c: '' },
+];
+const emoteDi = id => EMOTE.find(e => e.id === id) || LANCI.find(e => e.id === id) || Object.values(FIRME).find(e => e.id === id);
+const Chiacchiere = (() => {
+  let l = [], visti = new Set(), ultima = 0; const su = { cambia() {}, emote() {} }, mem = Stanza.mem;
+  const buono = o => o && typeof o.id === 'string' && !visti.has(o.id) && typeof o.n === 'string' && (o.e ? !!emoteDi(o.e) : typeof o.x === 'string');
+  function metti(o, zitto) {
+    if (!buono(o)) return false; visti.add(o.id);
+    l.push({ id: o.id, da: String(o.da || ''), n: o.n.slice(0, 24), x: String(o.x || '').slice(0, 300), ts: +o.ts || 0, ...(o.e ? { e: o.e, u: String(o.u || ''), a: String(o.a || ''), an: String(o.an || '').slice(0, 32) } : {}) });
+    if (l.length > 140) l.splice(0, l.length - 140);
+    if (!zitto) { salva(); su.cambia(o); }
+    return true;
+  }
+  const salva = () => { if (Stanza.codice()) mem.scrivi('arena:chat', { codice: Stanza.codice(), l: l.slice(-80) }); };
+  function apri(codice) { const m = mem.leggi('arena:chat'); l = []; visti = new Set(); if (m && m.codice === codice) for (const o of m.l) metti(o, true); su.cambia(null); }
+  function manda(o) {
+    if (!Rete.attive()) return 'Sei senza linea: riprova tra poco.';
+    const S = Stanza.stato(); o = { t: 'chat', id: casuale(10), da: Stanza.cid, n: ((S && S.persone[Stanza.cid]) || {}).nome || 'Anonimo', ts: Date.now(), ...o };
+    metti(o); if (o.e) su.emote(o); Rete.manda(o); return '';
+  }
+  function parla(x) { x = String(x || '').trim().slice(0, 300); return x ? manda({ x }) : ''; }
+  function emote(e, u, a, an) { const t = Date.now(); if (t - ultima < 600) return ''; ultima = t; return manda({ e, u, a: a || '', an: an || '', x: '' }); }
+  function messaggio(o) {
+    if (o.t === 'chat') { if (metti(o) && o.e) su.emote(o); return true; }
+    if (o.t === 'chatst') { if (o.per === Stanza.cid && Array.isArray(o.l)) { let c = 0; for (const x of o.l.slice(-80)) if (metti(x, true)) c++; if (c) { l.sort((a, b) => a.ts - b.ts); salva(); su.cambia(null); } } return true; }
+    return false;
+  }
+  const storia = per => { if (l.length) Rete.manda({ t: 'chatst', per, l: l.slice(-60) }); };
+  return { su, parla, emote, messaggio, storia, apri, lista: () => l };
 })();
 
 const VOLTI={alexei:'data:image/webp;base64,UklGRkAhAABXRUJQVlA4IDQhAADQiwCdASrwAPAAPmEqkUYkIqGhJ3D9cIAMCWVt6FrLIucEVykr4ACws/VfmQ8xP1/hz+R/b/73i0+j/4fmT/KvyT/L/w/tW7eeAX7m9QWEr61oI61rWY97/0vsCfqx6g+LB+H9RT9Zej3poexvYU/n7B9EMzU18aISf1UZwj3TzPfdNWp5l4sk/q9CayDGfK5/yq2zfG6gaMEKOojUnvtj7SWBqvi+Ej//+lwNVTWWVQPwQLy8K/9zi5DP2UMyaVjM9OPMJ503u7SoTiRIZRi3BVFWncXOKg2WberJrbNxGPGlyJvemnluPGjblWyDydTLA3SzwbznlxuhZHGtH2YryPyoIpPL8qw2eBZqHWkxOmr2h3DTHbEZ1V8u1Z2NS2mgk+EEwOLLK4nMZMXuCSxDI5+nX2L/pmbU+TZLiWudfUN5WehTRMIAkNZYINqvxRVx3/hmXY1kUePekQXZtBUMCtvnXcOwIftC5+FaxuJEKitPwfQSWbWi68y2WG2wM9O9D4jrFJxU4BdTuXgu3ICQ70X/AIUTRxWO8HFVhvEr242Z8idHZJU0rnZC19UmzIlIcWNBGklvRkduXt4uR/n0tQXqZS+ZgoQDnoAsJeuuHDeDr+sD2jWdg6TaOedUdr95+U8LakchZRED4Eesllr/RWtZIgZJfkGEJUaGbCUJCsSwLMEsk7kG3AmWbMit9nhnbr3XfiIrPdR1zds7hlWWp0sQRpxM3n+QFVxRSnTojqxB+97ELlndMcqIcT7BZtY5cKl+P1vplu1KF6quNGdownBHcj80bSTHoAaI7IZLTpsfWSuV/jsLcvgBzfDCowJSx3JpM+bfK40fwmEM2nNOFaNXDDIpfs3Wz7RdkryiYKCz6nSOaynqU4I9Zxke9ht5luxX5pLhYHM7Zef2f4Ct9rPLlMYbg+7CsheZ23EmkuxSRx40Zfo7Pfo9Fj1SrSFsgCvNkTTBzGk8R59EEMkYuI29rL8bQTu9vlSYkNzgmmD4dtJ7nveEHcduGnOzXz3rxLKyZCJwPt1um7fHPKv0/e5k50bo1o0Lh9M3a7m7VLeIkbfsRrDO1i6NFM5P6CqFynrMPw3KJFf84n36f5bisYcEUAuiBJEVnazy3dpbgqxMDLI8oM2tNK+7EjxTjhOWYJLu5tkEob8H1mE4EOvy5xceBFIHwJUF2ceZx2J2LHVSFLflP+xNoWJbcSwBbfOJcqAJSgXIgzEGfL5ZCDxI0+Kyp0bQ1Lz7cTWoVfSVhZ49GelOt8dI8w1Rl3mj40mJ8LSk8XHkurnLt28Egq8HBIYbjpcUy2DOYLVWUD82YJhYgkumlCOu6t3m9wZ3swMImyiBjRKl3YDWv/UHLt9eLczTQNwl8tIrB4KWXnhqaJb52CnrUWwRhq7onZ2X8PQHsPR5G4UJUFTQirthr4Zx+x3ZZ7Hx62HRn+Uk98UPub3s8d/RzaQdxs6tb6chqlS4x3+nQvOu5er9gVRJ3DO7aayZLiLbxAD+/nyUAABGPkXtHT8rhd/QXje1+XjvjDU+u900tw6V+//jMC8xtAAL9v6h+5HV++pwyJRcH5mg9mlCc1Cx+8lLCADxx8pdgsi801jEX/ao0nre0w9Uqe2/wy32qHopZr4mO0nr79Md7TlNddlpJersOwkNjb3EcuDPJcozTlWQ5ns9uI/VmYT7U+adLTUGyJl0nH/BB2j8d9QhUU9+gMA9glWSHnp51naOrMRTyavChhPeuWRWmNzgXlg/eYB5gM/BYJzID2tl1psImKxXvvrRXTwhCcOXAKgU0rPVc2GMSYr7g+gIxChSVp5YiowYDXhfqPYxVKaD7kx+68IOshyHm9gh+qgkD4HEnuLqAWUKbrFZAhC+5hmmDTnt08yggd3yW70MOHzK+HbOvn8j9RKqvd1F9jkUBF6QYUL18ziNpUFV5nJfrOl2lg87v2AkI0HjS4HhuEHIK2VpOc2NAqOIzF8KI++g3Cjmg5JNcunWeZUx5jIvhs2m0fpN3tsQFuxb9fJHjA0epVpjI95b1YIcemEc3dZ4TbC1URHpA5B5u2QNFaKrYu0sya/N18AAA/KFu7r8w/o3Q3kugqH/O7Rh87Zr5RL+kcoXJB4G927c0mNbp3G/fuo9+wT12lFR5wR5cfq9re6NKPg5ZmUcK6u16hacvVzEw3K7ULGVeM/4AeC3E82F1vBm36fZB8FHkStfINiKZX9/ICjFsAEN1zsgXEBQgUv0rz/JuU0FABTa8FqgtbrtQZ8mfHpvYLfLz+jyw9VOqqgvyO18P5XJiOxxs48l+Oo46AFEfmKHtZXRNs43K81YEGLJlp3BsvKmeL2Uez0vVPoRLYJMnHcmlsHYMK5dSBLzRNcTaAyS+FPRacuevFcNu/NfZzxNEBjZYKC0PtSH87NHyVL/3CzWm71C+CEExSa2II7PEytGsw6exhsHC6GbCvezLfdWrwrGmGo+aoXAwpFoKGWU8ZwTDM6PtlLxI2rkYbq1wT5N74AJFKc1HB6O8xGOEySpZeNJlWH/PHKJSc5julXamZa+PbzGyFDgu7r/h45+LTZ6wFzY72NonnPOhc67b6D0lyLr6N92574kwL1mlKp/wy+UvPAe+v0YuuR8ey4pzcYvRsuuFUfg08qMaunH44NMMOnuC/4MAfreFUnq5uRsvBZqKPzImjFh9DmIVBPvyHiBfY1OZYi9RWrbmw5KOscbjbR72iq/c+4gDl5q9OrJoWLT9Sq4/1g+T0b1p8y9XpooMCKiwzRGpcbNiG0sME2vslUAzpyRgopMls/HaRXHEnm8d5qmGIdxeX9VXjyo7qbB+Gzi4bE4MgfAv9UoRf51I/PcCPQGiXxCyWKGofuBl5fCcAZzOBtpEXQk6PC3EDzm1t143lpxhjAOQIuYd7e92KeHsgn66I6gPTI2qB1YnVnzw7WTxPhstxceILOrQdrxzhUHH2nRm+A2r0yynTicbBa7R3Rvr/1d+sNjMkExjkvi692eXinr3LxfnyiLrzHlhE5G3iK4r0IJewjaWr2FtWSpk8+0gB7yQXXfExlu2tKvn7ygkh0M0KkaB6VvK7cGJfyhFEmob6cWQfYGUJiOPZDZ0zKDGeA1i117a+8tg5OZ+PpRIVqnjtzSXYr54WSUsBdGLKNFTtc2uHhBicOUWBx4XsgCk5wBr6+uyZiDDJprFX38iuAnh5kAtz1gNtyDZQEVp28gtmd6V2hrfsrkw7iERq9fTMQr6CE9DC5sflB6n2DPC9MNIifvqMCSbxx2ciIsoJ9zlAclrqdGaus2SSgahDkZstMSnZfn93+c/X/pOB0Kj1/ht3uB6CqHSIrCABRIMbWNUoXh0f/c/Ze9bavzWHiyVbcjVYgfl5lx6bkguPoB359FTMq+PQCAGzmOw7zOEFZtD7oV9tHH2EHzpxbJz8mAuzwe0kslXTQZGY+FwfKyonGAwaod/UoMxtrIZ9Pv2o/wsbm9J+HXAt08EV7pmzJd/ZcsfgpzbJ93nLtpRGy54hC3jWGFc3VtqeGZSjNWoSOxW8BYTaYs/9NxeD9cXeYp+qyaQaO3iWP+dxPpfwsE7Jzgq9qCETzArObivB8J0y6hEXKB7hwZ5VoBEPcmWpbBZbeYMud66W5mOgT6jnATV2osNC/qhDNYGpxRwYrSQi1cwPny9a0UenoSBBQsXDAueX3gehDgHho7r/ykmpHSbxI1aEwF/RXTVztioerLiCejFs4/eQoZ2cwBUayVSaY2gm1X68jz34Ykpst3+vG8P6JX7zPwgrQP0sF/q3RZZC8Y8l55dZRJAEnNbQdxu3PCqfTWSXccAhSbrX2YtgpEUCxDoKJUo9dg0joAY8WNIVVedRbjtd8xyM5VNMatQqbUO8KNtxG6OlcI2xbola/E3QvoGZOsrKIj+qSLvuIPOsw29Ttf5E5sLvItlrBlNfLZHgxtdT12NTrgUfCZfMOP1JrtwcCeznHTI1mpMs23aomd3t42rW9GbXVIHqq6LBCMGg7xI38eLi9dLHBikGfim31cCAZgHpqis3qA7kQFN0/Ukny85he3nAbRsHN2sMG+oc2C3398SksrGNzZaiK4Yt6HH97lNz8he7bd2v4Yl29448Bq8QlRTrlbIoAgWV77NPR3zwYrre703/95t/Wk2+AwV8Jl/IHtHevB7gc4yMP/Gy823zCxQCyMvCkmlc/9Bk4fm5skphk4rOn4jVIO0FwElIhZ3AKYziCBix0WIzwEiB6BizXK/Q+Aa2FBSkil4vYruZUvf7sZYLA0iXO5FTF8irWkzYBYrzmOvHkj/mGlckAUhhpaDNRrpkBUJwmtE0si2cAfQRo69ivFjT0q/H4WzTmx+TICJdAOlCBHfQ4nWWxQgJXtrIM5HTvMCHdpQ1oiZfQIakP9QHGrz9zgSJvkSoWPSLKDN/QBu9YrvGBHhY/23oiajjvmJBWZOUqlZypv2SND0nrQe9BLVZ5Jwj7Qnqmj6dVDl4sIGxMuA4t/6Vh8/9K/4k1unnyb8jY+xGUcKaY1/3UjXGDGEPrxTUIxSEYPMnkibanp0GQ/FgUBo1M/hxUu6y/dddLSzjxq2TvO32u2G2EiIPDfJ/MOmx4MTEPE6PaazUIZeRlAbIxgpnWmLu14h4tvqBDww3AiawQQMSubisiHgq8059IXjQex01hSS3sJelUeNkDCo+PNIxpD+/5L2HPW6WyJYcMeS0gG4BDilcyTj2ufAa9jfXtqc/LdqEdPOzUu6Q5RApHOERCRCPF2Uwc9ngSmtyiuHBArD2Q2p3XjbCCxqGTob9GMhY9HcBfVhhpuh/1GF5s4ltIMTZImdazNjc7i7yR7rPZKyp5LoDKdr+4bzjcAVmYm3c6FP9X2BvKbFW942HlSawhyTC7GeBN5oYBtLe+QGDaKQoXyL0En4f7+NR1cDzKNjYIEBf1kFfBbRqxvC/qixWsmSYKV581sBX89bSplkKQ95AmAC9ShubD7iX4FlWuLFzLID32UQ/N+PdtxoP9inALIUV+a+r9LhEptyh+58QpCy/2p/dNUDmXLq+LuC1ctlb3NuctyadfaQNdj3nT45x7xgzzDr/pcqB+EVw+XPrLdN5TIteCWO0wwx8mD8/KdQWqsecw0NchfxHxWX1uWf+LDcvtHJWCQj+tfs+7XUC3rwz9y7VtRDRJEu/VyKaYnp3wxhlQC6ncg+SpbeGatYrB6bNg9zCXAoN9orMc8Dx4AboiWe9MxVgpTfkJGbzBW7HZO5xgIuGQEFXgtIOoWmn0Q8i1ANusQUgm7qegQ7VRXM0WoIefFlsrwoqUJ9RtcH4CVONnMyMFkPg+EJkSKXPFRzm0rzaTtgOQd4NGfaxQ1vZwOIsOOnv56U3S8CcmgwffJXuhcqTBRek7uAoM1YBjV79K1ZuU+vCgfE8DOX+vs6uLwHj068n2swQKGeDVMkKdAnfBMaYpBUKL+wX2A5bvZAOl2rYZX4OpZ4NvpDriOTysGe1Qc/TNQm9uOwQVTLjhpc01hK1AjQw9u6BoJ2iQT8jMabsDrNI0AoTxFr2U/Nn77HmF8V6egkWJ3s2PTfiggKSqiZseKI8MOyMix7bD06JHrpNvt8YIRQfSajJvC4pIRj+tBlQs2zHtMzUzG30mPryk2bqxzyG+coMXr9SoMirvXdbgNUKUZaWmcyG3Qzy1LUle255bUC5evcN3xdOX7xdVUsu5D6KgvUp3pnMDzcGMdres/T1jC3W+uaF/57LKbzywrzCVqFWmrH/fmYS+kVrpltDRsTvVK9v3BmqNt+KXCDo6STn4CFfvgjv+lBf7487q9QMMFh3dojLAwe3xIbudjix3qz0h/MmJnxUgN8s3dTsMS7s0eZOVstSmxQ9OPGHlzrFxhY9U++rEtlRATnVQFxCL8lvT6Qu9uw+h3mYBwFaHNZKETwfO4qovsWVldEkC+cxjhDOa1Iv5O2nvMH3R7x50CF+f8WTMFg/28zizlkkR3qMdthC9KD3wClviJFrlBA2pv1ZDPxPhLzYK717DIyvSAq8UvCef3RXDN1t4SIosiOKHK5cERv23InqP91m6L6uPNr6Iga1lBmyNvyyZ3wbkQYOS+nQJGozH0iQxiNO/VZ/WXIhNWH4V628WzQ93nSbji/MpWdRGa+nBZDIIVtIzAdx/cMlzf5E+O0n7cWsH++sj6qB8nOjvPVeTF3U9BQGjLi+XRXq8qB4yb5PL7lRYGfj/eBV1t8zE/bBFrbh2wgrhYa9EBJFMxMS8qUjgwUpS7QVdP6O+XrdlrXPc6n4Xy337HNi6Xj9X+8vUO2j9Ts/rckxi6FIX25K+efky9G69feO0irDejWIn13grppyjqw+12f/VAnysdz+vMh3/J8b/IuQkuyskeQ71X7iunG/5rQ1aoG91pXj8FGyEQRPpSf0e95hpx1zPFUBq5zJEPv/nlizT85zmFYWD7lzW29V8fGoB17wakswXAZ9ahZhREmW6iU8DOQ2FHpc3Uf79GpqnHDnj4VxUyzCROexuTNZ1c1OSPH0wrMuszXuGndRgQMZjEdDYLQHANVINv3W9TwTBwW1VejGGVj3SM9SNifaqMOZ68YsJo3GQGyX4Z5ndHC6l7dALOjV528d/ISFkzEKHDTlpOKjspUHgM8hX/MXVe1jP/K+7nlERPbUxNmyqWcygQyYzwFTvfvM+teRQEHRRyMv6qDbWAWVIlaXMXooP/Z4XnG/PX1tcd/W6sU1dxvx625uzblfuGraIT0f/Uoo4/dd1vsZxXfQzgWebqPevtBNtYb4A+uBxmp+Ue86AtiL6MQH4I5eVPdIGznSn72+ipuQewLpqPxmgxjDayR1LO9Sxvm9xkfGek8KXklMVs30gWs5ddtnZSKnbltD9mHzWblO3mP20VGJDFNDUiNZp/wCIqWCVzCpCbm02DBXNh0GI1p2i8VlD7hbDJkH+ahs46Q6L3CDrjimRAvY4DZ3OelipVX43HYF1S10/n56xV9W8UnfaxYNMSnrNfzV6hqFRDKjOWN4eThA8qI5Rhfsr3ctu9OxCm4gtDiMDPcbMYsgDU6s06VL6Tv0wAdQNmKEUs04hVYLqRNClskFEaQhRnQjpfrF3NGMW3P/mPQj6ZT+CJFa0OuosN7zErrhcPH4rqTzg78lGXS4Fibnb24BGJUDbMcR0MGcbdi9Q00ycCEHlqoMfhRWn/kiS5co+s/QOUONSzdTPDp+9yCuideolx4s6OlnS6XHVDViUE6vFLsLkuh30pyYwT8jVd+0INhgIWf5lg0GpTfgI9HlgzizoApnkug8Z84/FvhAdblGQJqKM9t5vB39uV4ZW4LEWv07a6dyNUvOUl7fiGA77pFgeonZVqCxw4DzXAu6bTJoMRG2Hm65K7ics7gzN0l0+zC5OxrCqQHpcVjvua3q97TeIOxUwLZ5uaU2o1yehbN/7sRHFrMh/IonILT4vYSWGOZ6hOzUZ8EzvwjsLXFs2knGu0KVyWdxaps0NWOCxDuooTT3JKw0C2UteyHAPfU93etAJluH4pXLoaU/khfXhGqYLNHcuycyNiokFWd8CaRPA3YWnYIbV7vs3Ad3UkDmEnaAtu6J1Lf3bIJPVvRrtOcibwFUtZtVBs8m6loXR6/Sq8saXJNntwf0P3SU8z5c698dkAsj7rO9CB07cytouu7AEBur4jS79hWRXXNSSQzJOtuFnXoJQH9H9sjZ+jj8NVoqDmhKTwPY+WTeTSKS2Mqqn7DqUwr2trjafwJqrSg9C60AxFIEEa1m06QofVRG8FazQa7tED8OqE9m0XfDR6SxCBpqoVB1A0tY0QtoRdT6+8Kp5HWNPumR7ljzH/pl27wBNLU+ym5q/85oQzC2CHoK/ctJZTeAqUsbYIRFyZVfsUaQc4c1YYabn/TBC0xx+Uxre1ZISIzXMRq3YnR9/WmPb/MPpvEkyQw92+W3NMhRC08g9mWfXyyrvpDYxmmBDTdIiZV+GvrqxFP0vxIyXlEB5s+lmaXOcHDwEUH0FxKz4TBQRct6y2BbDKPbuJ2BTzRdM6lCg6yYME9S5uB3Hub/wuOgGqIHDPshVo7ZA51I5NEdV6gDMoKAZWtMSonUBi5aDx+Tqh1I5Axy8B7Q3abggoesh/Gl2V3krxiw7G6b931qxQoIJO+ibeUn7DbCwn2aFMJMEmDOIJgh7XJd8dgwIfkDG0wtlem+f5NxEmgqx4jsiTHMvNIvvP4Q3bRSmMLG+cCFpc9jUPFozoxoAKdJrmCMD4OEqvPKRrvG+ZZxwSC0rFKAiT/YFdsiXHvFvUb7UwG9SxE9w7DFqNZ91LjlaIGZju8+/DdBZ5N4WHvfv19vA2Wa14BB/95StVP7p8dC1VKkixr8F9ocRSpgHgna4rO7cTPUOWUrWYykPl5U6fKpmLaALb9exfRzn2zqhOHie5mq07n1bFVm/kPWU3tbd04++l8Ft5zEefm8EWdyQGMrhzSEN9s/SOxLQqsc5HZ1Hq7JxXoFwTH3fM6pTI5RW1IKfTaFpdI+fu3QDk7t2oJilIoxq5TSvDBboI5SrFrbm1y7k8CmMRPeHX3/BCRXDEsb6qkaotbEBYVsfjURtWruWjqvRZdqQNxEFtJv112tTb03sxhbKCCqiI5WSYDzlMHZL1xED480oalix4kiH74HaAExXoWyJLrxcmy046XbJpSAYp1NuDtJm9/OkU+XXhBpTsvAreGbdOD4Z9b/x5m5y8lrxhW0WaC4AcadtJIGaTlGswQ6+IEdZNcoMJ1fe1onYGz+Uc5sLu+wCJQ/SjDKOwIbAqLb/QF1VVDdVvH54YLMhLHPP07/vCrP0fs+DiDryA/JNjjHv5H395aUCiHZHI7cYGCcsY2Z3FDV2+R7s6YPWDw0f/Qrzz+KWkba7NhzZYHP4G7/AxUt0VsPNp9q3txzsOSYlYtYHWA4L8RBnQiERm8XxnHp8gju4zahVBvLvmrRTLfIIQcg7B8z/aAjRqwSIlEwCIWgFpvgvNVf6aBHOIN44KYY2yOqjkyxNhtUETRb4f4feOMfDmlpXgCafCSWh817P3JwaNFA4GAkANUjkBwRJktXFRhheG7Xq4UIDpXuCvCjsxINYzM0m2UgUWGUPvNI3oPXFfe1S6bquflssjqtk85mw3PgXwNfsrUmJOu3MqPIOJZ36NCgrgMx3YmKiz9fZt9nmdVkfPuWTBRzE0rUbbBF9jhZDoc2Qi2/jD9qFKp85HeJV7P7nUioH0rwvsxWb8ofd6lgPH7gwmzW1luj0Dmid6KyyJm+pQufiUezfWZgKiYh9YZGlXOK78BbTrBtuq16xgattL4j/E0RBMGUNx31xBLzqLg6QkaSnuR3FIrNJdi3vCsH9NC8EMr7LRbkcD3Fft9LyRYZFm/SMZwQC+BZp6jecUQ8590OHkJSYT3im9tgQGRwcV0hx+pKogshNWcAe1iqQI/lfB0CcJlcJam6ghhXbK8jvMAso3XqjVo8O5TfNfNz5Vx5nCxlb73nOMO2pdhCM4xGQkT1cAUvwLKGR8BJkn8hmehUuZADXgDH/LrpmtT6o7/I52KgrW5ozQamycxcllmFx3rmXhrE5MYCq2Ef9kceTpTx/o6Zxy6LpR7KUXZqP1ZsWfnRc21tzw50Ao/87rUuEzIf1Yyu9R695jQt7OKwGFtKDbmC6obdq690A1eaL8cRAqMeQykaJg24twv+xGcEk5ygDfSpq0pTdN/RA7YJ4d74NVokBUzaKbqq/aLVK1FHXHykYno2WQSRgF7oaSOl72t6ZdJbqREC/9Ehk9fNNUtkS4Q6c/9gqwHRkvkj2L5s1qFjWs/AaewE9GHxSP8aUT3u0hDH5n3KB4GDEJ0vL94bTkDJP7Jswv84nc+GYg7u8CDU2g5Fc2KXYIpKj4dXFz/okAl/Jp9B0sFpvB0IfuWGI/MTxdxz4jpkitvh0yvS8oRhlWR1m1jN+G+3lC1YfJbss89Vgo3cmwcS+cJD4SVBcgt7LW152EaONo9sJaXEDNfxGGkVEbY5EFhU4apl6PihXZxz9eBJqS3Jlo+LEAj9D3n3wOLMfRxe+Tqfa7w2S2qY0CT8WxHSN/9UsR/3+8LyfB67qPr9yeG/xPtfYAbD1lsk75iHF93WNBq6ldHbTeRw3FmELGJipELlung8+Gi9Ii3uVmqCggKD2Z7MSxT8ZS0Jljmg+Y/1bHmm518sPbdpp+1ZWOPQz9Iytl3vfmQNoMhhl1QULqzOVPr4/HFKmcUfL9kNL2OemukTPNz1o12N8AmbfbJ2C7SnnEBGcMe1Jke/Vs6xYbsA2J1Q+fu2AfSj5G65fWSWYq1GBJBYHqfak82ums7u6xv5lDcqGOzj/rerx7A3CEVLHek+KzpN9WMBBAGw9k7e4VH58Wv90O0S7FB+TObyLC2KfKeCNM0ETHZifETcbaLlvgwXzDlFP9EuRK/OdX+jjUixEMA1uqqE8hyXFLzF9J2M0xXJPhm2nieoJ68Lj/oJu2tIZjCdlvzlHJEO8B51KUTKJd3zlUCT7vMYsjevDU0cNCklcxPXYbO6jumAf4FmFYAHGD2F5PVn1Fl1MvxBtW8Qxk5tl6W84L7vpsPziU56oG1xBY4VfEOmVu6xNixpJwoPe6dxnh4kNFO5QRqX9h1JA4CfcISbzEugDcD3Rioha/bqbqy/Xmt9X1FrPqmKr4Zx6c9QxCiQRivpqWuragY1QcJFWxNmJMFW8zzNkQDyYU47kSkECXEHbf+yM9yET1DbGsuKpidbznT2JUcPCkGpxCM8BNjX1NmIM7fH0th+iTfyxWz3IKqBusT056I8P293RK7ThvFktlPbaPBEcmt5Jv9I2T9iRMpRQ/wTKnl12aV1XDc5AGH4I/+2ldivTLK/n9M7FYhZnVs2+3zNZEwd3i0zaQHH2SH+siMMhPEPB0/JfQLUcRQWeJ/+4ZhKqqeLNxmZidaYul1WdnA4fp7AwzJgLPhb//Bp0kHNr3Qet55rz5bxbh5liQUDvtdbKVgv5gReWf6+bXFXKGqHEv65noLoHD0BPtNEwKGY5IsnzAX1p2x7xMZdrgtvadPs1i8qv1kZckRJPRpgIWdFwZwpJCsTjX+lh5pXiUm8iFO/h9PfG5FOUOad525YgkDKTsiWZ/rFShfHz/uPcTYKdyiMJczemiLUw4TdHPIoz5UWG8rykUASG4jkvm4KmrfRabdAzsLPGmDFU0wS6R26h5tqOnX4L7P0UMKuzULRnYtOK0HDprbo25hQjVrlAWsbz4iXJn5NaoQJK3dlcSNavxPHMJolwLnP0+bndXIRIDgKP9GyK/fyWow1W3JD3MAlTOM2pIkcPBfmPvATlgrJpgYAAA',femme:'data:image/webp;base64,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',mordred:'data:image/webp;base64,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',nice:'data:image/webp;base64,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',rhea:'data:image/webp;base64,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'};
@@ -1115,7 +1382,8 @@ const miaParte = () => { const u = Object.values(S.unita).find(x => x.chi === ci
 const tinta = u => { if (!pvp()) return u.lato; const p = miaParte(); return p && M.parte(u) !== p ? 'nemici' : 'voi'; };
 const tintaNome = (n, l) => { const u = Object.values(S.unita).find(x => x.nome === n); return u ? tinta(u) : l || 'voi'; };
 const chiE = u => u.chi && S.persone[u.chi] ? S.persone[u.chi].nome : u.lato === 'nemici' ? (Object.values(S.persone).find(p => p.master && p.on) || {}).nome || 'master' : '';
-const volto = (u, k = '') => `<span class="volto ${tinta(u)} ${k}">${u.sch ? `<img src="${VOLTI[u.sch]}" alt="">` : `<i>${esc((u.nome || '?')[0].toUpperCase())}</i>`}</span>`;
+const fotoDi = u => { const id = u.img || (u.sch && S.schede && S.schede[u.sch] && S.schede[u.sch].img) || ''; return (id && Allegati.foto(id)) || (u.sch ? VOLTI[u.sch] : ''); };
+const volto = (u, k = '') => { const f = fotoDi(u); return `<span class="volto ${tinta(u)} ${k}">${f ? `<img src="${f}" alt="">` : `<i>${esc((u.nome || '?')[0].toUpperCase())}</i>`}</span>`; };
 const nascosta = u => S.regole.vitaNascosta && u.lato === 'nemici' && !M.daMaster(cid);
 const pvTesto = u => nascosta(u) ? (u.pv ? '' : 'a terra') : `${u.pv}/${u.pvMax}`;
 const barra = u => `<span class="barra${u.pv <= u.pvMax * .3 ? ' poca' : ''}"><i style="width:${Math.round(u.pv / u.pvMax * 100)}%"></i></span>`;
@@ -1204,12 +1472,12 @@ function attesa() {
 function ruoli() {
   const miei = Object.values(S.unita).filter(u => u.chi === cid), ma = Object.values(S.persone).find(p => p.master && p.on && p !== S.persone[cid]);
   const card = k => {
-    const c = SCHEDE[k], u = Object.values(S.unita).find(x => x.sch === k), p = u && u.chi && u.chi !== cid && S.persone[u.chi] && S.persone[u.chi].on ? S.persone[u.chi].nome : '', io = u && u.chi === cid;
-    return `<button class="scheda${io ? ' mia' : ''}" data-az="prendi" data-k="${k}" ${p ? 'aria-disabled="true"' : ''}><img src="${VOLTI[k]}" alt=""><span><b>${esc(c.breve)}</b><small>${p ? `di ${esc(p)}` : io ? 'è tuo' : `${c.pv} PV, Speed ${c.sp[0]}-${c.sp[1]}`}</small></span></button>`;
+    const c = SCHEDE[k], n = M.numeri(k), u = Object.values(S.unita).find(x => x.sch === k), p = u && u.chi && u.chi !== cid && S.persone[u.chi] && S.persone[u.chi].on ? S.persone[u.chi].nome : '', io = u && u.chi === cid;
+    return `<button class="scheda${io ? ' mia' : ''}" data-az="prendi" data-k="${k}" ${p ? 'aria-disabled="true"' : ''}><img src="${fotoDi({ sch: k })}" alt=""><span><b>${esc(c.breve)}</b><small>${p ? `di ${esc(p)}` : io ? 'è tuo' : `${n.pvMax} PV, Speed ${n.sp[0]}-${n.sp[1]}`}</small></span></button>`;
   };
   return `<div class="soglia larga"><h1>Chi sei?</h1><p class="sotto">Stanza ${esc(S.codice)}. Puoi cambiare quando vuoi.</p>
     <div class="schede">${Object.keys(SCHEDE).map(card).join('')}</div>
-    <div class="fila sinistra"><button class="b${S.persone[cid] && S.persone[cid].master ? ' pieno' : ''}" data-az="faiMaster">${S.persone[cid] && S.persone[cid].master ? 'Sei il master' : 'Faccio il master'}</button><button class="b" data-az="nuovoEroe">Un altro personaggio</button></div>
+    <div class="fila sinistra"><button class="b${S.persone[cid] && S.persone[cid].master ? ' pieno' : ''}" data-az="faiMaster">${S.persone[cid] && S.persone[cid].master ? 'Sei il master' : 'Faccio il master'}</button><button class="b" data-az="nuovoEroe">Un altro personaggio</button><button class="b" data-az="segreti">Personaggi segreti</button><button class="b" data-az="qualeScheda">Cambia statistiche e attacchi</button></div>
     ${ma ? `<p class="note">Il master adesso è ${esc(ma.nome)}.</p>` : '<p class="note">Il master muove i nemici e può correggere tutto. Per combattere tra di voi non serve.</p>'}
     <button class="b giallo" data-az="campo">${miei.length || (S.persone[cid] && S.persone[cid].master) ? 'Vai in campo' : 'Entro solo a guardare'}</button></div>`;
 }
@@ -1220,7 +1488,7 @@ const nemiciDi = u => S.ordine.map(id => S.unita[id]).filter(x => M.vivo(x) && M
 const amiciDi = u => S.ordine.map(id => S.unita[id]).filter(x => M.vivo(x) && !M.contro(x, u) && x !== u);
 function mossaRiga(u, sk, modo) {
   const no = M.motivo(u, sk, modo), d = dadiTesto(sk);
-  return `<button class="mossa" data-az="mossa" data-id="${esc(sk.id)}" ${no ? 'aria-disabled="true"' : ''}><span class="m1"><b>${esc(sk.nome)}</b>${sk.costo ? `<span>${sk.costo} stamina</span>` : ''}</span>${d ? `<span class="m2">${d}</span>` : ''}${(sk.x || []).map(x => `<span class="m3">${esc(x)}</span>`).join('')}${(sk.opz || []).map(o => `<span class="m3">A scelta, ${esc(o.x[0].toLowerCase() + o.x.slice(1))}</span>`).join('')}${no ? `<span class="m4">${esc(no)}</span>` : ''}</button>`;
+  return `<button class="mossa" data-az="mossa" data-id="${esc(sk.id)}" ${no ? 'aria-disabled="true"' : ''}><span class="m1"><b>${esc(sk.nome)}</b>${sk.costo ? `<span>${sk.costo} stamina</span>` : ''}</span>${d ? `<span class="m2">${d}</span>` : ''}${(sk.x || []).map(x => `<span class="m3">${esc(x)}</span>`).join('')}${(sk.opz || []).map(o => `<span class="m3">A scelta, ${esc(o.x[0].toLowerCase() + o.x.slice(1))}</span>`).join('')}${modo === 'attacco' && !no && M.soloDifesa(sk) ? '<span class="m3">Nel tuo turno vale solo l’effetto, non il dado</span>' : ''}${no ? `<span class="m4">${esc(no)}</span>` : ''}</button>`;
 }
 const spunta = (id, on, x, no) => `<button class="spunta" role="checkbox" aria-checked="${!!on}" data-az="opz" data-id="${id}" ${no ? 'aria-disabled="true"' : ''}><i></i><span>${esc(x)}</span></button>`;
 const bersaglio = u => `<button class="bers" role="checkbox" aria-checked="${Mia.bers.includes(u.id)}" data-az="bers" data-id="${u.id}">${volto(u)}<span><b>${esc(u.nome)}</b><small>${pvTesto(u)}${pvTesto(u) && !nascosta(u) ? ' PV' : ''}</small></span></button>`;
@@ -1230,19 +1498,19 @@ function dettaglio(u, modo) {
   const ex = Mia.skill.startsWith('+') && M.extraDi(u).find(x => x.id === Mia.skill.slice(1));
   if (ex) { const l = nemiciDi(u); return `<div class="scelta"><button class="t" data-az="indietro">Indietro</button><h3>${esc(ex.nome)}</h3><p class="note">${esc(ex.x)}</p><p class="etichetta">Su chi?</p><div class="bersagli">${l.map(bersaglio).join('')}</div><button class="b pieno" data-az="extraVia" ${Mia.bers.length ? '' : 'disabled'}>Usa</button></div>`; }
   const sk = M.skillDi(u).find(k => k.id === Mia.skill); if (!sk) return '';
-  const o = M.opzioni(u, sk), vuole = modo === 'attacco' && (sk.dadi || sk.bersaglio);
+  const o = M.opzioni(u, sk), secca = !sk.speciale && (!sk.dadi || M.soloDifesa(sk)), vuole = modo === 'attacco' && (secca ? sk.bersaglio : sk.dadi || sk.bersaglio);
   const nomi = Mia.bers.map(id => (S.unita[id] || {}).nome).filter(Boolean);
   const costo = z => { const c = z.paga || z.alColpo || {}; for (const k in c) { const ho = k === 'st' ? (u.stMax == null ? 999 : u.st - (sk.costo || 0)) : (u.s[k] || 0) + (sk.uso || []).reduce((a, [q, s, n]) => a + (q === 'io' && s === k ? n : 0), 0); if (c[k] > ho) return true; } return false; };
   return `<div class="scelta"><button class="t" data-az="indietro">Indietro</button><h3>${esc(sk.nome)}</h3><p class="note">${[dadiTesto(sk), sk.costo ? `${sk.costo} stamina` : '', ...(sk.x || [])].filter(Boolean).map(esc).join('. ')}.</p>
     ${o.length ? `<div class="spunte">${o.map(z => spunta(z.id, Mia.opz[z.id], z.x, costo(z) && !Mia.opz[z.id])).join('')}</div>` : ''}
     ${sk.scelta && modo === 'attacco' ? `<p class="etichetta">Su cosa scommetti?</p><div class="fila sinistra">${sk.scelta.map(([k, n]) => `<button class="b${Mia.scelta === k ? ' giallo' : ''}" aria-pressed="${Mia.scelta === k}" data-az="scommetti" data-k="${k}">${n}</button>`).join('')}</div>` : ''}
-    ${vuole ? `<p class="etichetta">${sk.area ? 'Chi colpisci? Puoi sceglierne più di uno' : 'Chi colpisci?'}</p><div class="bersagli">${nemiciDi(u).map(bersaglio).join('')}${Mia.amici ? amiciDi(u).map(bersaglio).join('') : ''}</div>${amiciDi(u).length ? `<button class="t" data-az="amici">${Mia.amici ? 'Solo gli avversari' : 'Mostra anche i compagni'}</button>` : ''}` : ''}
+    ${vuole ? `<p class="etichetta">${secca ? 'Su chi?' : 'Chi colpisci?'}${sk.area ? ' Puoi sceglierne più di uno' : ''}</p><div class="bersagli">${nemiciDi(u).map(bersaglio).join('')}${Mia.amici ? amiciDi(u).map(bersaglio).join('') : ''}</div>${amiciDi(u).length ? `<button class="t" data-az="amici">${Mia.amici ? 'Solo gli avversari' : 'Mostra anche i compagni'}</button>` : ''}` : ''}
     ${sk.id === 'libero' && modo === 'attacco' ? `<label>Come attacchi? (facoltativo)<textarea id="testo" rows="2" maxlength="200">${esc(Mia.x)}</textarea></label>` : ''}
-    ${modo === 'attacco' ? `<button class="b pieno" data-az="attacca" ${(vuole && !nomi.length) || (sk.scelta && !Mia.scelta) ? 'disabled' : ''}>${vuole ? (nomi.length ? `Attacca ${esc(elenco(nomi))}` : 'Scegli un bersaglio') : 'Usa'}</button>`
+    ${modo === 'attacco' ? `<button class="b pieno" data-az="attacca" ${(vuole && !nomi.length) || (sk.scelta && !Mia.scelta) ? 'disabled' : ''}>${vuole ? (nomi.length ? `${secca ? 'Usa su' : 'Attacca'} ${esc(elenco(nomi))}` : 'Scegli un bersaglio') : 'Usa'}</button>`
       : `<button class="b pieno" data-az="clash">${sk.annulla ? 'Annulla l’attacco' : 'Fai il clash'}</button>`}</div>`;
 }
 function menuMosse(u, modo) {
-  const l = M.skillDi(u), si = l.filter(k => modo === 'attacco' ? !(k.difesa || k.annulla) : k.dadi || (k.annulla && !k.chiunque));
+  const l = M.skillDi(u), si = l.filter(k => modo === 'attacco' ? !k.annulla : k.dadi || (k.annulla && !k.chiunque));
   const ex = modo === 'attacco' ? extraRiga(u) : '';
   return `<div class="mosse">${si.map(k => mossaRiga(u, k, modo)).join('')}${modo === 'attacco' ? `<button class="mossa" data-az="mossa" data-id="_libera"><span class="m1"><b>Azione libera</b></span><span class="m3">Analizzi, ti muovi, usi l’ambiente: racconti cosa fai e tiri 1d20</span></button>` : ''}</div>${ex}`;
 }
@@ -1280,7 +1548,7 @@ function azione() {
     return `<header class="tocca altri"><div><h2>Si prepara lo scontro</h2><p>${Object.values(S.persone).filter(p => p.on).length} nella stanza, ${eroi.length} ${eroi.length === 1 ? 'personaggio' : 'personaggi'}${tra ? '' : `, ${nem.length} ${nem.length === 1 ? 'nemico' : 'nemici'}`}</p></div></header>
       ${modi}${tra ? `<p class="note">${eroi.length > 1 ? 'Vince chi resta in piedi. Per uno contro uno, metti gli altri su “Guarda”.' : 'Ognuno per sé oppure a squadre: vince chi resta in piedi.'}</p>` : ''}${squadre}
       ${manca ? `<p class="aspetta">${manca}</p>` : ''}<div class="fila sinistra">${ms ? `${tra ? '' : `<button class="b${nem.length ? '' : ' giallo'}" data-az="nuovoNemico">Aggiungi un nemico</button>`}<button class="b${manca ? '' : ' giallo'}" data-az="inizia" ${manca ? 'disabled' : ''}>Inizia lo scontro</button>` : manca ? '' : '<p class="aspetta">Lo scontro lo fa partire il master.</p>'}
-      ${!manca && us.some(u => M.vivo(u) && mio(u) && !u.usate.sorpresa) ? '<button class="b" data-az="mossa" data-id="_sorpresa">Attacco a sorpresa</button>' : ''}<button class="b" data-az="stanza">Invita gli altri</button><button class="b" data-az="ruoli">Cambia personaggio</button></div>`;
+      ${!manca && us.some(u => M.vivo(u) && mio(u) && !u.usate.sorpresa) ? '<button class="b" data-az="mossa" data-id="_sorpresa">Attacco a sorpresa</button>' : ''}<button class="b" data-az="stanza">Invita gli altri</button><button class="b" data-az="ruoli">Cambia personaggio</button><button class="b" data-az="segreti">Personaggi segreti</button></div>`;
   }
   const fine = M.vincitore(), id = M.attuale();
   if (fine) {
@@ -1328,7 +1596,9 @@ function tutto() {
   if (S.v !== VERSIONE && !tutto.vecchia) { tutto.vecchia = 1; avviso('Le pagine non sono della stessa versione: ricaricate tutti.'); }
   if (vista === 'ingresso') vista = S.persone[cid].master || Object.values(S.unita).some(u => u.chi === cid) ? 'campo' : 'ruoli';
   if (vista === 'ruoli') { app.className = ''; disegna(app, ruoli()); return; }
-  if (!$('#azione')) { app._h = null; app.className = 'gioco'; disegna(app, '<div class="alto"><header id="testata"></header><ol id="ordine"></ol></div><main class="campo"><div class="centro"><section id="azione"></section><section id="esito" aria-live="polite"></section><section id="registro"></section></div><div class="lati"><section id="nemici" class="schiera"></section><section id="voi" class="schiera"></section></div></main>'); ultimoVisto = ''; }
+  if (!$('#azione')) { app._h = null; app.className = 'gioco'; disegna(app, '<div class="alto"><header id="testata"></header><ol id="ordine"></ol></div><main class="campo"><div class="centro"><section id="azione"></section><section id="esito" aria-live="polite"></section><section id="registro"></section></div><div class="lati"><section id="nemici" class="schiera"></section><section id="voi" class="schiera"></section>' + CHAT + '</div></main><button id="vaichat" class="b pieno" data-az="vaiChat" hidden></button>'); ultimoVisto = ''; chatNuova(); }
+  if (tutto.portati !== S.codice) { tutto.portati = S.codice; Segreti.condividi(); }
+  emoteRiga();
   if (S.registro.length) registro = registro.filter(e => e.i < S.registro[0].i).concat(S.registro); else registro = [];
   const pezzo = (id, f) => { try { disegna($(id), f()); } catch (e) { console.error(e); } };
   pezzo('#testata', testata); pezzo('#ordine', ordine); pezzo('#azione', azione); pezzo('#nemici', () => schiera('nemici')); pezzo('#voi', () => schiera('voi'));
@@ -1372,13 +1642,13 @@ function foglioUnita(id) {
   const h = () => {
     const u = S.unita[id]; if (!u) return `${capo('Non c’è più')}`;
     const c = u.sch ? SCHEDE[u.sch] : null, posso = M.comanda(cid, u), l = Object.keys(STATUS).filter(k => M.haStatus(u, k)), campi = [u.sch === 'alexei' && ['canto', 'Righe del canto', 6], u.sch === 'rhea' && ['sign', 'The Sign', 2], u.sch === 'femme' && ['inebriata', 'Inebriation', 1], u.sch === 'nice' && ['follia', 'Madness', 3], u.sch === 'nice' && ['friend', 'F.R.I.E.N.D.', 20], (u.lato === 'nemici' || pvp()) && u.sch !== 'rhea' && ['enchain', 'Enchain', 1], u.sch && ['cyber', 'Ha cyberware', 1]].filter(Boolean);
-    return `${capo(esc(c ? c.nome : u.nome))}<div class="tocca altri">${volto(u, 'grande')}<div><p>${c ? esc(c.titolo) : u.umano ? 'Umano' : 'Non umano'}${u.cyber ? ', con cyberware' : ''}</p><p>${[pvTesto(u) && !nascosta(u) ? pvTesto(u) + ' PV' : pvTesto(u), u.stMax != null ? `${u.st}/${u.stMax} stamina` : '', `Speed ${u.sp[0]}-${u.sp[1]}`, c ? `Difesa ${c.dif}` : ''].filter(Boolean).join(', ')}</p>${chips(u)}</div></div>
+    return `${capo(esc(c ? c.nome : u.nome))}<div class="tocca altri">${volto(u, 'grande')}<div><p>${c ? esc(c.titolo) : u.umano ? 'Umano' : 'Non umano'}${u.cyber ? ', con cyberware' : ''}</p><p>${[pvTesto(u) && !nascosta(u) ? pvTesto(u) + ' PV' : pvTesto(u), u.stMax != null ? `${u.st}/${u.stMax} stamina` : '', `Speed ${u.sp[0]}-${u.sp[1]}`].filter(Boolean).join(', ')}</p>${chips(u)}</div></div>
       ${posso ? `<h3>Correggi</h3><div class="corr"><label>Quanto<input id="quanto" type="number" inputmode="numeric" min="1" value="5"></label><button class="b" data-az="corr" data-u="${id}" data-c="pv" data-s="-1">Togli PV</button><button class="b" data-az="corr" data-u="${id}" data-c="pv" data-s="1">Dai PV</button>${u.stMax != null ? `<button class="b" data-az="corr" data-u="${id}" data-c="st" data-s="-1">Togli stamina</button><button class="b" data-az="corr" data-u="${id}" data-c="st" data-s="1">Dai stamina</button>` : ''}</div>
         <div class="corr"><label>Status<select id="quale">${Object.keys(STATUS).map(k => `<option value="${k}">${STATUS[k].n}</option>`).join('')}</select></label><label>Count<input id="count" type="number" inputmode="numeric" min="1" value="1"></label><button class="b" data-az="corrSt" data-u="${id}">Aggiungi</button></div>
         ${l.length ? `<div class="fila sinistra">${l.map(k => `<button class="t" data-az="viaSt" data-u="${id}" data-k="${k}">Togli ${esc(M.nomeSt(k))}</button>`).join('')}</div>` : ''}
         ${campi.map(([k, n, max]) => `<div class="passo"><span>${n}</span><button class="b" data-az="campoU" data-u="${id}" data-k="${k}" data-s="-1" aria-label="${n}, meno">−</button><b>${+(u[k] || 0)}</b><button class="b" data-az="campoU" data-u="${id}" data-k="${k}" data-s="1" aria-label="${n}, più">+</button></div>`).join('')}
-        <div class="fila sinistra">${S.fase === 'gioco' ? `<button class="b" data-az="corr" data-u="${id}" data-c="azione" data-s="1">Dai un’altra azione</button>` : ''}${!u.sch ? `<button class="b" data-az="modifica" data-id="${id}">Modifica la scheda</button>` : ''}<button class="t pericolo" data-az="togliU" data-id="${id}">Togli dal campo</button></div>` : ''}
-      ${nascosta(u) ? '' : `<h3>Skill</h3><ul class="lista">${M.skillDi(u).filter(k => k.id !== 'libero').map(k => `<li><b>${esc(k.nome)}</b> ${[dadiTesto(k), k.costo ? `${k.costo} stamina` : '', k.difesa || k.annulla ? 'Solo in difesa' : '', ...(k.x || [])].filter(Boolean).map(esc).join('. ')}.</li>`).join('')}</ul>`}
+        <div class="fila sinistra">${S.fase === 'gioco' ? `<button class="b" data-az="corr" data-u="${id}" data-c="azione" data-s="1">Dai un’altra azione</button>` : ''}<button class="b" data-az="modifica" data-id="${id}">Cambia statistiche e attacchi</button><button class="t pericolo" data-az="togliU" data-id="${id}">Togli dal campo</button></div>` : ''}
+      ${nascosta(u) ? '' : u.segreto && u.chi !== cid && u.di !== cid && !(S.persone[cid] || {}).master ? '<p class="note">È un personaggio segreto: le sue skill si scoprono quando le usa.</p>' : `<h3>Skill</h3><ul class="lista">${M.skillDi(u).filter(k => k.id !== 'libero').map(k => `<li><b>${esc(k.nome)}</b> ${[dadiTesto(k), k.costo ? `${k.costo} stamina` : '', k.annulla ? 'Solo quando ti attaccano' : '', ...(k.x || [])].filter(Boolean).map(esc).join('. ')}.</li>`).join('')}</ul>`}
       ${c ? `<h3>Passive</h3><ul class="lista">${c.passive.map(([n, x]) => `<li><b>${esc(n)}</b> ${esc(x)}</li>`).join('')}</ul>` : ''}`;
   };
   Foglio.apri(h(), () => { const f = document.activeElement; if (f && ['quanto', 'quale', 'count'].includes(f.id)) return; const v = ['quanto', 'quale', 'count'].map(k => [k, ($('#' + k) || {}).value]); if (disegna($('#foglio'), h())) for (const [k, x] of v) if (x != null && $('#' + k)) $('#' + k).value = x; });
@@ -1389,45 +1659,18 @@ function foglioGuida() {
     <li>Quando tocca a te usi una skill, un attacco libero (1d20) o un’azione libera. Le skill costano stamina: ne hai 20 per tutto lo scontro.</li>
     <li>Chi viene attaccato subisce, oppure fa un clash. Il clash consuma la sua azione del turno: chi ha già agito può solo subire.</li>
     <li>Nel clash i dadi si confrontano uno alla volta. Chi fa di più colpisce con tutto il valore, in parità spariscono entrambi, i dadi rimasti senza avversario colpiscono.</li>
+    <li>Tutte le skill si usano anche nel proprio turno. Quelle di sola difesa, lì, danno solo il loro effetto.</li>
     <li>Evade che vince schiva e resta per il dado dopo. Block toglie il suo valore dal danno.</li>
     <li>Quando hanno agito tutti, si apre il turno nuovo. Se c’è un master, lo apre lui.</li></ol>
     <p>Potete combattere tra di voi, tutti contro tutti o a squadre, oppure insieme contro i nemici del master: si sceglie prima di iniziare. Tra di voi vince chi resta in piedi.</p>
     <h3>Status</h3><ul class="lista">${Object.values(STATUS).map(s => `<li><b>${s.n}</b> ${s.x}</li>`).join('')}</ul>`);
 }
 
-/* ── scheda di un nemico o di un personaggio in più ── */
-let Bozza = null;
-function editor() {
-  const b = Bozza, num = (k, v, n, min = 0) => `<label>${n}<input type="number" inputmode="numeric" min="${min}" data-b="${k}" value="${v ?? ''}"></label>`;
-  const stati = Object.keys(STATUS).filter(k => !['reject', 'funny', 'mana', 'nocyber'].includes(k));
-  return `${capo(b.id ? 'Modifica la scheda' : b.lato === 'nemici' ? 'Nuovo nemico' : 'Un altro personaggio')}<form data-invio="editor" class="editor">
-    ${!b.id && b.lato === 'nemici' ? `<label>Parti da<select id="modello">${MODELLI.map((m, i) => `<option value="${i}" ${b.mod === i ? 'selected' : ''}>${m.m}, ${m.pv} PV</option>`).join('')}</select></label>` : ''}
-    <label>Nome<input data-b="nome" maxlength="32" value="${esc(b.nome)}" required></label>
-    <div class="quattro">${num('pvMax', b.pvMax, 'Vita', 1)}${num('sp0', b.sp[0], 'Speed da')}${num('sp1', b.sp[1], 'Speed a')}${num('stMax', b.stMax, b.lato === 'nemici' ? 'Stamina (vuoto: senza limite)' : 'Stamina')}</div>
-    <div class="spunte">${[['umano', 'È umano', b.umano], ['cyber', 'Ha cyberware', b.cyber]].map(([k, x, v]) => `<button type="button" class="spunta" role="checkbox" aria-checked="${!!v}" data-az="bSpunta" data-k="${k}"><i></i><span>${x}</span></button>`).join('')}</div>
-    <h3>Attacchi e difese</h3>${b.att.map((a, i) => `<fieldset><div class="fila"><label>Nome<input data-a="${i}" data-b="nome" maxlength="40" value="${esc(a.nome)}"></label><button type="button" class="t pericolo" data-az="bTogli" data-i="${i}">Togli</button></div>
-      <div class="quattro"><label>Tipo<select data-a="${i}" data-b="tipo">${[['atk', 'Attacco'], ['area', 'Attacco a più bersagli'], ['evade', 'Evade, in difesa'], ['block', 'Block, in difesa']].map(([k, n]) => `<option value="${k}" ${a.tipo === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-      ${a.tipo === 'evade' || a.tipo === 'block' ? '' : `<label>Base<input type="number" inputmode="numeric" min="0" data-a="${i}" data-b="base" value="${a.base}"></label>`}<label>Dado<select data-a="${i}" data-b="dado">${[4, 6, 8, 10, 12, 20].map(d => `<option value="${d}" ${+a.dado === d ? 'selected' : ''}>1d${d}</option>`).join('')}</select></label><label>Quanti dadi<input type="number" inputmode="numeric" min="1" max="8" data-a="${i}" data-b="colpi" value="${a.colpi}"></label></div>
-      <div class="quattro">${a.tipo === 'evade' || a.tipo === 'block' ? '' : `<label>A segno dà<select data-a="${i}" data-b="st"><option value="">niente</option>${stati.map(k => `<option value="${k}" ${a.st === k ? 'selected' : ''}>${STATUS[k].n}${STATUS[k].su === 'io' ? ' (a sé)' : ''}</option>`).join('')}</select></label><label>Count<input type="number" inputmode="numeric" min="0" data-a="${i}" data-b="stn" value="${a.stn}"></label>`}<label>Costo stamina<input type="number" inputmode="numeric" min="0" data-a="${i}" data-b="costo" value="${a.costo || 0}"></label></div></fieldset>`).join('')}
-    ${b.att.length < 8 ? '<button type="button" class="b" data-az="bAtt">Aggiungi un attacco</button>' : ''}
-    <div class="fila">${!b.id && b.lato === 'nemici' ? `<label class="stretta">Quanti ne metti<input type="number" inputmode="numeric" min="1" max="8" data-b="quanti" value="${b.quanti}"></label>` : ''}<button class="b pieno" type="submit">${b.id ? 'Salva' : 'Metti in campo'}</button></div></form>`;
-}
-function apriEditor(o) { Bozza = o; Foglio.apri(editor()); }
-const daModello = i => { const m = MODELLI[i]; return { id: '', lato: 'nemici', mod: i, nome: m.nome, pvMax: m.pv, sp: m.sp.slice(), stMax: '', umano: m.umano !== false, cyber: false, att: JSON.parse(JSON.stringify(m.att)), quanti: 1 }; };
-document.addEventListener('input', e => {
-  const t = e.target, k = t.dataset && t.dataset.b;
-  if (t.id === 'testo') Mia.x = t.value;
-  if (t.id === 'codice') t.value = t.value.toUpperCase();
-  if (t.id === 'modello') { apriEditor(daModello(+t.value)); return; }
-  if (!Bozza || !k) return;
-  if (t.dataset.a != null) { Bozza.att[+t.dataset.a][k] = t.value; if (k === 'tipo') { const y = $('#foglio').scrollTop; Foglio.apri(editor()); $('#foglio').scrollTop = y; } }
-  else if (k === 'sp0') Bozza.sp[0] = t.value; else if (k === 'sp1') Bozza.sp[1] = t.value; else Bozza[k] = t.value;
-});
+document.addEventListener('input', e => { const t = e.target; if (t.id === 'testo') Mia.x = t.value; if (t.id === 'codice') t.value = t.value.toUpperCase(); });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.sq; if (k) via({ t: 'squadra', id: k, v: e.target.value }); });
 document.addEventListener('submit', e => {
   e.preventDefault(); const q = e.target.dataset.invio;
   if (q === 'entra') { const c = location.hash.slice(1) || ($('#codice') || {}).value; entraIn(c); }
-  if (q === 'editor') { const { id, lato, quanti, ...d } = Bozza; if (id) Stanza.azione({ t: 'cambia', id, dati: d }); else Stanza.azione({ t: 'nuova', lato, quanti, dati: d }); Bozza = null; Foglio.chiudi(); if (lato === 'voi' && vista === 'ruoli') { vista = 'campo'; } ridisegna(); }
 });
 const mioNome = () => { const n = $('#nome').value.trim(); if (!n) { avviso('Scrivi il tuo nome.'); $('#nome').focus(); return ''; } Stanza.mem.scrivi('arena:nome', n); return n; };
 async function entraIn(c) { const n = mioNome(); if (!n) return; c = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length < 4) return avviso('Il codice ha cinque caratteri.'); if (!crypto.subtle) return avviso('Questa pagina va aperta dal suo indirizzo https.'); history.replaceState(null, '', '#' + c); registro = []; await Stanza.entra(c, n); tutto(); }
@@ -1442,18 +1685,19 @@ const AZIONI = {
   esci() { Foglio.chiudi(); Stanza.esci(); history.replaceState(null, '', location.pathname + location.search); vista = 'ingresso'; registro = []; tutto(); },
   prendi(b) { const u = Object.values(S.unita).find(x => x.sch === b.dataset.k); if (u && u.chi === cid) via({ t: 'lascia', id: u.id }); else via({ t: 'prendi', sch: b.dataset.k }); },
   faiMaster() { via({ t: 'master', v: !(S.persone[cid] || {}).master }); },
-  nuovoEroe() { apriEditor({ id: '', lato: 'voi', nome: '', pvMax: 60, sp: [1, 4], stMax: 20, umano: true, cyber: false, quanti: 1, att: [{ nome: 'Skill 1', base: 4, dado: 6, colpi: 1, tipo: 'atk', st: '', stn: 0, costo: 1 }, { nome: 'Skill 2', base: 3, dado: 8, colpi: 2, tipo: 'atk', st: '', stn: 0, costo: 3 }, { nome: 'Difesa', base: 0, dado: 8, colpi: 1, tipo: 'evade', st: '', stn: 0, costo: 1 }] }); },
   campo() { vista = 'campo'; $('#app')._h = null; tutto(); scrollTo(0, 0); },
   ruoli() { Foglio.chiudi(); vista = 'ruoli'; $('#app')._h = null; tutto(); scrollTo(0, 0); },
-  nuovoNemico() { apriEditor(daModello(2)); },
-  inizia() { via({ t: 'inizia' }); }, nuovoTurno() { via({ t: 'nuovoTurno', da: S.turno }); }, annulla() { via({ t: 'annulla' }); }, ritira() { via({ t: 'ritira' }); },
+    inizia() { via({ t: 'inizia' }); }, nuovoTurno() { via({ t: 'nuovoTurno', da: S.turno }); }, annulla() { via({ t: 'annulla' }); }, ritira() { via({ t: 'ritira' }); },
   ricomincia(b) { Foglio.chiudi(); via({ t: 'ricomincia', via: !!b.dataset.via }); },
   rivincita() { via({ t: 'ricomincia', subito: true }); }, modo(b) { via({ t: 'modo', v: b.dataset.k }); },
   continua() { Stanza.continua(); },
   mossa(b) {
     Mia.skill = b.dataset.id; Mia.opz = {}; Mia.scelta = ''; Mia.bers = [];
     const u = corrente(), sk = u && M.skillDi(u).find(k => k.id === Mia.skill);
-    if (sk && !S.attacco && (sk.dadi || sk.bersaglio)) { const l = nemiciDi(u); if (sk.area || l.length === 1) Mia.bers = l.map(x => x.id); }
+    if (sk && !S.attacco && (sk.dadi || sk.bersaglio)) {
+      const l = nemiciDi(u), secca = !sk.speciale && (!sk.dadi || M.soloDifesa(sk));
+      Mia.amici = secca && !!sk.bersaglio; if (!secca && (sk.area || l.length === 1)) Mia.bers = l.map(x => x.id);
+    }
     tutto(); $('#azione').scrollIntoView({ block: 'nearest' });
   },
   indietro() { Mia.skill = ''; Mia.bers = []; if (S.fase === 'prima') Mia.altri = ''; tutto(); },
@@ -1484,13 +1728,254 @@ const AZIONI = {
   viaSt(b) { via({ t: 'correggi', id: b.dataset.u, cosa: 'status', k: b.dataset.k, n: 0 }); },
   campoU(b) { via({ t: 'correggi', id: b.dataset.u, cosa: 'campo', k: b.dataset.k, n: +b.dataset.s }); },
   togliU(b) { via({ t: 'togli', id: b.dataset.id }); Foglio.chiudi(); },
-  modifica(b) { const u = S.unita[b.dataset.id]; if (u) apriEditor({ id: u.id, lato: u.lato, nome: u.nome, pvMax: u.pvMax, sp: u.sp.slice(), stMax: u.stMax ?? '', umano: u.umano, cyber: u.cyber, att: JSON.parse(JSON.stringify(u.att || [])), quanti: 1 }); },
-  bSpunta(b) { Bozza[b.dataset.k] = !Bozza[b.dataset.k]; b.setAttribute('aria-checked', Bozza[b.dataset.k]); },
-  bAtt() { Bozza.att.push({ nome: `Attacco ${Bozza.att.length + 1}`, base: 3, dado: 6, colpi: 1, tipo: 'atk', st: '', stn: 0, costo: 0 }); const y = $('#foglio').scrollTop; Foglio.apri(editor()); $('#foglio').scrollTop = y; },
-  bTogli(b) { Bozza.att.splice(+b.dataset.i, 1); const y = $('#foglio').scrollTop; Foglio.apri(editor()); $('#foglio').scrollTop = y; },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-az]'); if (e.target.id === 'foglio') return Foglio.chiudi(); if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return; AZIONI[b.dataset.az](b); });
-$('#foglio').addEventListener('close', () => { Foglio.vivo = null; Bozza = null; });
+$('#foglio').addEventListener('close', () => { if (!$('#foglio').open) Foglio.vivo = null; });
 addEventListener('hashchange', () => { if (!Stanza.codice()) tutto(); });
+
+/* ───────── Editor: nemici, personaggi nuovi, schede pronte, personaggi segreti ───────── */
+let Bozza = null, Aperti = null, Parola = '';
+const DADI = [4, 6, 8, 10, 12, 20, 100], TIPO = { atk: 'Attacco', evade: 'Evade', block: 'Block' };
+
+/* la foto si sceglie, si trascina e si ingrandisce; ne esce un quadrato piccolo */
+const Foto = {
+  im: null, s: 1, x: 0, y: 0, L: 240,
+  async carica(file) {
+    const url = URL.createObjectURL(file), im = new Image();
+    try { await new Promise((si, no) => { im.onload = si; im.onerror = no; im.src = url; }); } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+    const k = Math.min(1, 1000 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    this.im = c; this.s = 1; this.x = 0; this.y = 1e6;   // i ritratti hanno il volto in alto
+  },
+  misure() {
+    const L = this.L, b = L / Math.min(this.im.width, this.im.height) * this.s, w = this.im.width * b, h = this.im.height * b, mx = (w - L) / 2, my = (h - L) / 2;
+    this.x = Math.max(-mx, Math.min(mx, this.x)); this.y = Math.max(-my, Math.min(my, this.y));
+    return [this.x - mx, this.y - my, w, h];
+  },
+  su(c) { const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, this.L, this.L); g.imageSmoothingQuality = 'high'; g.drawImage(this.im, ...this.misure()); },
+  disegna() { const t = $('#tela'); if (t && this.im) this.su(t); },
+  esporta() { const c = document.createElement('canvas'); c.width = c.height = this.L; this.su(c); return c.toDataURL('image/jpeg', .84); },
+};
+
+const opz = (l, v) => l.map(([k, n]) => `<option value="${k}" ${String(v) === String(k) ? 'selected' : ''}>${n}</option>`).join('');
+const numero = (p, v, n, min = 0, k = '') => `<label class="${k}">${n}<input type="number" inputmode="numeric" min="${min}" data-p="${p}" value="${esc(v ?? '')}"></label>`;
+
+function effetto(r, i, z, j) {
+  const p = `sk.${i}.e.${j}.`, conta = z.w === 'colpo' || z.w === 'vinci';
+  const quali = r.d.map((t, q) => [q + 1, `dado ${Righe.ROM[q + 1]}`, t]).filter(x => z.w === 'vinci' || x[2] === 'atk');
+  const cose = [...Object.entries(Righe.COSE), ...Object.keys(STATUS).filter(k => k !== 'nocyber').map(k => [k, STATUS[k].n])];
+  const frase = Righe.dire(Righe.pulisci({ ...r, e: [z] }, i).e[0]);
+  return `<details class="eff" data-i="${i}" data-j="${j}" ${Bozza.aperte.has(r.id + '/' + j) ? 'open' : ''}><summary>${esc(frase)}</summary><div class="campi"><label>Quando<select data-p="${p}w" data-r="1">${opz(Object.entries(Righe.QUANDO), z.w)}</select></label>
+    ${conta && r.d.length > 1 ? `<label>Con quale dado<select data-p="${p}d">${opz([[0, z.w === 'vinci' ? 'una volta sola' : 'ogni dado'], ...quali], z.d)}</select></label>` : ''}
+    <label class="corto">Quanto<input type="number" inputmode="numeric" min="1" data-p="${p}n" value="${esc(z.n)}"></label><label>Che cosa<select data-p="${p}k" data-r="1">${opz(cose, z.k)}</select></label>
+    ${z.k === 'bonus' ? '' : `<label>A chi<select data-p="${p}a">${opz([['lui', 'al bersaglio'], ['io', 'a chi la usa']], z.a)}</select></label>`}
+    ${STATUS[z.k] ? `<label>Da quando<select data-p="${p}q">${opz([[0, 'subito'], [1, 'dal turno dopo']], z.q)}</select></label>` : ''}
+    ${z.w === 'uso' || z.w === 'colpo' ? `<label>Costa<select data-p="${p}pk" data-r="1">${opz([['', 'niente'], ...Object.entries(Righe.PAGA)], z.pk)}</select></label>${z.pk ? `<label class="corto">Quanto costa<input type="number" inputmode="numeric" min="1" data-p="${p}pn" value="${esc(z.pn || 1)}"></label>` : ''}` : ''}
+    <button type="button" class="t pericolo" data-az="skEffVia" data-i="${i}" data-j="${j}">Togli l’effetto</button></div></details>`;
+}
+function skEditor(r, i) {
+  const sp = Righe.speciale(r), k = Righe.aSkill(Righe.pulisci(r, i)), p = `sk.${i}.`, o = Righe.origine(r.o) || {};
+  const fisse = [o.veloce && 'altri 5 Bleed con l’iniziativa alta', o.ritorce && 'i dadi del nemico che si ritorcono', o.distrugge && 'i dadi del nemico che spariscono', o.finale && 'i danni finali di The Sign', o.katana && 'Enchain al primo colpo'].filter(Boolean);
+  return `<details class="sk" data-i="${i}" ${Bozza.aperte.has(r.id) ? 'open' : ''}><summary><b>${esc(r.nome || 'Senza nome')}</b><small>${esc([dadiTesto(k), +r.costo ? `${+r.costo} stamina` : ''].filter(Boolean).join(', '))}</small></summary><div class="corpo">
+    <label>Nome<input data-p="${p}nome" maxlength="60" value="${esc(r.nome)}"></label>
+    ${sp ? `<div class="quattro">${numero(p + 'costo', r.costo, 'Stamina')}</div><label>Testo<textarea data-p="${p}x" rows="4" maxlength="600">${esc(r.x)}</textarea></label><p class="note">Questa skill ha un meccanismo tutto suo: qui cambi nome, costo e testo, non quello che fa.</p>` : `
+    <div class="quattro">${numero(p + 'base', r.base, 'Base')}<label>Dado<select data-p="${p}dado">${opz(DADI.map(d => [d, '1d' + d]), r.dado)}</select></label>${numero(p + 'costo', r.costo, 'Stamina')}</div>
+    <div><p class="etichetta">Dadi, nell’ordine in cui si tirano</p><div class="pezzi">${r.d.map((t, j) => `<button type="button" class="pezzo ${t}" data-az="skVia" data-i="${i}" data-j="${j}" aria-label="Togli il dado ${Righe.ROM[j + 1]}, ${TIPO[t]}">${Righe.ROM[j + 1]} ${TIPO[t]} <span aria-hidden="true">×</span></button>`).join('')}${r.d.length < 8 ? Object.keys(TIPO).map(t => `<button type="button" class="t" data-az="skDado" data-i="${i}" data-t="${t}">+ ${TIPO[t]}</button>`).join('') : ''}</div></div>
+    <div class="effetti"><p class="etichetta">Effetti</p>${r.e.map((z, j) => effetto(r, i, z, j)).join('')}<button type="button" class="t" data-az="skEff" data-i="${i}">Aggiungi un effetto</button></div>
+    <div class="spunte">${[['area', 'Colpisce più bersagli'], ['una', 'Una volta per scontro'], ['duro', 'Colpisce anche se perde il clash']].map(([f, x]) => `<button type="button" class="spunta" role="checkbox" aria-checked="${!!r.f[f]}" data-az="skFlag" data-i="${i}" data-k="${f}"><i></i><span>${x}</span></button>`).join('')}</div>
+    ${fisse.length ? `<p class="note">Restano come sulla scheda: ${esc(elenco(fisse))}.</p>` : ''}`}
+    <button type="button" class="t pericolo" data-az="skTogli" data-i="${i}">Togli questo attacco</button></div></details>`;
+}
+function editor() {
+  const b = Bozza, vecchia = b.foto || (b.img && Allegati.foto(b.img)) || (b.sch && VOLTI[b.sch]) || '', mia = Foto.im || b.foto || b.img;
+  const t = b.tipo === 'scheda' ? `Scheda di ${SCHEDE[b.sch].breve}` : b.tipo === 'segreto' ? 'Personaggio segreto' : b.id ? 'Cambia la scheda' : b.lato === 'nemici' ? 'Nuovo nemico' : 'Un altro personaggio';
+  return `${capo(esc(t))}<form data-invio="editor" class="editor">
+    ${b.tipo === 'nemico' && !b.id ? `<label>Parti da<select id="modello">${opz(MODELLI.map((m, i) => [i, `${m.m}, ${m.pv} PV`]), b.mod)}</select></label><button type="button" class="t" data-az="segreti">Oppure prendi un personaggio segreto</button>` : ''}
+    <div class="foto"><div class="cornice">${Foto.im ? '<canvas id="tela" width="240" height="240"></canvas>' : vecchia ? `<img src="${vecchia}" alt="">` : `<i>${esc((b.nome || '?')[0].toUpperCase())}</i>`}</div>
+      <div class="fotocomandi"><label class="b">${mia ? 'Cambia immagine' : 'Scegli un’immagine'}<input type="file" accept="image/*" id="filefoto" class="solo-lettori"></label>${Foto.im ? `<label>Ingrandisci<input type="range" id="zoom" min="1" max="4" step="0.02" value="${Foto.s}"></label><p class="note">Trascina la foto per inquadrarla.</p>` : ''}${mia ? '<button type="button" class="t" data-az="fotoVia">Togli l’immagine</button>' : ''}</div></div>
+    ${b.tipo === 'scheda' ? '' : `<label>Nome<input data-p="nome" maxlength="32" value="${esc(b.nome)}" required></label>`}
+    <div class="quattro">${numero('pvMax', b.pvMax, 'Vita', 1)}${numero('sp.0', b.sp[0], 'Speed da')}${numero('sp.1', b.sp[1], 'Speed a')}${numero('stMax', b.stMax, b.lato === 'nemici' ? 'Stamina (vuoto: senza limite)' : 'Stamina')}</div>
+    ${b.tipo === 'scheda' ? '' : `<div class="spunte">${[['umano', 'È umano'], ['cyber', 'Ha cyberware']].map(([k, x]) => `<button type="button" class="spunta" role="checkbox" aria-checked="${!!b[k]}" data-az="bSpunta" data-k="${k}"><i></i><span>${x}</span></button>`).join('')}</div>`}
+    <h3>Attacchi</h3><div class="sks">${b.sk.map(skEditor).join('') || '<p class="note">Nessun attacco: può usare solo l’attacco libero.</p>'}</div>
+    ${b.sk.length < 10 ? '<button type="button" class="b" data-az="skNuova">Aggiungi un attacco</button>' : ''}
+    ${b.tipo === 'segreto' ? `<label>Password per aprirlo<input type="password" data-p="pw" autocomplete="off" value="${esc(b.pw || '')}"></label><p class="note">Se la dimentichi non si può recuperare. Non usare una password vera.</p>` : ''}
+    <div class="fila">${b.tipo === 'nemico' && !b.id ? numero('quanti', b.quanti, 'Quanti ne metti', 1, 'stretta') : ''}<button class="b pieno" type="submit">${b.tipo === 'segreto' || b.id || b.tipo === 'scheda' ? 'Salva' : 'Metti in campo'}</button></div>
+    ${b.tipo === 'scheda' && S.schede[b.sch] ? '<button type="button" class="t pericolo" data-az="originale">Torna alla scheda originale</button>' : ''}</form>`;
+}
+function apriEditor(o) { Bozza = { quanti: 1, pw: '', ...o, aperte: new Set() }; Foto.im = null; rifaiEditor(true); }
+function rifaiEditor(alto) { const f = $('#foglio'), y = alto ? 0 : f.scrollTop; Foglio.apri(editor()); f.scrollTop = y; Foto.disegna(); }
+const daModello = i => { const m = MODELLI[i]; return { tipo: 'nemico', lato: 'nemici', mod: i, nome: m.nome, pvMax: m.pv, sp: m.sp.slice(), stMax: '', umano: m.umano !== false, cyber: false, img: '', sk: m.att.map(Righe.daVecchio) }; };
+const nuovoPersonaggio = tipo => ({ tipo, lato: 'voi', nome: '', pvMax: 60, sp: [1, 4], stMax: 20, umano: true, cyber: false, img: '', sk: [
+  { ...Righe.nuova('Skill 1'), base: 4, costo: 1 }, { ...Righe.nuova('Skill 2'), base: 3, dado: 8, costo: 3, d: ['atk', 'atk'] }, { ...Righe.nuova('Difesa'), base: 0, dado: 8, costo: 1, d: ['evade'] }] });
+function apriScheda(k) {
+  const m = S.schede[k], n = M.numeri(k);
+  apriEditor({ tipo: 'scheda', sch: k, lato: 'voi', nome: SCHEDE[k].breve, pvMax: n.pvMax, sp: n.sp.slice(), stMax: n.stMax ?? '', img: (m && m.img) || '', sk: JSON.parse(JSON.stringify(m ? m.sk : Righe.diScheda(k))) });
+}
+const datiBozza = () => ({ nome: Bozza.nome, pvMax: Bozza.pvMax, sp: [parseInt(Bozza.sp[0], 10), parseInt(Bozza.sp[1], 10)], stMax: Bozza.stMax, umano: Bozza.umano, cyber: Bozza.cyber, sk: Righe.pulisciTutte(Bozza.sk) });
+async function salvaBozza() {
+  const b = Bozza; if (!b) return; const dati = datiBozza(), foto = Foto.im ? Foto.esporta() : '';
+  if (b.tipo === 'segreto') {
+    if (String(b.pw || '').length < 3) return avviso('Scegli una password di almeno tre caratteri.');
+    dati.foto = foto || b.foto || ''; const si = await Segreti.salva(dati, b.pw, b.vecchio); Parola = b.pw; Bozza = null; Aperti = await Segreti.prova(Parola); foglioSegreti(); avviso(si ? 'Salvato. Lo apri con la sua password.' : 'La memoria di questo dispositivo è piena: usa “Salva su file”, o si perde.'); return;
+  }
+  dati.img = foto ? await Allegati.metti(foto) : b.img || '';
+  if (b.tipo === 'scheda') { if (!Stanza.tengo()) { const m = Stanza.mem.leggi('arena:schede') || {}; m[b.sch] = dati; Stanza.mem.scrivi('arena:schede', m); } via({ t: 'scheda', sch: b.sch, dati }); }
+  else if (b.id) via({ t: 'cambia', id: b.id, dati }); else via({ t: 'nuova', lato: b.lato, quanti: b.quanti, dati });
+  Bozza = null; Foglio.chiudi(); if (b.lato === 'voi' && b.tipo === 'eroe' && !b.id && vista === 'ruoli') vista = 'campo'; ridisegna();
+}
+
+/* ── personaggi segreti ── */
+function foglioSegreti() {
+  const l = Aperti, S1 = Stanza.stato();
+  Foglio.apri(`${capo('Personaggi segreti')}<p>Gli altri non li vedono, nemmeno il nome, finché non entrano in campo.</p>
+    <form data-invio="segreti" class="fila"><label>Password<input id="pwsegreti" type="password" autocomplete="off"></label><button class="b pieno" type="submit">Apri</button></form>
+    ${l ? (l.length ? `<ul class="segreti">${l.map((x, i) => `<li><span class="volto grande voi">${Allegati.FOTO.test(x.dati.foto || '') ? `<img src="${x.dati.foto}" alt="">` : `<i>${esc((x.dati.nome || '?')[0].toUpperCase())}</i>`}</span><div><b>${esc(x.dati.nome)}</b><p class="note">${esc(`${x.dati.pvMax} PV, Speed ${x.dati.sp[0]}-${x.dati.sp[1]}, ${x.dati.sk.length} attacchi`)}</p><div class="fila sinistra"><button class="b" data-az="segretoUsa" data-i="${i}" data-l="voi">Usalo tu</button>${S1 && M.daMaster(cid) ? `<button class="b" data-az="segretoUsa" data-i="${i}" data-l="nemici">Mettilo tra i nemici</button>` : ''}<button class="t" data-az="segretoCambia" data-i="${i}">Cambia</button><button class="t pericolo" data-az="segretoVia" data-i="${i}">Elimina</button></div></div></li>`).join('')}</ul>` : '<p class="aspetta">Nessun personaggio si apre con questa password.</p>') : ''}
+    <button class="b" data-az="segretoNuovo">Crea un personaggio segreto</button>
+    <h3>Usarli da un altro dispositivo</h3><p class="note">Restano salvati qui, chiusi con la password. Chi è in questa stanza li apre anche dal suo dispositivo, se la conosce. Altrimenti portali con un file: contiene anche le schede che hai cambiato.</p><p class="note">Su iPhone, iPad e Safari tieni comunque una copia su file: se non apri il sito per una settimana, il browser può cancellare quello che hai salvato.</p>
+    <div class="fila sinistra"><button class="b" data-az="esporta">Salva su file</button><label class="b">Carica da file<input type="file" accept=".json,application/json" id="filearena" class="solo-lettori"></label></div>`);
+}
+async function esporta() {
+  const schede = Stanza.mem.leggi('arena:schede') || {}, immagini = {}; for (const m of Object.values(schede)) if (m && m.img) { const v = Allegati.foto(m.img); if (v) immagini[m.img] = v; }
+  const u = URL.createObjectURL(new Blob([JSON.stringify({ arena: 'personaggi', schede, immagini, segreti: Segreti.miei().map(x => Allegati.dammi(x, false)).filter(Boolean) })], { type: 'application/json' })), a = document.createElement('a');
+  a.href = u; a.download = 'arena-personaggi.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+async function importa(file) {
+  try {
+    const o = JSON.parse(await file.text()); if (o.arena !== 'personaggi') throw 0;
+    for (const v of Object.values(o.immagini || {})) if (Allegati.FOTO.test(v)) await Allegati.metti(v);
+    const n = await Segreti.importa(o.segreti || []), k = Object.keys(o.schede || {}).filter(x => SCHEDE[x] && o.schede[x]);
+    if (k.length) { const m = Stanza.mem.leggi('arena:schede') || {}; for (const x of k) { m[x] = o.schede[x]; via({ t: 'scheda', sch: x, dati: o.schede[x] }); } if (!Stanza.tengo()) Stanza.mem.scrivi('arena:schede', m); }
+    Segreti.condividi(); avviso(`Caricati ${n} ${n === 1 ? 'personaggio segreto' : 'personaggi segreti'}${k.length ? ` e ${k.length} ${k.length === 1 ? 'scheda' : 'schede'}` : ''}.`);
+  } catch (e) { avviso('Questo file non è dell’Arena.'); }
+}
+
+/* ── comandi ── */
+Object.assign(AZIONI, {
+  nuovoEroe() { apriEditor(nuovoPersonaggio('eroe')); }, nuovoNemico() { apriEditor(daModello(2)); },
+  modifica(b) {
+    const u = S.unita[b.dataset.id]; if (!u) return; if (u.sch) return apriScheda(u.sch);
+    apriEditor({ tipo: u.lato === 'nemici' ? 'nemico' : 'eroe', id: u.id, lato: u.lato, nome: u.nome, pvMax: u.pvMax, sp: u.sp.slice(), stMax: u.stMax ?? '', umano: u.umano, cyber: u.cyber, img: u.img || '', sk: JSON.parse(JSON.stringify(u.sk || [])) });
+  },
+  qualeScheda() { Foglio.apri(`${capo('Cambia statistiche e attacchi')}<p>Le modifiche valgono per tutta la stanza e restano salvate sul dispositivo di chi le fa e di chi tiene la stanza.</p><div class="schede">${Object.keys(SCHEDE).map(k => `<button class="scheda" data-az="apriScheda" data-k="${k}"><img src="${fotoDi({ sch: k })}" alt=""><span><b>${SCHEDE[k].breve}</b><small>${S.schede[k] ? 'modificata' : 'originale'}</small></span></button>`).join('')}</div>`); },
+  apriScheda(b) { apriScheda(b.dataset.k); },
+  originale() { const k = Bozza.sch, m = Stanza.mem.leggi('arena:schede') || {}; delete m[k]; Stanza.mem.scrivi('arena:schede', m); via({ t: 'scheda', sch: k }); Bozza = null; Foglio.chiudi(); },
+  bSpunta(b) { Bozza[b.dataset.k] = !Bozza[b.dataset.k]; b.setAttribute('aria-checked', Bozza[b.dataset.k]); },
+  skNuova() { const r = Righe.nuova(`Attacco ${Bozza.sk.length + 1}`); Bozza.sk.push(r); Bozza.aperte.add(r.id); rifaiEditor(); },
+  skTogli(b) { Bozza.sk.splice(+b.dataset.i, 1); rifaiEditor(); },
+  skDado(b) { Bozza.sk[+b.dataset.i].d.push(b.dataset.t); rifaiEditor(); },
+  skVia(b) { const r = Bozza.sk[+b.dataset.i], j = +b.dataset.j + 1; r.d.splice(j - 1, 1); r.e = r.e.filter(z => z.d !== j).map(z => z.d > j ? { ...z, d: z.d - 1 } : z); chiudiEffetti(r); rifaiEditor(); },
+  skEff(b) { const r = Bozza.sk[+b.dataset.i]; r.e.push({ w: r.d.includes('atk') ? 'colpo' : 'uso', d: 0, a: r.d.includes('atk') ? 'lui' : 'io', k: r.d.includes('atk') ? 'burn' : 'stamina', n: 1, q: 0, pk: '', pn: 0 }); Bozza.aperte.add(r.id + '/' + (r.e.length - 1)); rifaiEditor(); },
+  skEffVia(b) { const r = Bozza.sk[+b.dataset.i]; r.e.splice(+b.dataset.j, 1); chiudiEffetti(r); rifaiEditor(); },
+  skFlag(b) { const f = Bozza.sk[+b.dataset.i].f; f[b.dataset.k] = !f[b.dataset.k]; b.setAttribute('aria-checked', f[b.dataset.k]); },
+  fotoVia() { Foto.im = null; Bozza.img = ''; Bozza.foto = ''; rifaiEditor(); },
+  segreti() { Aperti = null; Parola = ''; foglioSegreti(); },
+  segretoNuovo() { apriEditor({ ...nuovoPersonaggio('segreto'), pw: Parola }); },
+  segretoCambia(b) { const x = Aperti[+b.dataset.i]; apriEditor({ ...x.dati, tipo: 'segreto', lato: 'voi', stMax: x.dati.stMax ?? '', sk: JSON.parse(JSON.stringify(x.dati.sk)), pw: Parola, vecchio: x.id }); },
+  segretoVia(b) { if (b.dataset.sicuro) { Segreti.togli(Aperti[+b.dataset.i].id); Aperti.splice(+b.dataset.i, 1); foglioSegreti(); } else { b.dataset.sicuro = 1; b.textContent = 'Elimina davvero'; } },
+  async segretoUsa(b) { const x = Aperti[+b.dataset.i].dati, { foto, ...dati } = x; dati.img = foto ? await Allegati.metti(foto) : ''; via({ t: 'nuova', lato: b.dataset.l, segreto: true, dati }); Foglio.chiudi(); vista = 'campo'; ridisegna(); },
+  esporta() { esporta(); },
+});
+const chiudiEffetti = r => { for (const k of [...Bozza.aperte]) if (k.startsWith(r.id + '/')) Bozza.aperte.delete(k); };
+/* le righe chiuse raccontano sempre quello che c'è dentro */
+function riassumi(p) {
+  const m = /^sk\.(\d+)\.(?:e\.(\d+)\.)?/.exec(p); if (!m) return; const i = +m[1], r = Bozza.sk[i];
+  if (m[2] != null) { const t = document.querySelector(`.eff[data-i="${i}"][data-j="${m[2]}"] summary`); if (t) t.textContent = Righe.dire(Righe.pulisci({ ...r, e: [r.e[+m[2]]] }, i).e[0]); }
+  const s = document.querySelector(`.sk[data-i="${i}"] > summary`); if (s) { const k = Righe.aSkill(Righe.pulisci(r, i)); s.innerHTML = `<b>${esc(r.nome || 'Senza nome')}</b><small>${esc([dadiTesto(k), +r.costo ? `${+r.costo} stamina` : ''].filter(Boolean).join(', '))}</small>`; }
+}
+function poni(o, p, v) { const k = p.split('.'), u = k.pop(); for (const x of k) o = o[x]; o[u] = u === 'q' || u === 'd' ? +v : v; }
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'zoom') { Foto.s = +t.value; Foto.disegna(); return; }
+  if (t.id === 'modello') { apriEditor(daModello(+t.value)); return; }
+  if (!Bozza || !t.dataset || !t.dataset.p) return;
+  poni(Bozza, t.dataset.p, t.value); if (t.dataset.r) rifaiEditor(); else riassumi(t.dataset.p);
+});
+document.addEventListener('change', async e => {
+  const t = e.target, f = t.files && t.files[0];
+  if (t.id === 'filefoto' && f) { try { await Foto.carica(f); } catch (x) { avviso('Questa immagine non si apre: prova con un’altra.'); } if (Bozza) rifaiEditor(); }
+  if (t.id === 'filearena' && f) importa(f);
+});
+document.addEventListener('toggle', e => { const d = e.target; if (!Bozza || !d.classList) return; const r = Bozza.sk[+d.dataset.i]; if (!r) return;
+  const k = d.classList.contains('sk') ? r.id : d.classList.contains('eff') ? r.id + '/' + d.dataset.j : ''; if (k) d.open ? Bozza.aperte.add(k) : Bozza.aperte.delete(k); }, true);
+document.addEventListener('submit', async e => {
+  const q = e.target.dataset.invio;
+  if (q === 'editor') salvaBozza();
+  if (q === 'segreti') { Parola = $('#pwsegreti').value; if (!Parola) return avviso('Scrivi la password.'); const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Cerco…'; Aperti = await Segreti.prova(Parola); foglioSegreti(); }
+});
+let presa = null;
+document.addEventListener('pointerdown', e => { if (e.target.id === 'tela') { presa = [e.clientX, e.clientY]; e.target.setPointerCapture(e.pointerId); e.preventDefault(); } });
+document.addEventListener('pointermove', e => { if (!presa || e.target.id !== 'tela') return; const k = Foto.L / e.target.getBoundingClientRect().width; Foto.x += (e.clientX - presa[0]) * k; Foto.y += (e.clientY - presa[1]) * k; presa = [e.clientX, e.clientY]; Foto.disegna(); });
+document.addEventListener('pointerup', () => { presa = null; }); document.addEventListener('pointercancel', () => { presa = null; });
+$('#foglio').addEventListener('close', () => { if (!$('#foglio').open) { Bozza = null; Foto.im = null; } });
+Allegati.su.arrivo = () => ridisegna();
+
+/* ───────── Chat ed emote ───────── */
+const CHAT = '<section id="chat"><h2>Chat</h2><ol id="chatlista"></ol><div id="emoteriga"></div><form data-invio="chat"><input id="chattesto" maxlength="300" autocomplete="off" placeholder="Scrivi agli altri" aria-label="Messaggio"><button class="b" type="submit">Invia</button></form></section>';
+const Ch = { lancio: '', nuovi: 0, vede: false, occhio: null };
+const miaUnita = () => { const m = Object.values(S.unita).filter(u => u.chi === cid); return m.find(u => u.id === M.attuale()) || m.find(u => S.ordine.includes(u.id)) || m[0]; };
+function chatHtml(o) {
+  if (!o.e) return `<b>${esc(o.n)}</b> ${esc(o.x)}`;
+  const e = emoteDi(o.e); return e ? (o.a ? `<b>${esc(o.n)}</b> lancia ${e.s} a <b>${esc(o.an)}</b>` : `<b>${esc(o.n)}</b> ${e.s}${e.x ? ` ${esc(e.x)}` : ''}`) : '';
+}
+function chatDisegna(mio) {
+  const l = $('#chatlista'); if (!l) return; const giu = l.scrollHeight - l.scrollTop - l.clientHeight < 60;
+  if (disegna(l, Chiacchiere.lista().map(o => `<li class="${o.da === cid ? 'mio' : ''}${o.e ? ' emo-r' : ''}">${chatHtml(o)}</li>`).join('') || '<li class="note">Ancora nessun messaggio. Qui scrivete quello che volete: non tocca lo scontro.</li>') && (giu || mio)) l.scrollTop = l.scrollHeight;
+}
+function chatBottone() { const b = $('#vaichat'); if (!b) return; b.hidden = Ch.vede; disegna(b, `Chat${Ch.nuovi ? ` ${rombo(Math.min(99, Ch.nuovi))}` : ''}`); }
+function chatNuova() {
+  Ch.lancio = ''; if (Ch.occhio) Ch.occhio.disconnect(); $('#emoteriga')._h = null; chatDisegna(true);
+  Ch.occhio = new IntersectionObserver(v => { Ch.vede = v[0].isIntersecting; if (Ch.vede) Ch.nuovi = 0; chatBottone(); }, { threshold: .35 }); Ch.occhio.observe($('#chat')); chatBottone();
+}
+function emoteRiga() {
+  const el = $('#emoteriga'); if (!el) return; const m = Object.values(S.unita).filter(u => u.chi === cid && FIRME[u.sch]).map(u => FIRME[u.sch]);
+  const b = (e, az) => `<button data-az="${az}" data-e="${e.id}" aria-label="${esc(e.n)}" title="${esc(e.n)}">${e.s}</button>`, L = LANCI.find(e => e.id === Ch.lancio), io = miaUnita();
+  disegna(el, L ? `<p class="etichetta">A chi lanci ${L.s}?</p><div class="mira">${S.ordine.map(id => S.unita[id]).filter(u => u && (!io || u.id !== io.id)).map(u => `<button data-az="lancia" data-id="${u.id}" aria-label="${esc(u.nome)}">${volto(u)}<small>${esc(u.nome)}</small></button>`).join('')}<button class="t" data-az="lancioVia">Lascia stare</button></div>`
+    : `<div class="emotes">${m.map(e => b(e, 'emote')).join('')}${EMOTE.map(e => b(e, 'emote')).join('')}</div><p class="etichetta">Lancia a qualcuno</p><div class="emotes">${LANCI.map(e => b(e, 'lancio')).join('')}</div>`);
+}
+Chiacchiere.su.cambia = o => { if (o && o.da !== cid && !Ch.vede) Ch.nuovi++; chatDisegna(o && o.da === cid); chatBottone(); };
+
+/* ── le emote sullo schermo ── */
+const MOTI = {
+  scuoti: [0, -18, 16, -16, 14, -10, 0].map(g => ({ transform: `rotate(${g}deg) scale(${g ? 1.12 : 1})` })), trema: [0, -5, 6, -6, 5, -5, 6, -4, 4, 0].map(x => ({ transform: `translateX(${x}px) scale(1.1)` })),
+  rimbalza: [0, -22, 0, -14, 0, -7, 0].map(y => ({ transform: `translateY(${y}px) scaleY(${y ? 1.06 : .9})` })), dondola: [0, -12, 12, -9, 9, 0].map(g => ({ transform: `rotate(${g}deg)` })),
+  cade: [{ transform: 'translateY(-90px) rotate(-160deg)', opacity: 0 }, { transform: 'translateY(8px) rotate(12deg)', opacity: 1, offset: .55 }, { transform: 'translateY(-6px) rotate(-6deg)', offset: .75 }, { transform: 'none' }],
+  timbro: [{ transform: 'scale(3.4) rotate(18deg)', opacity: 0 }, { transform: 'scale(.86) rotate(-14deg)', opacity: 1, offset: .5 }, { transform: 'scale(1.08) rotate(-10deg)', offset: .75 }, { transform: 'scale(1) rotate(-10deg)' }],
+  rotola: [{ transform: 'translateX(-130px) rotate(-720deg)' }, { transform: 'translateX(10px) rotate(30deg)', offset: .8 }, { transform: 'none' }], piovi: [{ transform: 'scale(.4)' }, { transform: 'scale(1.18)', offset: .5 }, { transform: 'none' }],
+};
+const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function faccia(id) { const e = id && Array.from(document.querySelectorAll('#ordine button')).find(b => b.dataset.id === id), v = e && e.querySelector('.volto'); if (!v) return null; const r = v.getBoundingClientRect(); return { el: e, x: Math.max(34, Math.min(innerWidth - 34, r.left + r.width / 2)), y: r.top + r.height / 2 }; }
+function pezzo(k, x, y, html) { const d = document.createElement('div'); d.className = k; d.style.left = x + 'px'; d.style.top = y + 'px'; d.innerHTML = html; $('#strato').appendChild(d); return d; }
+function via2(el, ms) { setTimeout(() => { const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }); a.onfinish = () => el.remove(); setTimeout(() => el.remove(), 600); }, ms); }
+function particelle(s, x, y, su, n = 9) {
+  if (calmo()) return;
+  for (let i = 0; i < n; i++) { const p = pezzo('goccia', x + (Math.random() - .5) * 90, y + (Math.random() - .5) * 20, s), g = (su ? -1 : 1) * (90 + Math.random() * 90); p.animate([{ transform: 'translate(-50%,-50%) scale(.5)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translate(calc(-50% + ${(Math.random() - .5) * 60}px), calc(-50% + ${g}px)) rotate(${(Math.random() - .5) * 90}deg) scale(1)`, opacity: 0 }], { duration: 900 + Math.random() * 700, delay: i * 70, fill: 'both', easing: 'ease-in' }).onfinish = () => p.remove(); setTimeout(() => p.remove(), 2800); }
+}
+function reagisci(e, q, nome) {
+  const d = pezzo('emo', Math.max(76, Math.min(innerWidth - 76, q.x)), q.y + 38, `<span class="emo-s">${e.s}</span><span class="emo-x">${e.x ? `<b>${esc(e.x)}</b>` : ''}<small>${esc(nome)}</small></span>`);
+  if (!calmo()) { d.firstChild.animate(MOTI[e.m] || MOTI.piovi, { duration: e.m === 'dondola' ? 1100 : 820, easing: 'ease-out', iterations: e.m === 'dondola' ? 2 : 1 }); if (e.p) particelle(e.p, q.x, q.y + 70, e.su); }
+  via2(d, 2300);
+}
+function lancia(e, da, a) {
+  const colpito = () => {
+    const m = pezzo('macchia', a.x, a.y, `${e.c ? `<svg viewBox="0 0 120 120" style="fill:${e.c}"><path d="M60 12c9 0 9 13 17 15s18-10 24-3-4 15-1 23 17 6 16 15-14 8-17 16 9 17 3 23-16-5-23-2-7 16-17 15-7-15-15-18-17 8-23 1 5-15 2-22-16-6-15-15 14-7 16-15-9-16-2-22 15 5 22 2 4-13 13-13z"/><circle cx="18" cy="20" r="6"/><circle cx="107" cy="103" r="7"/><circle cx="13" cy="101" r="4"/></svg>` : ''}<span>${e.s}</span>${e.x ? `<b>${esc(e.x)}</b>` : ''}`);
+    if (!calmo()) { m.animate([{ transform: 'translate(-50%,-50%) scale(.2)' }, { transform: 'translate(-50%,-50%) scale(1.25)', offset: .45 }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 300, easing: 'ease-out' }); if (!e.c) particelle('❤️', a.x, a.y, 0, 6); else if (a.el) a.el.animate([0, -9, 8, -7, 5, -3, 0].map(x => ({ transform: `translateX(${x}px) rotate(${x}deg)` })), { duration: 460 }); }
+    via2(m, 1500);
+  };
+  if (calmo()) return colpito();
+  const p = pezzo('volante', da.x, da.y, e.s), dx = a.x - da.x, dy = a.y - da.y, giu = Math.min(150, 80 + Math.abs(dx) * .15);
+  p.animate([{ transform: 'translate(-50%,-50%) rotate(0) scale(.7)' }, { transform: `translate(calc(-50% + ${dx / 2}px), calc(-50% + ${dy / 2 + giu}px)) rotate(420deg) scale(1.5)`, offset: .5, easing: 'ease-in' }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(840deg) scale(1)` }], { duration: 720, easing: 'ease-out', fill: 'forwards' });
+  setTimeout(() => { p.remove(); colpito(); }, 700);
+}
+Chiacchiere.su.emote = o => {
+  if (document.hidden || !$('#ordine') || document.querySelectorAll('#strato > *').length > 60) return; const e = emoteDi(o.e); if (!e) return;
+  const da = faccia(o.u) || { x: innerWidth / 2, y: Math.min(innerHeight - 120, 260) }; if (o.a) lancia(e, da, faccia(o.a) || { x: innerWidth / 2, y: 90 }); else reagisci(e, da, o.n);
+};
+Object.assign(AZIONI, {
+  emote(b) { const u = miaUnita(), x = Chiacchiere.emote(b.dataset.e, u && u.id); if (x) avviso(x); },
+  lancio(b) { Ch.lancio = b.dataset.e; emoteRiga(); }, lancioVia() { Ch.lancio = ''; emoteRiga(); },
+  lancia(b) { const u = miaUnita(), a = S.unita[b.dataset.id], x = a && Chiacchiere.emote(Ch.lancio, u && u.id, a.id, a.nome); Ch.lancio = ''; emoteRiga(); if (x) avviso(x); },
+  vaiChat() { $('#chat').scrollIntoView({ block: 'end', behavior: calmo() ? 'auto' : 'smooth' }); },
+});
+document.addEventListener('submit', e => { if (e.target.dataset.invio !== 'chat') return; const i = $('#chattesto'), x = Chiacchiere.parla(i.value); if (x) avviso(x); else i.value = ''; });
 tutto();
 </script></body></html>
