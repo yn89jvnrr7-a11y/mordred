@@ -110,13 +110,27 @@ textarea { resize: vertical; } input:focus, select:focus, textarea:focus { outli
 #mappa > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; } #mappa h2 { font-size: 30px; color: var(--giallo); }
 .scorri { overflow: auto; margin: 0 -14px; padding: 0 14px; } .tavola { display: grid; grid-template-columns: 22px minmax(0, 1fr) 22px; grid-template-rows: 22px auto 22px; background: #2a1a0f; border: 1px solid var(--oro); margin: 0 auto; } .tavola .coord { display: grid; font-weight: 600; font-size: 14px; color: var(--tenue); text-align: center; align-items: center; } .coord.lett { grid-auto-flow: column; grid-auto-columns: 1fr; } .coord.num { grid-auto-rows: 1fr; }
 #scacchi { position: relative; display: grid; grid-area: 2 / 2; } .casa { position: relative; aspect-ratio: 1; display: grid; place-items: center; color: rgba(255,255,255,.85); font-size: 13px; line-height: 1; } .casa.ch { background: #cdb387; color: rgba(40,24,10,.85); } .casa.sc { background: #7b5433; }
-.casa::before { content: ""; position: absolute; inset: 0; } .casa.alta::before { background: rgba(112,190,92,.5); box-shadow: inset 0 0 0 2px #c4f0a4; } .casa.bassa::before { background: rgba(38,66,132,.62); box-shadow: inset 0 0 0 2px #87a7ee; } .casa.segno::before { background: rgba(200,60,150,.46); box-shadow: inset 0 0 0 2px #ff9ddd; } .casa.muro { background: repeating-linear-gradient(0deg, #55483d 0 7px, #2d251f 7px 9px); } .casa.buio { background: #000; } .casa.buio::before { background: none; box-shadow: none; } .casa.velata::before { background: repeating-linear-gradient(45deg, rgba(0,0,0,.72) 0 5px, rgba(0,0,0,.4) 5px 10px); box-shadow: none; }
+.casa::before { content: ""; position: absolute; inset: 0; } .casa.alta::before { background: rgba(112,190,92,.5); box-shadow: inset 0 0 0 2px #c4f0a4; } .casa.bassa::before { background: rgba(38,66,132,.62); box-shadow: inset 0 0 0 2px #87a7ee; } .casa.segno::before { background: rgba(200,60,150,.46); box-shadow: inset 0 0 0 2px #ff9ddd; } .casa.muro { background: repeating-linear-gradient(0deg, #55483d 0 7px, #2d251f 7px 9px); color: #f6ead4; text-shadow: 0 1px 3px #000; } .casa.buio { background: #000; } .casa.buio::before { background: none; box-shadow: none; } .casa.velata::before { background: repeating-linear-gradient(45deg, rgba(0,0,0,.72) 0 5px, rgba(0,0,0,.4) 5px 10px); box-shadow: none; }
 .casa em { position: absolute; left: 2px; right: 2px; top: 3px; z-index: 1; font-style: normal; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; } .casa .bz { position: absolute; right: 3px; bottom: 3px; z-index: 1; font-weight: 700; }
 .casa.puoi::after { content: ""; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--giallo); box-shadow: 0 0 0 2px #251606, 0 0 12px var(--giallo); z-index: 1; } .casa.scelta-c::after { content: ""; position: absolute; inset: 0; width: auto; border-radius: 0; background: rgba(239,195,82,.4); box-shadow: inset 0 0 0 3px var(--giallo); } .casa.arrivo { box-shadow: inset 0 0 0 100px rgba(239,195,82,.16); } .casa.area { box-shadow: inset 0 0 0 100px rgba(235,60,40,.46); }
 #pedine { position: absolute; inset: 0; pointer-events: none; } .pedina { position: absolute; padding: 0; pointer-events: auto; transition: left .35s ease, top .35s ease, width .2s, height .2s; display: block; } .pedina .volto { position: absolute; inset: 6%; width: auto; height: auto; padding: 6%; filter: none; } .pedina .volto i { font-size: clamp(14px, 4vw, 28px); } .pedina.ora .volto { background: var(--giallo); } .pedina.mira .volto { background: #ff5647; } .pedina.presa .volto { background: #fff; } .pedina.presa { z-index: 3; filter: drop-shadow(0 0 8px #fff); } .pedina.nas { opacity: .6; } .pedina.nas::after { content: ""; position: absolute; inset: 9%; background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(0,0,0,.55) 6px 9px); clip-path: var(--ottagono); } .pedina.fuorip { filter: grayscale(.8) brightness(.7); }
 #archi { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; overflow: visible; } #archi path { fill: none; stroke: #ff5647; stroke-width: 3; stroke-dasharray: 9 7; vector-effect: non-scaling-stroke; animation: scorre .7s linear infinite; filter: drop-shadow(0 0 3px #000); } @keyframes scorre { to { stroke-dashoffset: -16; } }
 #mappatesto { display: grid; gap: 10px; min-height: 60px; align-content: start; } #mappatesto > p:first-child { font-size: 19px; } .vassoio { display: flex; flex-wrap: wrap; gap: 10px; } .vassoio button { display: grid; justify-items: center; gap: 3px; width: 72px; font-size: 14px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; } .vassoio button.presa .volto { background: #fff; }
 #attrezzi { display: grid; gap: 12px; border-top: 1px solid var(--riga); padding-top: 12px; } .attr { display: flex; flex-wrap: wrap; gap: 8px; } .attr .b { min-height: 42px; padding: 6px 12px; font-size: 16px; } .attr .b[aria-pressed=true] { background: linear-gradient(#f3cd66, #cf9a37); color: var(--su-giallo); } .passo { display: flex; align-items: center; gap: 12px; } .passo span { flex: 1; } .passo .b { width: 46px; padding: 0; } .passo > b { min-width: 24px; text-align: center; }
+
+/* Zafkiel: dodici proiettili come le ore di un orologio */
+.quadrante { position: relative; width: min(100%, 396px); aspect-ratio: 1; margin: 2px auto; justify-self: center; } .quadrante > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .quadrante > svg circle { fill: none; stroke: #6d5128; stroke-width: 1.5; } .quadrante > svg circle:first-child { fill: #100a06; stroke: var(--oro); stroke-width: 3; } .quadrante > svg .dentro { fill: #22170e; stroke: var(--oro); stroke-width: 2; }
+.tacche path { stroke: var(--oro); stroke-width: 2; } .lancetta { fill: var(--giallo); transform-origin: 200px 200px; }
+.bossolo { position: absolute; width: 16%; height: 21%; transform: translate(-50%, -50%); display: grid; place-items: center; } .bossolo > span { position: absolute; inset: 0; } .bossolo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .bossolo b { position: relative; font: 600 18px/1 var(--testo); color: #1c0f05; text-shadow: 0 0 2px #ffe9b0, 0 0 5px #ffe9b0; }
+.corpo-b { fill: #cc9a3e; } .punta { fill: #97602a; } .lucido { fill: #f3d58a; } .crepa { fill: none; stroke: #100a06; stroke-width: 4.5; } .vuoto { fill: #17100a; stroke: #745a38; stroke-width: 2; } .bossolo.usato b { color: var(--tenue); text-shadow: none; }
+.bossolo.perso .corpo-b { fill: #463c34; } .bossolo.perso .punta { fill: #302822; } .bossolo.perso .lucido { fill: #5d5147; } .bossolo.perso b { color: #efe3cf; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 6px #000; } .catena ellipse { fill: none; stroke: #b3a897; stroke-width: 2.2; }
+.bossolo[aria-pressed=true] > span { filter: drop-shadow(0 0 7px var(--giallo)); } .bossolo[aria-pressed=true]:not(.perso) .corpo-b { fill: #f0c657; } .bossolo.attesa > span { animation: attende 1.2s ease-in-out infinite alternate; } @keyframes attende { from { opacity: 1; } to { opacity: .35; } } @media (hover: hover) { .bossolo:hover .corpo-b { fill: #e4b650; } .bossolo.perso:hover .corpo-b { fill: #55493f; } }
+.mozzo { position: absolute; left: 27%; right: 27%; top: 50%; transform: translateY(-50%); display: grid; justify-items: center; gap: 3px; text-align: center; pointer-events: none; } .mozzo b { font: 400 30px/1.05 var(--nome); color: var(--giallo); } .mozzo small { color: var(--tenue); line-height: 1.2; } .detp { display: grid; gap: 6px; } .b.dalet { border-color: #a9bdff; } .b.dalet .sg { color: #a9bdff; }
+/* il master riceve le richieste qui, sopra a tutto */
+#richieste { position: fixed; z-index: 40; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); width: min(540px, calc(100vw - 16px)); display: grid; gap: 10px; padding: 14px 16px 16px; background: #f3e4c3; color: #24160b; box-shadow: 0 0 0 1px #8a6420, 0 14px 60px #000; } #richieste .note, #richieste label { color: #5a4124; } #richieste input { color: var(--inchiostro); } #richieste .b:not(.pieno) { color: var(--inchiostro); } .titolo-r { display: flex; align-items: center; gap: 9px; font: 400 23px/1.15 var(--nome); } .titolo-r b { flex: 1; font-weight: 400; } .titolo-r .sg { width: 24px; height: 24px; }
+.casa.muro.c1::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linejoin='bevel'%3E%3Cpath d='M14 0l5 9-7 6 9 7-4 8' stroke='%23c9b79c' stroke-width='3.6' transform='translate(.9 .9)' opacity='.45'/%3E%3Cpath d='M14 0l5 9-7 6 9 7-4 8' stroke='%230c0705' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100%; } .casa.muro.c2::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linejoin='bevel'%3E%3Cpath d='M14 0l5 9-7 6 9 7-6 9 5 9M21 22l10-4 9 4M12 15L0 19M31 18l3-11 6-3' stroke='%23c9b79c' stroke-width='3.6' transform='translate(.9 .9)' opacity='.45'/%3E%3Cpath d='M14 0l5 9-7 6 9 7-6 9 5 9M21 22l10-4 9 4M12 15L0 19M31 18l3-11 6-3' stroke='%230c0705' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100%; } .casa.preso { box-shadow: inset 0 0 0 4px #ff5647; } .mattoni { flex: none; display: grid; place-items: center; width: 50px; height: 50px; background: #55483d; } .mattoni .sg { width: 34px; height: 34px; color: #b7a58d; }
+.avviso-r { position: sticky; top: 0; z-index: 3; margin: 0 calc(-1 * var(--g)); padding: 12px var(--g); background: #f3e4c3; color: #24160b; font-weight: 600; } .pedina.copia:not(.fuorip) { filter: drop-shadow(7px -6px 0 rgba(185,168,255,.62)); }
+.volto.ghiaccio { background: #a9bdff; } .volto.ghiaccio img, .volto.ghiaccio i { filter: grayscale(1) brightness(.75) contrast(1.1); }
 
 /* la scena */
 #scena { position: fixed; inset: 0; z-index: 45; display: grid; overflow: hidden; background: #0b0705; cursor: pointer; user-select: none; -webkit-user-select: none; } .sc-libri { position: absolute; inset: 0; background: var(--libri) center / 520px; opacity: .55; } .sc-luce { position: absolute; inset: 0; background: radial-gradient(60% 46% at 50% 44%, rgba(255,214,130,.28), transparent 70%), linear-gradient(#0b0705 0, transparent 16%, transparent 72%, #0b0705 96%); }
@@ -129,6 +143,7 @@ textarea { resize: vertical; } input:focus, select:focus, textarea:focus { outli
 .sc-danno { position: absolute; left: 50%; top: 42%; font: 600 clamp(54px, 15vw, 92px)/1 var(--testo); color: #ffd860; -webkit-text-stroke: 2px #4c0f08; paint-order: stroke fill; text-shadow: 0 4px 18px #000; } .sc-taglio { position: absolute; left: -14%; right: -14%; top: 48%; height: 9px; background: linear-gradient(90deg, transparent, #fff 20%, #fff 80%, transparent); box-shadow: 0 0 22px 6px rgba(255,120,90,.9); transform: rotate(-38deg) scaleX(0); animation: taglia .34s .12s ease-out both; } .sc-taglio.gira { transform: rotate(38deg) scaleX(0); animation-name: taglia2; } @keyframes taglia { 0% { transform: rotate(-38deg) scaleX(0); } 45% { transform: rotate(-38deg) scaleX(1); opacity: 1; } 100% { transform: rotate(-38deg) scale(1.1, .1); opacity: 0; } } @keyframes taglia2 { 0% { transform: rotate(38deg) scaleX(0); } 45% { transform: rotate(38deg) scaleX(1); opacity: 1; } 100% { transform: rotate(38deg) scale(1.1, .1); opacity: 0; } }
 .sc-proiettile { position: absolute; top: 40%; left: -90%; width: 90%; height: 7px; background: linear-gradient(90deg, transparent, #ffe9a8); box-shadow: 0 0 16px 3px rgba(255,200,90,.9); animation: vola .3s ease-in both; } .sc-proiettile.gira { left: 100%; background: linear-gradient(270deg, transparent, #ffe9a8); animation-name: vola2; } @keyframes vola { to { transform: translateX(150%) scaleX(.3); opacity: 0; } } @keyframes vola2 { to { transform: translateX(-150%) scaleX(.3); opacity: 0; } } .sc-scudo { position: absolute; inset: 0; display: grid; place-items: center; color: #9db4ff; animation: scudo .6s both; } .sc-scudo svg { width: 52%; height: 52%; filter: drop-shadow(0 0 16px #6f8cff); } @keyframes scudo { 0% { transform: scale(1.6); opacity: 0; } 30% { transform: none; opacity: 1; } 100% { opacity: 0; } }
 .sc-salta { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 15px; color: var(--tenue); } .sc-corpo.sola { grid-template-columns: 1fr; justify-items: center; } .sc-corpo.sola .sc-uno { justify-items: center; text-align: center; } .sc-corpo.sola .sc-note { justify-items: center; } .sc-corpo.sola .sc-dadi { grid-column: 1; grid-row: 2; min-height: 0; } .sc-corpo.sola .sc-fig { max-height: 34vh; width: min(70vw, 26vh); }
+.sc-orologio { position: absolute; left: 50%; top: 46%; width: min(114vw, 104vh); height: min(114vw, 104vh); transform: translate(-50%, -50%); opacity: .55; } .sc-orologio circle { fill: none; stroke: var(--oro); stroke-width: 1.5; } .sc-orologio text { fill: var(--oro); font: 400 28px var(--nome); text-anchor: middle; } .sc-orologio .ora-t { fill: #fff3cf; font-size: 36px; } .sc-corpo.zafk > :not(.sc-orologio) { position: relative; } .sc-ombra { position: absolute !important; inset: 0; width: 100% !important; pointer-events: none; }
 .sc-corpo.sipario { display: grid; grid-template-columns: 1fr; grid-template-rows: auto auto; justify-items: center; gap: 26px; } .sipario h2 { font-size: clamp(64px, 17vw, 132px); color: var(--giallo); text-shadow: 0 0 40px rgba(239,195,82,.4); white-space: nowrap; } .sipario ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 16px; max-width: 820px; } .sipario li { display: grid; justify-items: center; gap: 4px; } .sipario .volto { width: 66px; height: 66px; } .sipario li span:last-child { display: flex; } .sipario .rombo { min-width: 40px; height: 44px; font-size: 22px; background: var(--voi); color: #fff; } .sipario .nemici .rombo { background: var(--male); }
 
 /* fogli */
@@ -178,8 +193,9 @@ const STATUS = {
   haste:      { n: 'Haste', su: 'io', x: 'Si somma al prossimo tiro di iniziativa.' },
   bind:       { n: 'Bind', x: 'Si toglie dal prossimo tiro di iniziativa.' },
   drunk:      { n: 'Drunkenness', x: 'Toglie il count a ogni tiro (non a Femme). A 5 diventa Alcohol intoxication: 20 danni e stun per 2 turni, 1 per Femme.' },
-  insanity:   { n: 'Insanity', x: 'Ogni 2 toglie 1 ai tiri e dà 1 count a caso tra Burn, Bleed, Shock e Rupture. N.I.C.E. a 10 entra in Madness.' },
+  insanity:   { n: 'Insanity', x: 'Ogni 2 toglie 1 ai tiri e dà 1 count a caso tra Burn, Bleed, Shock e Rupture. Arriva al massimo a 6 e scende di 1 a turno. Per N.I.C.E. non ha limite, non scende da sola e a 10 fa entrare in Madness.' },
   funny:      { n: 'Funny', su: 'io', x: 'N.I.C.E. ne usa 1 per togliersi 1 Insanity, o 10 per azzerarla.' },
+  emorragia:  { n: 'Temporal Hemorrhage', max: 10, x: 'La dà Zafkiel, 1 per ogni direct hit. A 10 scatena un Tremor Burst anche senza Tremor: paralizza per un turno e torna a 0.' },
   reject:     { n: 'Rejection of the prescript', b: 'Rejection', su: 'io', max: 6, x: 'Ogni 3 si consumano e sbloccano uno stadio di The Sign.' },
   protection: { n: 'Protection', su: 'io', t: 1, x: 'Toglie il count da ogni colpo subito. Non vale per Burn, Bleed e Rupture. Dura un turno.' },
   shock:      { n: 'Shock', t: 1, x: 'Il turno dopo toglie il count a ogni tiro.' },
@@ -190,6 +206,9 @@ const STATUS = {
   fermo:      { n: 'Stun', t: 1, uno: 1, x: 'Salta il turno e non può fare clash.' },
   panico:     { n: 'Panico', t: 1, uno: 1, x: 'Resta fermo oppure attacca chiunque: lo decide il master.' },
   invincibile:{ n: 'Invincibile', su: 'io', t: 1, uno: 1, x: 'Non subisce danni.' },
+  fragile:    { n: 'Fragilità Temporale', t: 1, uno: 1, x: 'Per questo turno gli attacchi gli fanno il triplo dei danni. Non vale per i danni degli status.' },
+  lento:      { n: 'Tempo rallentato', t: 1, uno: 1, x: 'Per questo turno gli attacchi gli fanno il doppio dei danni. Non vale per i danni degli status.' },
+  bloccato:   { n: 'Fermo nel tempo', t: 1, uno: 1, x: 'Perde il turno, ma nessuno può ferirlo né toccarlo. I suoi status restano fermi e ripartono dopo.' },
   nocyber:    { n: 'Cyberware spento', t: 1, uno: 1, x: 'Non può usare il cyberware.' },
 };
 /* quelli di partenza più quelli creati nella stanza */
@@ -305,12 +324,32 @@ const ARMI = {
     { id: 'calad1', nome: 'Caladbolg: colpisci', scatena: 'colpo', x: ['A segno: scattano tutti gli status del nemico, poi spariscono'] },
     { id: 'calad2', nome: 'Caladbolg: lancia', scatena: 'diretto', lancia: 1, r: 5, raggio: 2, x: ['Esplode: prende tutti quelli attorno al punto colpito, alleati compresi', 'Direct hit sul primo bersaglio: scattano tutti i suoi status', 'La spada si perde'],
       opz: [{ id: 'spenta', x: 'Senza far scattare gli status (metà raggio)' }] }] },
-  michael: { nome: 'Michael, the blade of reveal', costo: 1, x: '1 Rupture a colpo; lanciata 10, o 20 con un direct hit.', mosse: [
+  michael: { nome: 'Michael, the blade of reveal', costo: 1, x: '1 Rupture a colpo; lanciata 5, o 7 con un direct hit.', mosse: [
     { id: 'mich1', nome: 'Michael: colpisci', rupt: [1, 1], x: ['A segno: 1 Rupture'] },
-    { id: 'mich2', nome: 'Michael: lancia', rupt: [10, 20], lancia: 1, r: 5, x: ['A segno: 10 Rupture, 20 con un direct hit', 'La spada si perde'] }] },
+    { id: 'mich2', nome: 'Michael: lancia', rupt: [5, 7], lancia: 1, r: 5, x: ['A segno: 5 Rupture, 7 con un direct hit', 'La spada si perde'] }] },
   camael: { nome: 'Camael, enveloping fire', costo: 4, x: 'Un raggio di fuoco, poi si distrugge.', mosse: [
     { id: 'cama1', nome: 'Camael: raggio di fuoco', unColpo: 1, r: 5, x: ['Dopo un colpo a segno si distrugge', 'Il Burn non è scritto sulla scheda: si aggiunge a mano'] }] },
+  zafkiel: { nome: 'Zafkiel', costo: 1, x: 'Ogni direct hit dà 1 Temporal Hemorrhage. Finché la tieni in mano puoi sparare i suoi dodici proiettili.', mosse: [
+    { id: 'zafk1', nome: 'Zafkiel: colpisci', emo: 1, x: ['Direct hit: 1 Temporal Hemorrhage'] },
+    { id: 'zafk2', nome: 'Zafkiel: lancia', emo: 1, lancia: 1, r: 5, x: ['Direct hit: 1 Temporal Hemorrhage', 'L’arma si perde'] }] },
 };
+/* I dodici proiettili di Zafkiel, come le ore di un orologio. su: chi può riceverlo ('io' solo Alexei, 'altri' tutti tranne lui); rotto: parte solo con il
+   permesso del master; chiede: è una domanda al master; perso: non si può usare mai. */
+const PROIETTILI = [
+  { id: 'aleph', num: 'I', nome: 'Aleph', x: 'Il tempo corre: chi lo riceve ha un’azione in più. Non fa danno.' },
+  { id: 'bet', num: 'II', nome: 'Bet', x: 'Il tempo rallenta: chi lo riceve ha un’azione in più, ma per questo turno gli attacchi gli fanno il doppio dei danni.' },
+  { id: 'gimel', num: 'III', nome: 'Gimel', rotto: 1, x: 'Fa invecchiare. Dà Fragilità Temporale: per questo turno gli attacchi fanno il triplo dei danni.' },
+  { id: 'dalet', num: 'IV', nome: 'Dalet', chiede: 1, x: 'Riporta indietro di 3,5 secondi: chiedi al master di ripetere qualcosa che è già successo. In un clash, invece, schiva tutto l’attacco.' },
+  { id: 'hei', num: 'V', nome: 'Hei', chiede: 1, x: 'Mostra i prossimi 2,7 secondi: lo chiedi al master.' },
+  { id: 'vav', num: 'VI', nome: 'Vav', chiede: 1, x: 'Fa rivedere i 3 secondi appena passati: lo chiedi al master.' },
+  { id: 'zayin', num: 'VII', nome: 'Zayin', x: 'Blocca nel tempo: chi lo riceve perde il turno, ma nessuno può ferirlo né toccarlo. I suoi status si fermano e ripartono dopo.' },
+  { id: 'het', num: 'VIII', nome: 'Het', rotto: 1, su: 'io', x: 'Crea una tua copia: prende al posto tuo il primo attacco che ricevi, poi sparisce.' },
+  { id: 'tet', num: 'IX', nome: 'Tet', rotto: 1, su: 'io', x: 'Condivide i sensi tra linee del tempo diverse. In combattimento non ha effetto.' },
+  { id: 'yud', num: 'X', nome: 'Yud', rotto: 1, chiede: 1, su: 'altri', x: 'Rivela i ricordi o la storia di chi lo riceve: li racconta il master.' },
+  { id: 'yudaleph', num: 'XI', nome: 'Yud Aleph', perso: 'Deleted', x: 'Spingeva nel futuro chi lo riceveva.' },
+  { id: 'yudbet', num: 'XII', nome: 'Yud Bet', perso: 'Lost', x: 'Spingeva nel passato chi lo riceveva.' },
+];
+const VICINO3 = 3, OGNI = 7;   /* entro 3 caselle un proiettile va sempre a segno; oltre si tira, con −2 ogni 7 caselle */
 const LONTANO = 5;
 const LIBERO = { id: 'libero', nome: 'Attacco libero', costo: 0, base: 0, dado: 20, dadi: [{ t: 'atk' }], x: ['Racconti come attacchi, da vicino o da lontano: se va a segno, il tiro è il danno'] };
 
@@ -336,7 +375,7 @@ const Righe = (() => {
   const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'], TIPI = ['atk', 'evade', 'block'];
   const QUANDO = { uso: 'Quando la usi', colpo: 'A segno', vinci: 'Se vinci il clash', perdi: 'Se perdi il clash', uccide: 'Se uccidi' };
   const PAGA = { st: 'stamina', mana: 'Mana loading', charge: 'Charge', funny: 'Funny', insanity: 'Insanity', poise: 'Poise', reject: 'Rejection' };
-  const COSE = { danno: 'danni in più', cura: 'PV curati', stamina: 'stamina', bonus: 'a ogni dado' };
+  const COSE = { danno: 'danni in più', cura: 'PV curati', stamina: 'stamina', bonus: 'a ogni dado', burst: 'Tremor Burst' };
   const FISSE = ['finale', 'katana', 'distrugge', 'ritorce', 'veloce', 'tag'];
   const ha = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
   const nomeSt = k => { const D = Stato(k); return D ? D.b || D.n : 'status tolto'; };
@@ -366,6 +405,7 @@ const Righe = (() => {
     if (z.k === 'bonus') return `+${z.n} a ogni dado`;
     if (z.k === 'cura') return `+${z.n} PV${io ? '' : ' al bersaglio'}`;
     if (z.k === 'stamina') return `+${z.n} stamina${io ? '' : ' al bersaglio'}`;
+    if (z.k === 'burst') return `Tremor Burst${io ? ' su di te' : ''}`;
     if (z.k === 'danno') return io ? `${z.n} danni a te` : `altri ${z.n} danni`;
     const D = Stato(z.k) || {}, n = nomeSt(z.k);
     if (z.k === 'fermo' && io) return `tu vai in Stun${z.n > 1 ? ` per ${z.n} turni` : ''}${dopo}`;
@@ -454,9 +494,18 @@ const Motore = (() => {
   const nomeSt = k => { const D = Stato(k); return D ? D.b || D.n : 'status tolto'; };
   /* le azioni che restano: vel sono i tiri di Speed ancora da giocare, dal più alto; tieni quelle messe da parte per un clash */
   const azioni = u => u.vel.length + u.tieni.length;
-  const ferma = u => { u.vel = []; u.tieni = []; };
-  const spendi = (u, clash) => { if (!clash) u.vel.shift(); else if (u.tieni.length) u.tieni.pop(); else u.vel.pop(); };
-  const inPiu = u => { const v = Math.max(u.ini, u.vel[0] || 0); u.vel.unshift(v); u.velT.push(v); };
+  const ferma = u => { u.vel = []; u.tieni = []; u.solo = null; };
+  /* muoversi non è un'azione, e si può fare prima o dopo: chi ha appena agito tiene il turno finché può ancora muoversi (S.mano), e chi ha
+     speso l'azione in un clash ha comunque il suo momento, solo per muoversi (u.solo). I nemici del master no: li sposta lui a mano */
+  const guidata = u => u.lato === 'voi' || !haMaster();
+  const spendi = (u, clash) => {
+    if (!clash) { u.vel.shift(); S.mano = guidata(u) ? { id: u.id, f: 1 } : null; return; }
+    if (u.tieni.length) { u.tieni.pop(); return; }
+    const v = u.vel.pop(); if (!u.vel.length && guidata(u)) u.solo = v ?? null;
+  };
+  const inPiu = u => { const v = Math.max(u.ini, u.vel[0] || 0); u.vel.unshift(v); u.velT.push(v); u.solo = null; };
+  /* un'azione in più con il suo tiro di Speed */
+  function azionePiu(u) { const v = Math.max(0, u.sp[0] - 1 + d(u.sp[1] - u.sp[0] + 1) + somma(u, 'speed')); u.vel.push(v); u.vel.sort((a, b) => b - a); u.velT.push(v); u.solo = null; nota(u, `un’azione in più, Speed ${v}`); }
 
   /* ── scacchiera ── */
   const LETTERE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -477,7 +526,22 @@ const Motore = (() => {
     if (sk.id === 'calad2') { raggio = u.cala || 2; if (opz.spenta) raggio = Math.max(1, Math.floor(raggio / 2)); }
     return { r, raggio, centro: sk.centro || 'lui' };
   }
-  const arriva = (u, t, r) => { const q = distanza(u, t); return !r || q == null || q <= r; };
+  const muroIn = (x, y) => { const z = S.mappa.z[kk(x, y)]; return !!z && z.t === 'muro'; };
+  /* c'è un muro tra due caselle? Si segue la linea tra i due centri; sfiorare uno spigolo non conta, a meno che ci siano muri da tutte e due le parti */
+  function murato(a, b) {
+    const dx = Math.abs(b[0] - a[0]), dy = Math.abs(b[1] - a[1]), sx = b[0] > a[0] ? 1 : -1, sy = b[1] > a[1] ? 1 : -1; let [x, y] = a, i = 0, j = 0;
+    while (i < dx || j < dy) {
+      const q = (1 + 2 * i) * dy - (1 + 2 * j) * dx;
+      if (!q) { if (muroIn(x + sx, y) && muroIn(x, y + sy)) return true; x += sx; y += sy; i++; j++; } else if (q < 0) { x += sx; i++; } else { y += sy; j++; }
+      if ((x !== b[0] || y !== b[1]) && muroIn(x, y)) return true;
+    }
+    return false;
+  }
+  /* perché un colpo non arriva: '' se arriva, altrimenti 'lontano' o 'muro'. Quello che arriva ovunque passa anche i muri */
+  const ostacolo = (u, t, r) => { const q = distanza(u, t); return !r || q == null ? '' : q > r ? 'lontano' : murato(u.p, t.p) ? 'muro' : ''; };
+  const arriva = (u, t, r) => !ostacolo(u, t, r);
+  const perche = (u, t, r) => { const x = ostacolo(u, t, r); return !x ? '' : x === 'muro' ? `C’è un muro tra ${u.nome} e ${t.nome}.` : `${t.nome} è troppo lontano: ${distanza(u, t)} caselle, arrivi a ${r}.`; };
+  const intoccabile = t => conta(t, 'bloccato') ? `${t.nome} è fermo nel tempo: nessuno può toccarlo.` : '';
   /* le caselle dove si può andare con un movimento: si passa sugli alleati, non sui nemici né sui muri */
   function passi(u) {
     if (!u.p) return []; const max = Math.max(1, S.regole.passo || 1), visti = new Map([[kk(...u.p), 0]]), coda = [u.p.slice()], l = [];
@@ -485,13 +549,26 @@ const Motore = (() => {
       const [x, y] = coda.shift(), q = visti.get(kk(x, y)); if (q >= max) continue;
       for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) {
         const p = [x + i, y + j], k = kk(...p); if ((!i && !j) || visti.has(k) || !dentro(p)) continue;
-        const z = S.mappa.z[k]; if (z && z.t === 'muro') continue;
+        if (muroIn(...p) || (i && j && muroIn(x + i, y) && muroIn(x, y + j))) continue;
         if (chiC(p).some(t => t !== u && contro(t, u) && !nascosto(t))) continue;
         visti.set(k, q + 1); coda.push(p); l.push(p);
       }
     }
     return l;
   }
+  const inerte = u => !!(conta(u, 'fermo') || conta(u, 'bloccato'));
+  const movimenti = u => Math.max(0, (u.mov ?? 1) - (u.mosse || 0));
+  const puoMuoversi = u => usaMappa() && !!u.p && !inerte(u) && movimenti(u) > 0 && passi(u).length > 0;
+  /* un muro regge due attacchi e crolla al terzo; quelli nascosti li sa solo il master */
+  function rompi(u, celle) {
+    const l = [[], []], giu = [[], []];
+    for (const p of celle) { const k = kk(...p), z = S.mappa.z[k]; if (!z || z.t !== 'muro') continue; z.c = (z.c || 0) + 1; const b = S.mappa.buio[k] ? 1 : 0, n = z.n ? `“${z.n}” in ${cella(p)}` : `il muro in ${cella(p)}`; if (z.c >= 3) { delete S.mappa.z[k]; (S.mappa.rotti = S.mappa.rotti || {})[k] = 1; giu[b].push(n); } else l[b].push([n, z.c]); }
+    for (const b of [0, 1]) { const dice = x => N.push([u.nome, u.lato, x, ...(b || nascosto(u) ? [1] : [])]);
+      if (l[b].length + giu[b].length > 3) { if (l[b].length) dice(`${l[b].length} ${l[b].length === 1 ? 'muro si incrina' : 'muri si incrinano'}`); if (giu[b].length) dice(`${giu[b].length} ${giu[b].length === 1 ? 'muro crolla' : 'muri crollano'}`); }
+      else { for (const [n, c] of l[b]) dice(`${n} si incrina, ${c} attacc${c === 1 ? 'o' : 'hi'} su 3`); for (const n of giu[b]) dice(`${n} crolla`); } }
+    return l[0].length + l[1].length + giu[0].length + giu[1].length;
+  }
+  const muriEntro = (c, r) => Object.keys(S.mappa.z).map(k => k.split(',').map(Number)).filter(p => muroIn(...p) && dist(p, c) <= r);
   function rivela(u, x) {
     if (!nascosto(u)) return; delete u.inv; if (u.p) delete S.mappa.buio[kk(u.p[0], u.p[1])];
     scrivi({ k: 'nota', da: u.nome, l: u.lato, x: x || 'si scopre' });
@@ -530,6 +607,7 @@ const Motore = (() => {
   /* perché questa skill non si può usare adesso ('' se si può) */
   function motivo(u, sk, modo) {
     if (!vivo(u)) return 'È a terra';
+    if (conta(u, 'bloccato')) return 'È fermo nel tempo';
     if (conta(u, 'fermo')) return 'È in stun';
     if (modo === 'attacco' && sk.annulla) return 'Solo quando ti attaccano';
     if (sk.speciale === 'canto' && u.canto >= 6) return 'Il canto è già finito';
@@ -544,13 +622,51 @@ const Motore = (() => {
     if (u.stMax != null && (sk.costo || 0) > u.st) return `Servono ${sk.costo} stamina, ne hai ${u.st}`;
     return '';
   }
-  const libero = u => vivo(u) && azioni(u) > 0 && !conta(u, 'fermo');
-  /* tutte le azioni ancora da giocare, dalla più veloce */
+  const libero = u => vivo(u) && azioni(u) > 0 && !inerte(u);
+  /* tutte le azioni ancora da giocare, dalla più veloce; l'ultimo valore dice che è solo per muoversi */
   function turni() {
-    const l = []; for (const id of S.ordine) { const u = S.unita[id]; if (u && vivo(u) && !conta(u, 'fermo')) u.vel.forEach((v, i) => l.push([id, v, u.sorte, i])); }
+    const l = []; for (const id of S.ordine) { const u = S.unita[id]; if (!u || !vivo(u) || inerte(u)) continue; u.vel.forEach((v, i) => l.push([id, v, u.sorte, i, 0])); if (!u.vel.length && u.solo != null) l.push([id, u.solo, u.sorte, 0, 1]); }
     return l.sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[3] - b[3]);
   }
-  const attuale = () => { const t = S.fase === 'gioco' ? turni() : []; return t.length ? t[0][0] : null; };
+  const attuale = () => { if (S.fase !== 'gioco') return null; if (S.mano && S.unita[S.mano.id]) return S.mano.id; const t = turni(); return t.length ? t[0][0] : null; };
+  /* tocca a lui, ma l'azione è già andata: può solo muoversi, sparare un proiettile o finire il turno */
+  const soloMosse = u => !!u && ((!!S.mano && S.mano.id === u.id && !!S.mano.f) || !u.vel.length);
+  const agisce = u => { if (attuale() !== u.id) no('Non è il suo turno.'); if (soloMosse(u)) no('L’azione è già usata: adesso può solo muoversi o finire il turno.'); };
+  const resta = u => vivo(u) && !inerte(u) && (puoMuoversi(u) || PROIETTILI.some(P => !motivoP(u, P)));
+  /* dopo ogni mossa: chi non può fare più niente lascia il turno al prossimo */
+  function sistema() {
+    if (S.fase !== 'gioco' || vincitore()) { S.mano = null; return; } if (S.attacco || S.scelta) return;
+    if (S.mano) { const h = S.unita[S.mano.id], t = turni()[0]; if (!h || !vivo(h) || inerte(h) || (S.mano.f ? !resta(h) || (t && !t[4] && t[0] === h.id) : !h.vel.length)) S.mano = null; }
+    for (let t; !S.mano && (t = turni()[0]) && t[4] && !resta(S.unita[t[0]]);) S.unita[t[0]].solo = null;
+  }
+
+  /* ── Zafkiel ── */
+  const proiettile = id => PROIETTILI.find(p => p.id === id);
+  /* perché un proiettile non si può sparare adesso ('' se si può); clash: come risposta a un attacco */
+  function motivoP(u, P, clash) {
+    if (P.perso) return `${P.perso}: non si può usare`; if (!vivo(u)) return 'È a terra';
+    if (!(u.armi || []).includes('zafkiel')) return 'Prima va evocata Zafkiel'; if ((u.sparati || []).includes(P.id)) return 'Già usato in questo scontro';
+    if (S.richieste.some(r => r.chi === u.id && r.p === P.id && r.rotto)) return 'Aspetta il permesso del master';
+    if (inerte(u)) return conta(u, 'bloccato') ? 'È fermo nel tempo' : 'È in stun';
+    if (clash) return P.id !== 'dalet' ? 'In un clash vale solo Dalet' : azioni(u) < 1 ? 'Hai già usato l’azione' : '';
+    if (attuale() !== u.id || S.attacco || S.scelta) return 'Solo nel suo turno'; const max = S.regole.proiettili || 1;
+    if ((u.spari || 0) >= max) return max > 1 ? `Massimo ${max} proiettili a turno` : 'Un solo proiettile a turno';
+    return (P.rotto || P.chiede) && !haMaster() ? 'Serve un master nella stanza' : '';
+  }
+  /* il proiettile parte. Entro 3 caselle va sempre a segno; oltre serve più di 10 su un d20, con −2 ogni 7 caselle */
+  function sparo(u, P, T, testo, risposta) {
+    const e = { k: 'mossa', da: u.nome, l: u.lato, id: u.id, sk: `${P.nome}${T === u || nascosto(T) ? '' : `, su ${T.nome}`}`, zaf: P.id, x: testo || '', dadi: [], n: [] }; N = e.n; uccisi = [];
+    (u.sparati = u.sparati || []).push(P.id); const q = T === u ? null : distanza(u, T); if (T !== u) rivela(T);
+    if (q > VICINO3) {
+      const r = tira({ u, bonus: -2 * Math.floor(q / OGNI) }, { t: 'x', dado: 20 }), m = r.f[2]; e.dadi.push([`1d20${m ? ` ${m > 0 ? '+' : '−'} ${Math.abs(m)}` : ''}`, r.v]);
+      if (r.v <= 10) { nota(u, `manca ${T.nome}: serviva più di 10`); scrivi(e); return; }
+    }
+    if (P.id === 'aleph' || P.id === 'bet') azionePiu(T);
+    if (P.id === 'bet') dai(T, 'lento', 1); if (P.id === 'gimel') dai(T, 'fragile', 1); if (P.id === 'zayin') dai(T, 'bloccato', 1);
+    if (P.id === 'het') { u.copia = 1; nota(u, 'una copia prenderà il prossimo attacco'); } if (P.id === 'tet') nota(u, 'condivide i sensi con altre linee del tempo');
+    if (P.chiede && !P.rotto) nota(u, 'lo chiede al master'); if (risposta) nota(u, `il master: “${risposta}”`);
+    scrivi(e);
+  }
   const puoRispondere = u => skillDi(u).some(k => !motivo(u, k, 'risposta'));
   /* chi può annullare da fuori l'attacco in corso (Distracting wave) */
   function onde() {
@@ -568,7 +684,7 @@ const Motore = (() => {
   /* Caladbolg: 2 caselle, una in più per ogni riga di canto già detta, 6 dentro Unlimited Blade Works */
   const raggioCala = u => u.canto >= 6 ? 6 : Math.min(6, 2 + (u.canto || 0));
   function extraDi(u) {
-    if (!vivo(u) || S.fase !== 'gioco') return [];
+    if (!vivo(u) || S.fase !== 'gioco' || conta(u, 'bloccato')) return [];
     const l = [], st = n => u.stMax != null && u.st < n ? `Servono ${n} stamina, ne hai ${u.st}` : '';
     const cy = conta(u, 'nocyber') ? 'Cyberware spento' : conta(u, 'fermo') ? 'È in stun' : '';
     if (u.sch === 'alexei') {
@@ -600,8 +716,13 @@ const Motore = (() => {
   const scrivi = e => { const chi = e.da && tutti().find(u => u.nome === e.da); S.registro.push({ i: ++S.ri, t: S.turno, ...e, ...(chi && nascosto(chi) ? { segr: 1 } : {}) }); if (S.registro.length > 36) S.registro.splice(0, S.registro.length - 36); };
 
   /* ── dare status, curare, ferire ── */
+  const maxDi = (u, k) => k === 'insanity' && u.sch !== 'nice' ? 6 : (Stato(k) || {}).max || 999;
+  /* quanto pesano gli attacchi su chi è stato colpito da Bet (doppio) o da Gimel (triplo) */
+  const volte = u => (conta(u, 'lento') ? 2 : 1) * (conta(u, 'fragile') ? 3 : 1);
+  function burst(u) { delete u.s.tremor; nota(u, 'Tremor Burst'); dai(u, 'fermo', 1); }
+  let forza = false;   /* il master corregge anche chi è fermo nel tempo */
   function dai(u, k, n, q, da) {
-    if (!u || !n) return;
+    if (!u || !n || (!forza && conta(u, 'bloccato'))) return;
     if (k === 'stamina') {
       if (u.stMax == null) return;
       const p = u.st; u.st = lim(p + n, 0, u.stMax);
@@ -609,8 +730,13 @@ const Motore = (() => {
       return;
     }
     if (k === 'cura') { if (!vivo(u)) return; const p = u.pv; u.pv = lim(p + n, 0, u.pvMax); if (u.pv !== p) nota(u, `+${u.pv - p} PV`); return; }
-    if (k === 'danno') { ferita(u, Math.max(0, n - conta(u, 'protection')), da, t => `altri ${t} danni`); return; }
+    if (k === 'danno') { ferita(u, Math.max(0, n * (da && da !== u ? volte(u) : 1) - conta(u, 'protection')), da, t => `altri ${t} danni`); return; }
     if (!vivo(u)) return;
+    if (k === 'burst') { if ((u.s.tremor || 0) >= 10) burst(u); return; }
+    if (k === 'bloccato') {
+      /* se deve ancora agire perde questo turno, altrimenti il prossimo: fino ad allora è fermo */
+      const z = (u.vel.length ? S.turno : S.turno + 1) + n - 1; ferma(u); u.t.push({ k, n: 1, da: S.turno, fino: z }); nota(u, `fermo nel tempo${z > S.turno ? ' fino alla fine del turno dopo' : ''}`); return;
+    }
     const D = Stato(k); if (!D) return;
     if (D.t) {
       let a = S.turno, z = S.turno;
@@ -618,12 +744,12 @@ const Motore = (() => {
       else if (q === 'inizio') ;
       else if (k === 'shock') a = z = S.turno + 1;
       else if (k === 'fermo' || k === 'panico') { a = u.vel.length ? S.turno : S.turno + 1; z = a + n - 1; if (k === 'fermo') ferma(u); }
-      else if (k === 'nocyber') z = S.turno + n - 1;
+      else if (k === 'nocyber' || k === 'fragile' || k === 'lento') z = S.turno + n - 1;
       else if (k !== 'protection') z = S.turno + 1;
       u.t.push({ k, n: D.uno ? 1 : n, da: a, fino: z });
       nota(u, D.uno ? `${D.n}${z > a ? ` per ${z - a + 1} turni` : ''}${a > S.turno ? ' dal turno dopo' : ''}` : `+${n} ${nomeSt(k)}${a > S.turno && k !== 'shock' ? ' il turno dopo' : ''}`);
     } else {
-      const p = u.s[k] || 0, o = lim(p + n, 0, D.max || 999);
+      const p = u.s[k] || 0, o = lim(p + n, 0, Math.max(p, maxDi(u, k)));
       if (o) u.s[k] = o; else delete u.s[k];
       if (o !== p) nota(u, `${o > p ? '+' : '−'}${Math.abs(o - p)} ${nomeSt(k)}`);
       if (o > p) scatta(u, k, p, o);
@@ -637,7 +763,8 @@ const Motore = (() => {
     if (mio) for (const z of mio.eff) if ((z.k === 'stun' || z.k === 'scoppia') && prima < z.v && ora >= z.v && (u.s[k] || 0) >= z.v) {
       delete u.s[k]; if (z.k === 'stun') { nota(u, `${mio.n} arriva a ${z.v}`); dai(u, 'fermo', 1); } else ferita(u, z.p, null, { sempre: t => `${mio.n} arriva a ${z.v}, ${t} danni` });
     }
-    if (k === 'tremor' && ora >= 15) { delete u.s.tremor; nota(u, 'Tremor scoppia'); dai(u, 'fermo', 1); }
+    if (k === 'tremor' && ora >= 15) burst(u);
+    if (k === 'emorragia' && ora >= 10) { delete u.s.emorragia; burst(u); }
     if (k === 'sinking' && ora >= 20) { delete u.s.sinking; if (u.umano) dai(u, 'panico', 2); else { u.triplo = true; nota(u, 'il prossimo attacco gli fa il triplo'); } }
     if (k === 'reject') while ((u.s.reject || 0) >= 3 && (u.sign || 0) < 2) { u.s.reject -= 3; if (!u.s.reject) delete u.s.reject; u.sign = (u.sign || 0) + 1; nota(u, `sblocca The Sign ${'I'.repeat(u.sign)}`); }
     if (k === 'drunk' && ora >= 5) {
@@ -653,7 +780,7 @@ const Motore = (() => {
   }
   function ferisci(u, n, da) {
     if (!vivo(u) || n <= 0) return 0;
-    if (conta(u, 'invincibile')) return 0;
+    if (conta(u, 'invincibile') || conta(u, 'bloccato')) return 0;
     const p = u.pv; u.pv = Math.max(0, p - n);
     if (vivo(u)) { if (u.sch === 'alexei') dai(u, 'haste', 1); }
     else { ferma(u); nota(u, 'è a terra'); uccisi.push([da && contro(da, u) ? da : null, u]); }
@@ -725,7 +852,7 @@ const Motore = (() => {
     if (X.sk.distrugge && Y.coda.length) { nota(Y.u, 'perde gli altri dadi'); Y.coda.length = 0; }
     if (X.sk.ritorce && Y.coda.length) {
       const k = Y.coda.length; Y.coda.length = 0; let t = 0;
-      for (let i = 0; i < k; i++) t += ferisci(Y.u, X.sk.ritorce, X.u);
+      for (let i = 0; i < k; i++) t += ferisci(Y.u, X.sk.ritorce * volte(Y.u), X.u);
       if (t) { nota(Y.u, `i suoi dadi gli fanno ${t} danni`); X.dati += t; }
     }
   }
@@ -744,6 +871,7 @@ const Motore = (() => {
     if (!vivo(b)) return 0;
     let q = v + X.poise + somma(b, 'subiti'); if (X.poise >= 10) { q *= 2; X.scarica = 1; }
     if (b.triplo) { q *= 3; Y.triplo = 1; }
+    q *= volte(b);
     q = Math.max(0, q - conta(b, 'protection'));
     if (conta(b, 'invincibile')) { q = 0; nota(b, 'invincibile'); }
     let t = ferisci(b, q, X.u);
@@ -752,6 +880,7 @@ const Motore = (() => {
     const bow = (X.u.armi || []).includes('arco') && X.sk.lancia ? 2 : 1;
     if (X.sk.scatena && vivo(b) && !X.opz.spenta && (X.sk.scatena === 'colpo' || (v > 10 && X.primo === b))) { if (X.sk.scatena === 'diretto') nota(b, 'direct hit'); t += scatenaStatus(b, bow, X.u); }
     if (X.sk.rupt) { if (X.sk.lancia && v > 10) nota(b, 'direct hit'); dai(b, 'rupture', X.sk.rupt[v > 10 ? 1 : 0] * bow, '', X.u); }
+    if (X.sk.emo && v > 10) { nota(b, 'direct hit'); dai(b, 'emorragia', X.sk.emo * bow, '', X.u); }
     effetti(x.colpo, X.u, b);
     if (X.sk.veloce && X.u.ini > 6) dai(b, 'bleed', X.sk.veloce, '', X.u);
     for (const o of X.alColpo.splice(0)) {
@@ -808,7 +937,7 @@ const Motore = (() => {
   function chiudiDuello(X, Y) {
     if (X.perse && !X.vinte) effetti(X.sk.perdi, X.u, X.corto ? null : Y.u);
     if (X.sk.finale && !X.corto && X.u.sign && vivo(Y.u) && (S.regole.finaleClash ? X.vinte : X.colpi)) {
-      ferita(Y.u, Math.max(0, (X.u.sign > 1 ? 20 : 10) - conta(Y.u, 'protection')), X.u, t => `${t} danni finali`);
+      ferita(Y.u, Math.max(0, (X.u.sign > 1 ? 20 : 10) * volte(Y.u) - conta(Y.u, 'protection')), X.u, t => `${t} danni finali`);
     }
     if (Y.triplo) { Y.u.triplo = false; Y.triplo = 0; }
     if (!vivo(Y.u) && uccisi.some(([da, u]) => u === Y.u && da === X.u)) effetti(X.sk.uccide, X.u, Y.u);
@@ -825,11 +954,17 @@ const Motore = (() => {
     const e = { k: 'att', da: U.nome, l: U.lato, id: U.id, sk: sk.nome, x: at.x || '', contro: [], n: [], pv: [U.pv, 0] };
     const G = gittata(U, sk, at.opz), primo = S.unita[at.bers[0].id]; if (usaMappa() && (G.r !== 1 || G.raggio)) e.r = 1;
     N = e.n;
-    const L = schiera(U, sk, at.opz, primo); L.area = at.bers.length > 1; L.primo = at.vuota ? null : primo;
-    for (const b of at.bers.slice(1)) suiBersagli(sk, U, at.opz, S.unita[b.id]);
+    const salvo = b => b.r.modo === 'copia' || b.r.modo === 'dalet';
+    const L = schiera(U, sk, at.opz, salvo(at.bers[0]) ? null : primo); L.area = at.bers.length > 1; L.primo = at.vuota ? null : primo;
+    for (const b of at.bers.slice(1)) if (!salvo(b)) suiBersagli(sk, U, at.opz, S.unita[b.id]);
     for (const b of at.bers) {
       const T = S.unita[b.id]; if (!vivo(T)) continue;
       const c = { a: T.nome, l: T.lato, id: T.id, sk: '', righe: [], n: [], pv: [T.pv, 0] }; e.contro.push(c); N = c.n;
+      if (salvo(b)) {
+        if (b.r.modo === 'copia') { T.copia = 0; c.sk = 'Copia di Het'; c.tutto = 'copia'; nota(T, 'la copia prende l’attacco e sparisce'); }
+        else { spendi(T, 1); (T.sparati = T.sparati || []).push('dalet'); c.sk = 'Dalet'; c.tutto = 'dalet'; nota(T, 'torna indietro di 3,5 secondi e schiva tutto'); }
+        c.pv[1] = T.pv; continue;
+      }
       let R = passivo(T);
       if (b.r.modo === 'skill') { const k = trova(T, b.r.skill); c.sk = k.nome; const corto = !arriva(T, U, gittata(T, k, b.r.opz).r) && (k.dadi || []).some(z => z.t === 'atk'); R = schiera(T, k, b.r.opz || {}, corto ? null : U, 1); if (corto) { R.corto = 1; c.corto = 1; } }
       if (vivo(U) && vivo(T)) { duello(L, R, c.righe); N = c.n; chiudiDuello(L, R); chiudiDuello(R, L); }
@@ -839,6 +974,7 @@ const Motore = (() => {
     N = e.n;
     if (U.sch === 'nice' && sk.id !== 'libero') dai(U, 'insanity', 1);
     if (L.scarica && S.regole.poiseZero) delete U.s.poise;
+    if (at.c) rompi(U, muriEntro(at.c, G.raggio));
     if (sk.arma && (sk.lancia || (sk.unColpo && L.colpiTot))) U.armi = U.armi.filter(k => k !== sk.arma);
     dopoUccisioni();
     e.pv[1] = U.pv;
@@ -847,7 +983,7 @@ const Motore = (() => {
 
   /* ── skill senza dadi ── */
   function girata(u, e) {
-    const v = d(12), nem = vivi().filter(x => contro(x, u)), ami = vivi().filter(x => !contro(x, u));
+    const v = d(12), qui = vivi().filter(x => !conta(x, 'bloccato')), nem = qui.filter(x => contro(x, u)), ami = qui.filter(x => !contro(x, u));
     e.dadi.push(['1d12', v]);
     if (v === 1) dai(u, 'insanity', 2);
     dai(u, 'funny', [0, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5][v]);
@@ -886,8 +1022,9 @@ const Motore = (() => {
       for (let i = 0; i < 2; i++) { const v = d(12); e.dadi.push(['1d12', v]); tot += v; }
       for (let i = 0; i < (u.friend || 0); i++) { const v = d(4); e.dadi.push(['1d4', v]); tot += v; }
       const q = Math.floor(tot / 2);
-      for (const x of vivi()) if (x !== u) {
-        ferita(x, Math.max(0, q - conta(x, 'protection')), u, { sempre: t => `${t} danni` });
+      for (const x of vivi()) if (x !== u && !conta(x, 'bloccato')) {
+        if (x.copia) { x.copia = 0; nota(x, 'la copia prende l’attacco e sparisce'); continue; }
+        ferita(x, Math.max(0, q * volte(x) - conta(x, 'protection')), u, { sempre: t => `${t} danni` });
         dai(x, 'insanity', 5, '', u); dai(x, 'burn', 3, '', u); dai(x, 'rupture', 5, '', u);
       }
       u.follia = 0; delete u.s.insanity; u.crollo = true;
@@ -904,9 +1041,10 @@ const Motore = (() => {
   function rifaiOrdine() { S.ordine = tutti().filter(inCampo).map(u => u.id); }
   function riordina() { S.ordine = tutti().filter(inCampo).sort((a, b) => b.ini - a.ini || b.sorte - a.sorte).map(u => u.id); }
   function apriTurno(e) {
-    S.turno++; N = e.n;
+    S.turno++; S.mano = null; N = e.n;
     for (const u of vivi()) {
-      ferma(u); u.bonusU = false; u.mosso = false;
+      ferma(u); u.bonusU = false; u.mosse = 0; u.spari = 0;
+      if (conta(u, 'bloccato')) { u.velT = []; u.ini = 0; continue; }
       if (u.sch === 'mordred') dai(u, 'mana', 1);
       if (u.sign) { dai(u, 'atkup', u.sign, 'inizio'); dai(u, 'protection', u.sign * 2, 'inizio'); }
       if (u.follia) { dai(u, 'atkup', 1, 'inizio'); dai(u, 'haste', 1); }
@@ -915,12 +1053,15 @@ const Motore = (() => {
     }
     for (const u of tutti()) if (!vivo(u)) u.ini = -1;
     riordina();
-    e.ordine = S.ordine.map(id => S.unita[id]).filter(vivo).map(u => [u.nome, u.lato, u.vel.join(' e '), ...(nascosto(u) ? [1] : [])]);
+    e.ordine = S.ordine.map(id => S.unita[id]).filter(u => vivo(u) && u.vel.length).map(u => [u.nome, u.lato, u.vel.join(' e '), ...(nascosto(u) ? [1] : [])]);
     e.t = S.turno;
   }
   function chiudiTurno(e) {
     N = e.n; uccisi = [];
     for (const u of vivi()) {
+      /* fermo nel tempo: i suoi status non fanno niente e durano un turno in più */
+      if (conta(u, 'bloccato')) { for (const x of u.t) if (x.k !== 'bloccato') { if (x.da > S.turno) x.da++; x.fino++; } if (u.ebbra) u.ebbra++; continue; }
+      if (u.s.insanity && u.sch !== 'nice') { u.s.insanity--; if (!u.s.insanity) delete u.s.insanity; }
       if (u.s.burn) { const b = u.s.burn; u.s.burn--; if (!u.s.burn) delete u.s.burn; ferita(u, b, null, t => `Burn, −${t} PV`); }
       if (u.s.poise) { u.s.poise = Math.max(0, u.s.poise - 2); if (!u.s.poise) delete u.s.poise; }
       for (const k of Object.keys(u.s)) { const D = Object.prototype.hasOwnProperty.call(Stato.miei, k) && Stato.miei[k]; if (!D || !vivo(u)) continue;
@@ -935,7 +1076,7 @@ const Motore = (() => {
   }
 
   /* ── unità ── */
-  const vuota = o => ({ id: 'u' + (++S.ui), chi: '', sch: '', umano: true, cyber: false, st: null, stMax: null, s: {}, t: [], vel: [], velT: [], tieni: [], azMax: 1, ini: 0, sorte: 0, usate: {}, armi: [], ...o });
+  const vuota = o => ({ id: 'u' + (++S.ui), chi: '', sch: '', umano: true, cyber: false, st: null, stMax: null, s: {}, t: [], vel: [], velT: [], tieni: [], solo: null, azMax: 1, mov: 1, mosse: 0, ini: 0, sorte: 0, usate: {}, armi: [], ...o });
   function entraInCampo(u) {
     S.unita[u.id] = u;
     if (S.fase !== 'gioco') rifaiOrdine();
@@ -966,12 +1107,12 @@ const Motore = (() => {
   function portaStati(o, di) { for (const k of Object.keys(o || {}).slice(0, 20)) if (/^x[0-9a-z]{6,10}$/.test(k) && !Object.prototype.hasOwnProperty.call(S.status, k) && Object.keys(S.status).length < 40) { const q = pulisciStato(o[k], di); if (q) S.status[k] = q; } Stato.miei = S.status; }
   function pulisci(x) {
     const a = intero(x.sp && x.sp[0], 0, 50, 1), b = intero(x.sp && x.sp[1], 0, 50, 4), sm = intero(x.stMax, 0, 999, null);
-    return { nome: String(x.nome || '').trim().slice(0, 32) || 'Senza nome', pvMax: intero(x.pvMax, 1, 9999, 30), sp: [Math.min(a, b), Math.max(a, b)], stMax: sm, umano: x.umano !== false, cyber: !!x.cyber, azMax: intero(x.azMax, 1, 9, 1),
+    return { nome: String(x.nome || '').trim().slice(0, 32) || 'Senza nome', pvMax: intero(x.pvMax, 1, 9999, 30), sp: [Math.min(a, b), Math.max(a, b)], stMax: sm, umano: x.umano !== false, cyber: !!x.cyber, azMax: intero(x.azMax, 1, 9, 1), mov: intero(x.mov, 0, 9, 1),
       pas: (Array.isArray(x.pas) ? x.pas : []).slice(0, 8).filter(p => Array.isArray(p) && String(p[0] || '').trim()).map(p => [String(p[0]).trim().slice(0, 60), String(p[1] || '').trim().slice(0, 600)]),
       img: /^[0-9a-f]{16}$/.test(x.img) ? x.img : '', sk: Righe.pulisciTutte(x.sk || (x.att || []).map(Righe.daVecchio)) };
   }
-  const VERSIONE = 4;
-  const nuovo = codice => ({ v: VERSIONE, modo: 'pvp', codice, ep: 1, n: 0, host: '', persone: {}, unita: {}, ordine: [], schede: {}, segreti: [], status: {}, icone: {}, mappa: { c: 8, r: 8, z: {}, buio: {} }, turno: 0, fase: 'prima', attacco: null, scelta: null, registro: [], ri: 0, ui: 0, regole: { finaleClash: true, poiseZero: false, vitaNascosta: false, mappa: true, passo: 1, muoviGratis: false } });
+  const VERSIONE = 5;
+  const nuovo = codice => ({ v: VERSIONE, modo: 'pvp', codice, ep: 1, n: 0, host: '', persone: {}, unita: {}, ordine: [], schede: {}, segreti: [], status: {}, icone: {}, mappa: { c: 8, r: 8, z: {}, buio: {} }, turno: 0, fase: 'prima', attacco: null, scelta: null, mano: null, richieste: [], registro: [], ri: 0, ui: 0, regole: { finaleClash: true, poiseZero: false, vitaNascosta: false, mappa: true, passo: 1, proiettili: 1 } });
 
   /* ── azioni ── */
   const haMaster = () => Object.values(S.persone).some(p => p.master && !p.via);
@@ -982,7 +1123,7 @@ const Motore = (() => {
 
   function controllaCosti(u, sk, opz) {
     const tot = { st: sk.costo || 0 }, ho = { ...u.s };
-    for (const [chi, k, n] of sk.uso || []) if (chi === 'io' && Stato(k) && !Stato(k).t) ho[k] = lim((ho[k] || 0) + n, 0, Stato(k).max || 999);
+    for (const [chi, k, n] of sk.uso || []) if (chi === 'io' && Stato(k) && !Stato(k).t) ho[k] = lim((ho[k] || 0) + n, 0, Math.max(ho[k] || 0, maxDi(u, k)));
     for (const o of opzioni(u, sk)) if (opz[o.id]) for (const k in o.paga || {}) tot[k] = (tot[k] || 0) + o.paga[k];
     if (u.stMax != null && tot.st > u.st) no(`Servono ${tot.st} stamina, ne restano ${u.st}.`);
     for (const k in tot) if (k !== 'st' && tot[k] > (ho[k] || 0)) no(`Servono ${tot[k]} ${nomeSt(k)}, ne hai ${ho[k] || 0}.`);
@@ -991,7 +1132,7 @@ const Motore = (() => {
   function pronti() { if (S.attacco && S.attacco.bers.every(b => b.r)) risolvi(); }
 
   /* vita, speed e stamina di una scheda pronta, con le modifiche della stanza */
-  const numeri = s => { const c = SCHEDE[s], m = (S.schede || {})[s]; return m ? { pvMax: m.pvMax, sp: m.sp.slice(), stMax: m.stMax, azMax: m.azMax || 1 } : { pvMax: c.pv, sp: c.sp.slice(), stMax: 20, azMax: 1 }; };
+  const numeri = s => { const c = SCHEDE[s], m = (S.schede || {})[s]; return m ? { pvMax: m.pvMax, sp: m.sp.slice(), stMax: m.stMax, azMax: m.azMax || 1, mov: m.mov ?? 1 } : { pvMax: c.pv, sp: c.sp.slice(), stMax: 20, azMax: 1, mov: 1 }; };
   function applica(u, p) {
     const pieno = u.pv === u.pvMax, su = p.pvMax - u.pvMax, stp = u.st === u.stMax;
     if (u.pv) u.pv = pieno ? p.pvMax : lim(u.pv + Math.max(0, su), 1, p.pvMax);
@@ -1035,7 +1176,7 @@ const Motore = (() => {
     scheda(cid, m) {
       if (!SCHEDE[m.sch]) no('Scheda sconosciuta.'); const u = tutti().find(x => x.sch === m.sch);
       if (u && !comanda(cid, u)) no('La può cambiare chi la gioca, o il master.'); if (S.attacco) no('Prima va chiusa la mossa in corso.');
-      if (m.dati) { portaStati(m.dati.stati, cid); const p = pulisci(m.dati); S.schede[m.sch] = { pvMax: p.pvMax, sp: p.sp, stMax: p.stMax, azMax: p.azMax, img: p.img, sk: p.sk }; } else delete S.schede[m.sch];
+      if (m.dati) { portaStati(m.dati.stati, cid); const p = pulisci(m.dati); S.schede[m.sch] = { pvMax: p.pvMax, sp: p.sp, stMax: p.stMax, azMax: p.azMax, mov: p.mov, img: p.img, sk: p.sk }; } else delete S.schede[m.sch];
       if (u) applica(u, numeri(m.sch));
       scrivi({ k: 'nota', da: '', l: '', x: `${nomeDi(cid)} ${m.dati ? 'ha cambiato la scheda di' : 'ha rimesso la scheda originale di'} ${SCHEDE[m.sch].breve}` });
     },
@@ -1047,7 +1188,7 @@ const Motore = (() => {
     togli(cid, m) {
       const u = S.unita[m.id]; if (!u) return; if (!comanda(cid, u)) no('Lo può togliere solo il master.');
       if (S.attacco && (S.attacco.da === u.id || S.attacco.bers.some(b => b.id === u.id))) no('È dentro l’attacco in corso.');
-      if (S.scelta && S.scelta.chi === u.id) S.scelta = null;
+      if (S.scelta && S.scelta.chi === u.id) S.scelta = null; S.richieste = S.richieste.filter(r => r.chi !== u.id && r.t !== u.id);
       delete S.unita[u.id]; S.ordine = S.ordine.filter(id => id !== u.id);
     },
     modo(cid, m) {
@@ -1075,30 +1216,38 @@ const Motore = (() => {
     },
     attacca(cid, m) {
       const u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.');
-      if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); if (attuale() !== u.id) no('Non è il suo turno.');
+      if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); agisce(u);
       const sk = trova(u, m.skill), x = motivo(u, sk, 'attacco'); if (x) no(x + '.');
       const opz = puliteOpz(u, sk, m.opz), testo = String(m.x || '').slice(0, 200), G = gittata(u, sk, opz), secca = !sk.speciale && (!sk.dadi || soloDifesa(sk));
-      let b = [...new Set(m.bers || [])].map(id => S.unita[id]).filter(vivo).filter(t => t !== u), vuota = false;
-      controllaCosti(u, sk, opz);
+      let b = [...new Set(m.bers || [])].map(id => S.unita[id]).filter(vivo).filter(t => t !== u), vuota = false, centro = null;
+      controllaCosti(u, sk, opz); for (const t of b) { const x = intoccabile(t); if (x) no(x); }
+      const area = !secca && G.raggio && usaMappa() && u.p;
+      /* un muro come bersaglio: niente dadi, conta un attacco */
+      if (m.muro && !area) {
+        const p = m.muro; if (!usaMappa() || !u.p || !dentro(p) || !muroIn(...p)) no('Lì non c’è nessun muro.'); if (secca || sk.speciale) no('Con questa mossa non si colpisce un muro.');
+        if (G.r && dist(u.p, p) > G.r) no(`Troppo lontano: ${dist(u.p, p)} caselle, arrivi a ${G.r}.`); if (G.r && murato(u.p, p)) no('C’è un altro muro in mezzo.');
+        rivela(u); const e = { k: 'mossa', da: u.nome, l: u.lato, id: u.id, sk: sk.nome, x: testo, dadi: [], n: [] }; N = e.n; uccisi = [];
+        schiera(u, sk, opz, null); rompi(u, [p]); if (sk.arma && (sk.lancia || sk.unColpo)) u.armi = u.armi.filter(k => k !== sk.arma); if (u.sch === 'nice' && sk.id !== 'libero') dai(u, 'insanity', 1); scrivi(e); return;
+      }
       /* offerta a un alleato vicino */
       const amico = secca && sk.amico && b[0] && !contro(b[0], u) ? b[0] : null; if (amico && !arriva(u, amico, 1)) no(`${amico.nome} è troppo lontano: deve stare nella casella accanto.`);
-      if (!secca && G.raggio && usaMappa() && u.p) {
+      if (area) {
         /* area: la mappa dice chi c'è dentro, alleati compresi; chi era nascosto si scopre */
-        const c = G.centro === 'io' ? u.p : b[0] ? b[0].p : dentro(m.casella) ? m.casella : no('Scegli chi o dove colpire.');
-        if (G.centro !== 'io' && G.r && dist(u.p, c) > G.r) no(`Troppo lontano: ${dist(u.p, c)} caselle, arrivi a ${G.r}.`);
-        const primo = G.centro === 'io' ? null : b[0] || chiC(c).find(t => t !== u); vuota = G.centro !== 'io' && !primo;
-        b = tutti().filter(t => t !== u && vivo(t) && t.p && dist(t.p, c) <= G.raggio).sort((x, y) => (y === primo) - (x === primo) || dist(x.p, c) - dist(y.p, c));
+        const c = G.centro === 'io' ? u.p : b[0] ? b[0].p : dentro(m.casella) ? m.casella : dentro(m.muro) ? m.muro : no('Scegli chi o dove colpire.'); centro = c.slice();
+        if (G.centro !== 'io' && G.r && dist(u.p, c) > G.r) no(`Troppo lontano: ${dist(u.p, c)} caselle, arrivi a ${G.r}.`); if (G.centro !== 'io' && G.r && murato(u.p, c)) no('C’è un muro in mezzo.');
+        const primo = G.centro === 'io' ? null : b[0] || chiC(c).find(t => t !== u && !conta(t, 'bloccato')); vuota = G.centro !== 'io' && !primo;
+        b = tutti().filter(t => t !== u && vivo(t) && t.p && !conta(t, 'bloccato') && dist(t.p, c) <= G.raggio).sort((x, y) => (y === primo) - (x === primo) || dist(x.p, c) - dist(y.p, c));
         for (const t of b) rivela(t, 'era lì: l’attacco lo scopre');
       } else {
         if (!sk.area && !G.raggio) b = b.slice(0, 1); if (secca && !sk.bersaglio) b = [];
         if ((secca ? sk.bersaglio : sk.dadi || sk.bersaglio) && !b.length) no('Scegli un bersaglio.');
-        for (const t of b) if (!arriva(u, t, G.r)) no(`${t.nome} è troppo lontano: ${distanza(u, t)} caselle, arrivi a ${G.r}.`);
+        for (const t of b) { const x = perche(u, t, G.r); if (x) no(x); }
         for (const t of b) rivela(t);
       }
       rivela(u);
       if (!secca && !sk.speciale && !b.length) {
         const e = { k: 'mossa', da: u.nome, l: u.lato, id: u.id, sk: sk.nome, x: testo, dadi: [], n: [] }; N = e.n; uccisi = [];
-        schiera(u, sk, opz, null); nota(u, 'non colpisce nessuno'); if (sk.arma && sk.lancia) u.armi = u.armi.filter(k => k !== sk.arma); scrivi(e); return;
+        schiera(u, sk, opz, null); if (!(centro && rompi(u, muriEntro(centro, G.raggio)))) nota(u, 'non colpisce nessuno'); if (sk.arma && sk.lancia) u.armi = u.armi.filter(k => k !== sk.arma); scrivi(e); return;
       }
       if (sk.speciale) {
         if (sk.scelta && !sk.scelta.some(s => s[0] === m.scelta)) no('Scegli pari o dispari.');
@@ -1113,8 +1262,8 @@ const Motore = (() => {
         if (u.sch === 'nice') dai(u, 'insanity', 1);
         dopoUccisioni(); scrivi(e); return;
       }
-      S.attacco = { da: u.id, skill: sk.id, opz, x: testo, ...(vuota ? { vuota: 1 } : {}), bers: b.map(t => ({ id: t.id, r: null })) };
-      if (!onde().length) for (const z of S.attacco.bers) if (!puoRispondere(S.unita[z.id])) z.r = { modo: 'subisce' };
+      S.attacco = { da: u.id, skill: sk.id, opz, x: testo, ...(vuota ? { vuota: 1 } : {}), ...(centro ? { c: centro } : {}), bers: b.map(t => ({ id: t.id, r: null })) };
+      if (!onde().length) for (const z of S.attacco.bers) if (S.unita[z.id].copia) z.r = { modo: 'copia' }; else if (!puoRispondere(S.unita[z.id])) z.r = { modo: 'subisce' };
       pronti();
     },
     rispondi(cid, m) {
@@ -1133,7 +1282,8 @@ const Motore = (() => {
         scrivi(e); pronti(); return;
       }
       const b = at.bers.find(z => z.id === m.chi) || no('Non è lui il bersaglio.');
-      if (m.modo === 'subisce') b.r = { modo: 'subisce' };
+      if (m.modo === 'subisce') b.r = { modo: u.copia ? 'copia' : 'subisce' };
+      else if (m.modo === 'dalet') { const x = motivoP(u, proiettile('dalet'), 1); if (x) no(x + '.'); b.r = { modo: 'dalet' }; }
       else {
         const sk = trova(u, m.skill), x = motivo(u, sk, 'risposta'); if (x) no(x + '.'); if (!sk.dadi) no('Non ha dadi per il clash.');
         const opz = puliteOpz(u, sk, m.opz); controllaCosti(u, sk, opz); b.r = { modo: 'skill', skill: sk.id, opz };
@@ -1141,22 +1291,24 @@ const Motore = (() => {
       pronti();
     },
     ritira(cid) { const at = S.attacco; if (!at) return; if (!comanda(cid, S.unita[at.da])) no('Lo può ritirare solo chi attacca.'); S.attacco = null; },
-    passa(cid, m) { const u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); if (attuale() !== u.id) no('Non è il suo turno.'); u.tieni.push(u.vel.shift()); scrivi({ k: 'nota', da: u.nome, l: u.lato, x: 'passa, ma può ancora fare un clash' }); },
+    /* ha già agito: lascia il turno senza muoversi */
+    fine(cid, m) { const u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); if (attuale() !== u.id) return; if (!soloMosse(u)) no('Deve ancora usare l’azione: se vuole tenerla per un clash, passa.'); if (S.mano && S.mano.id === u.id) S.mano = null; else u.solo = null; },
+    passa(cid, m) { const u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); agisce(u); S.mano = null; u.tieni.push(u.vel.shift()); scrivi({ k: 'nota', da: u.nome, l: u.lato, x: 'passa, ma può ancora fare un clash' }); },
     libera(cid, m) {
-      const u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); if (attuale() !== u.id) no('Non è il suo turno.');
+      const u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); agisce(u);
       spendi(u); const e = { k: 'mossa', da: u.nome, l: u.lato, id: u.id, sk: 'Azione libera', x: String(m.x || '').slice(0, 200), dadi: [], n: [] }; N = e.n;
       const r = tira({ u, bonus: 0 }, { t: 'x', dado: 20 }); e.dadi.push(['1d20', r.v]); scrivi(e);
     },
     extra(cid, m) {
       const u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.');
       const x = extraDi(u).find(z => z.id === m.id) || no('Non si può usare adesso.'); if (x.no) no(x.no + '.');
-      const T = S.unita[m.bers]; if (x.bers) { if (!vivo(T)) no('Scegli un bersaglio.'); if (x.bers === 'cyber' && !T.cyber) no(`${T.nome} non ha cyberware.`); if (x.id === 'short' && conta(T, 'nocyber')) no('Il suo cyberware è spento.'); if (!arriva(u, T, LONTANO)) no(`${T.nome} è troppo lontano: ${distanza(u, T)} caselle, arrivi a ${LONTANO}.`); }
+      const T = S.unita[m.bers]; if (x.bers) { if (!vivo(T)) no('Scegli un bersaglio.'); if (x.bers === 'cyber' && !T.cyber) no(`${T.nome} non ha cyberware.`); if (x.id === 'short' && conta(T, 'nocyber')) no('Il suo cyberware è spento.'); const y = intoccabile(T) || perche(u, T, LONTANO); if (y) no(y); }
       const e = { k: 'mossa', da: u.nome, l: u.lato, id: u.id, sk: x.nome, dadi: [], n: [] }; N = e.n; uccisi = [];
       if (x.costo && u.stMax != null) u.st -= x.costo;
       const [a, b] = m.id.split(':');
       if (a === 'arma') { u.armi.push(b); u.evocata = S.turno; if (b === 'caladbolg') u.cala = raggioCala(u); if (u.canto) { u.canto = 0; nota(u, 'il canto si interrompe'); } }
       if (a === 'ubw') { u.evocata = S.turno; u.cala = 6; for (const k in ARMI) if (!u.armi.includes(k)) u.armi.push(k); nota(u, 'evoca tutto l’arsenale'); }
-      if (a === 'short') { ferita(T, Math.max(0, 10 - conta(T, 'protection')), u, { sempre: t => `${t} danni` }); dai(T, 'shock', 2, '', u); }
+      if (a === 'short') { ferita(T, Math.max(0, 10 * volte(T) - conta(T, 'protection')), u, { sempre: t => `${t} danni` }); dai(T, 'shock', 2, '', u); }
       if (a === 'malf') dai(T, 'nocyber', 3, '', u);
       if (a === 'corsa') dai(u, 'haste', 2);
       if (a === 'funny1') { dai(u, 'funny', -1); dai(u, 'insanity', -1); }
@@ -1164,6 +1316,26 @@ const Motore = (() => {
       if (a === 'dono') { u.dono = false; if (b === 'cura') dai(u, 'cura', 10); else { togliStatus(u, b); nota(u, `via ${nomeSt(b)}`); } }
       dopoUccisioni(); scrivi(e);
     },
+    /* un proiettile di Zafkiel. Quelli rotti partono solo quando il master dà il permesso; se a sparare è il master, non deve chiederlo a nessuno */
+    spara(cid, m) {
+      const u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); const P = proiettile(m.p) || no('Questo proiettile non c’è.'), x = motivoP(u, P); if (x) no(x + '.');
+      const T = P.su === 'io' ? u : S.unita[m.bers], testo = String(m.x || '').trim().slice(0, 300), capo = !!S.persone[cid].master; if (!vivo(T)) no('Scegli su chi.'); if (P.su === 'altri' && T === u) no('Questo non si può usare su di sé.');
+      const y = T !== u && (intoccabile(T) || (usaMappa() && u.p && T.p && murato(u.p, T.p) && `C’è un muro tra ${u.nome} e ${T.nome}.`)); if (y) no(y);
+      u.spari = (u.spari || 0) + 1; if (u.vel.length && !(S.mano && S.mano.f)) S.mano = { id: u.id, f: 0 };   // il turno resta suo anche se qualcuno riceve un'azione più veloce
+      const chiedi = () => S.richieste.push({ id: ++S.ui, chi: u.id, p: P.id, t: T.id, x: testo, turno: S.turno, ...(P.rotto ? { rotto: 1 } : {}) });
+      if (P.rotto && !capo) { chiedi(); scrivi({ k: 'nota', da: u.nome, l: u.lato, x: `chiede al master di sparare ${P.nome}${T === u || nascosto(T) ? '' : ` su ${T.nome}`}` }); return; }
+      if (P.chiede && !P.rotto && !capo) chiedi(); sparo(u, P, T, testo);
+    },
+    decidi(cid, m) {
+      if (!(S.persone[cid] || {}).master) no('Lo decide il master.'); const i = S.richieste.findIndex(r => r.id === m.id); if (i < 0) return;
+      const r = S.richieste.splice(i, 1)[0], u = S.unita[r.chi], T = S.unita[r.t], P = proiettile(r.p), dice = String(m.x || '').trim().slice(0, 300), nota1 = x => scrivi({ k: 'nota', da: '', l: '', x });
+      if (!r.rotto) { if (dice) nota1(`Il master risponde a ${P.nome}: “${dice}”`); return; }
+      if (!m.si) { if (u && r.turno === S.turno) u.spari = Math.max(0, (u.spari || 0) - 1); nota1(`Il master non permette ${P.nome}: il proiettile resta${dice ? `. “${dice}”` : ''}`); return; }
+      const x = !u || !vivo(u) ? 'chi lo sparava è a terra' : !T || !vivo(T) ? 'il bersaglio non c’è più' : conta(u, 'bloccato') || conta(T, 'bloccato') ? 'qualcuno è fermo nel tempo' : usaMappa() && u.p && T.p && T !== u && murato(u.p, T.p) ? 'c’è un muro in mezzo' : '';
+      if (x) { nota1(`Il master permette ${P.nome}, ma ${x}: il proiettile resta`); return; } sparo(u, P, T, r.x, dice);
+    },
+    ritiraRichiesta(cid, m) { const r = S.richieste.find(z => z.id === m.id), u = r && S.unita[r.chi]; if (!r) return; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); S.richieste = S.richieste.filter(z => z !== r); if (r.rotto && r.turno === S.turno) u.spari = Math.max(0, (u.spari || 0) - 1); },
+    ricarica(cid, m) { const u = S.unita[m.id] || no('Non c’è più.'), P = m.p && proiettile(m.p); if (!daMaster(cid)) no('I proiettili li ricarica il master.'); u.sparati = P ? (u.sparati || []).filter(k => k !== P.id) : []; u.spari = 0; scrivi({ k: 'nota', da: '', l: '', x: P ? `${P.nome} è di nuovo carico` : `Zafkiel è di nuovo carica: tutti i proiettili di ${u.nome} si possono riusare` }); },
     scegli(cid, m) {
       const s = S.scelta || no('Non c’è niente da scegliere.'), u = S.unita[s.chi]; if (!comanda(cid, u)) no('La scelta è di chi ha tirato.');
       if (s.tipo === 'sposta') { S.scelta = null; scrivi({ k: 'nota', da: '', l: '', x: 'Il tempo riparte' }); return; }
@@ -1172,11 +1344,11 @@ const Motore = (() => {
       scrivi(e);
     },
     sorpresa(cid, m) {
-      const u = S.unita[m.chi], T = S.unita[m.bers]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (!vivo(u) || !vivo(T) || u === T) no('Scegli un bersaglio.');
+      const u = S.unita[m.chi], T = S.unita[m.bers]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (!vivo(u) || !vivo(T) || u === T) no('Scegli un bersaglio.'); const ix = S.fase === 'gioco' && intoccabile(T); if (ix) no(ix);
       if (S.fase !== 'prima' && !daMaster(cid)) no('A scontro iniziato lo decide il master.'); if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.');
       if (u.usate.sorpresa) no(`${u.nome} ha già fatto il suo attacco a sorpresa.`); u.usate.sorpresa = 1;
       const a = d(20), b = d(20), e = { k: 'mossa', da: u.nome, l: u.lato, id: u.id, sk: `Attacco a sorpresa ${/^a/i.test(T.nome) ? 'ad' : 'a'} ${T.nome}`, sor: T.id, dadi: [[u.nome, a], [T.nome, b]], n: [] }; N = e.n; uccisi = [];
-      if (b > a) nota(T, 'reagisce in tempo'); else ferita(T, Math.max(0, a - conta(T, 'protection')), u, { sempre: t => `${t} danni` });
+      if (b > a) nota(T, 'reagisce in tempo'); else if (T.copia) { T.copia = 0; nota(T, 'la copia prende l’attacco e sparisce'); } else ferita(T, Math.max(0, a * volte(T) - conta(T, 'protection')), u, { sempre: t => `${t} danni` });
       dopoUccisioni(); scrivi(e);
     },
     correggi(cid, m) {
@@ -1187,12 +1359,12 @@ const Motore = (() => {
       else if (m.cosa === 'azione') { inPiu(u); nota(u, 'ha un’azione in più'); }
       else if (m.cosa === 'status' && Stato(m.k)) { if (n > 0) dai(u, m.k, n); else { togliStatus(u, m.k); nota(u, `via ${nomeSt(m.k)}`); } }
       else if (m.cosa === 'campo') {
-        const max = { canto: 6, sign: 2, inebriata: 1, follia: 3, friend: 20, enchain: 1, cyber: 1 }[m.k]; if (max == null) return;
-        const v = lim(+(u[m.k] || 0) + n, 0, max); u[m.k] = m.k === 'inebriata' || m.k === 'cyber' ? !!v : v; if (m.k === 'follia') u.folliaDa = S.turno; nota(u, `${{ canto: 'canto', sign: 'The Sign', inebriata: 'Inebriation', follia: 'Madness', friend: 'F.R.I.E.N.D.', enchain: 'Enchain', cyber: 'cyberware' }[m.k]}: ${v}`);
+        const max = { canto: 6, sign: 2, inebriata: 1, follia: 3, friend: 20, enchain: 1, cyber: 1, copia: 1 }[m.k]; if (max == null) return;
+        const v = lim(+(u[m.k] || 0) + n, 0, max); u[m.k] = m.k === 'inebriata' || m.k === 'cyber' ? !!v : v; if (m.k === 'follia') u.folliaDa = S.turno; nota(u, `${{ canto: 'canto', sign: 'The Sign', inebriata: 'Inebriation', follia: 'Madness', friend: 'F.R.I.E.N.D.', enchain: 'Enchain', cyber: 'cyberware', copia: 'copia di Het' }[m.k]}: ${v}`);
       } else return;
       uccisi = []; if (e.n.length) scrivi(e);
     },
-    regola(cid, m) { if (!daMaster(cid)) no('Le regole le cambia il master.'); if (m.k === 'passo') S.regole.passo = intero(m.v, 1, 20, 1); else if (Object.prototype.hasOwnProperty.call(S.regole, m.k)) S.regole[m.k] = !!m.v; },
+    regola(cid, m) { if (!daMaster(cid)) no('Le regole le cambia il master.'); if (m.k === 'passo') S.regole.passo = intero(m.v, 1, 20, 1); else if (m.k === 'proiettili') S.regole.proiettili = intero(m.v, 1, 12, 1); else if (Object.prototype.hasOwnProperty.call(S.regole, m.k)) S.regole[m.k] = !!m.v; },
     /* un personaggio sulla mappa: prima dello scontro ognuno si mette dove vuole, poi ci si muove nel proprio turno. Il master sposta chi vuole quando vuole */
     muovi(cid, m) {
       const u = S.unita[m.chi] || no('Non c’è più.'), master = !!(S.persone[cid] || {}).master;
@@ -1200,13 +1372,13 @@ const Motore = (() => {
       const p = m.p; if (!dentro(p)) no('Questa casella non c’è.'); const z = S.mappa.z[kk(...p)], altri = chiC(p).filter(t => t !== u && contro(t, u));
       const pausa = S.scelta && S.scelta.tipo === 'sposta' && comanda(cid, S.unita[S.scelta.chi]);
       if (S.fase === 'prima' || pausa || (master && m.sposta)) {
-        if (!master && z && z.t === 'muro') no('Lì c’è un muro.'); if (!master && altri.some(t => !nascosto(t))) no('Lì c’è già un avversario.');
+        if (!master && conta(u, 'bloccato') && S.fase === 'gioco') no(intoccabile(u)); if (!master && z && z.t === 'muro') no('Lì c’è un muro.'); if (!master && altri.some(t => !nascosto(t))) no('Lì c’è già un avversario.');
         u.p = p.slice(); if (S.fase !== 'prima') scrivi({ k: 'nota', da: '', l: '', x: `${pausa ? S.unita[S.scelta.chi].nome : 'Il master'} sposta ${u.nome} in ${cella(p)}`, ...(nascosto(u) ? { segr: 1 } : {}) }); return;
       }
       if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); if (S.fase !== 'gioco' || attuale() !== u.id) no('Non è il suo turno.');
-      if (!S.regole.mappa) no('La mappa è spenta.'); if (S.regole.muoviGratis && u.mosso) no('In questo turno si è già mosso.');
+      if (!S.regole.mappa) no('La mappa è spenta.'); if (!movimenti(u)) no(u.mov === 0 ? `${u.nome} non si può muovere.` : 'In questo turno si è già mosso.');
       if (!passi(u).some(q => q[0] === p[0] && q[1] === p[1])) no('Fin lì non ci arriva.');
-      const da = cella(u.p); u.p = p.slice(); if (S.regole.muoviGratis) u.mosso = true; else spendi(u);
+      const da = cella(u.p); u.p = p.slice(); u.mosse = (u.mosse || 0) + 1;
       scrivi({ k: 'nota', da: u.nome, l: u.lato, id: u.id, x: `si muove da ${da} a ${cella(p)}${z && z.n ? `, ${z.n}` : ''}`, ...(nascosto(u) ? { segr: 1 } : {}) });
       if (!nascosto(u)) for (const t of altri) if (nascosto(t)) rivela(t, `era lì: ${u.nome} ci è finito sopra`);
     },
@@ -1215,7 +1387,7 @@ const Motore = (() => {
     caselle(cid, m) {
       if (!daMaster(cid)) no('La mappa la prepara il master.');
       for (const p of (Array.isArray(m.l) ? m.l : []).slice(0, 700)) if (dentro(p)) {
-        const k = kk(...p);
+        const k = kk(...p); if (S.mappa.rotti && !['buio', 'luce'].includes(m.z)) delete S.mappa.rotti[k];
         if (m.z === 'buio') S.mappa.buio[k] = 1; else if (m.z === 'luce') delete S.mappa.buio[k]; else if (m.z === 'via') delete S.mappa.z[k];
         else if (['alta', 'bassa', 'muro', 'segno'].includes(m.z)) S.mappa.z[k] = { t: m.z, n: String(m.n || '').trim().slice(0, 30), b: intero(m.b, -20, 20, 0) };
       }
@@ -1243,10 +1415,10 @@ const Motore = (() => {
       if (!daMaster(cid)) no('Lo decide il master.'); if (m.subito && !vincitore()) return;
       for (const u of tutti()) {
         if (m.via && u.lato === 'nemici') { delete S.unita[u.id]; continue; }
-        const { id, chi, sch, nome, lato, pvMax, sp, stMax, azMax, umano, cyber, sk, pas, img, segreto, di, friend, sq, fuori, dopo, p, inv } = u;
-        S.unita[id] = vuota({ id, chi, sch, nome, lato, pvMax, pv: pvMax, sp, stMax, st: stMax, azMax: azMax || 1, umano, cyber, ...(p ? { p } : {}), ...(inv ? { inv } : {}), ...(sk ? { sk } : {}), ...(pas && pas.length ? { pas } : {}), ...(img ? { img } : {}), ...(segreto ? { segreto, di } : {}), ...(friend ? { friend } : {}), ...(sq ? { sq } : {}), ...(fuori && !dopo ? { fuori } : {}) });
+        const { id, chi, sch, nome, lato, pvMax, sp, stMax, azMax, mov, umano, cyber, sk, pas, img, segreto, di, friend, sq, fuori, dopo, p, inv } = u;
+        S.unita[id] = vuota({ id, chi, sch, nome, lato, pvMax, pv: pvMax, sp, stMax, st: stMax, azMax: azMax || 1, mov: mov ?? 1, umano, cyber, ...(p ? { p } : {}), ...(inv ? { inv } : {}), ...(sk ? { sk } : {}), ...(pas && pas.length ? { pas } : {}), ...(img ? { img } : {}), ...(segreto ? { segreto, di } : {}), ...(friend ? { friend } : {}), ...(sq ? { sq } : {}), ...(fuori && !dopo ? { fuori } : {}) });
       }
-      rifaiOrdine(); S.fase = 'prima'; S.turno = 0; S.attacco = S.scelta = null; scrivi({ k: 'nota', da: '', l: '', x: 'Si ricomincia: tutti di nuovo in forze' });
+      rifaiOrdine(); S.fase = 'prima'; S.turno = 0; S.attacco = S.scelta = S.mano = null; S.richieste = []; scrivi({ k: 'nota', da: '', l: '', x: 'Si ricomincia: tutti di nuovo in forze' });
       if (m.subito && !manca()) AZ.inizia(cid);
     },
   };
@@ -1254,7 +1426,7 @@ const Motore = (() => {
 
   return {
     Stop, nuovo, STATI: () => S,
-    leggi(s) { S = s; Stato.miei = s.status || {}; Stato.foto = s.icone || {}; return this; },
+    leggi(s) { S = s; if (!s.richieste) s.richieste = []; Stato.miei = s.status || {}; Stato.foto = s.icone || {}; return this; },
     /* quello che possono sapere i giocatori: via le pedine invisibili e quello che sta sotto le parti nascoste */
     pubblico(s) {
       this.leggi(s); const h = tutti().filter(nascosto), scuro = Object.keys(S.mappa.z).some(k => S.mappa.buio[k]);
@@ -1262,23 +1434,26 @@ const Motore = (() => {
       const ora = attuale(), nomi = new Set(h.map(u => u.nome)), vero = vincitore(), manca0 = S.fase === 'prima' ? manca() : '', q = JSON.parse(JSON.stringify(s));
       for (const u of h) delete q.unita[u.id]; q.ordine = q.ordine.filter(id => q.unita[id]);
       q.registro = q.registro.filter(e => !e.segr).map(e => ({ ...e, ...(e.n ? { n: e.n.filter(x => !x[3] && !nomi.has(x[0])) } : {}), ...(e.ordine ? { ordine: e.ordine.filter(x => !x[3] && !nomi.has(x[0])) } : {}) }));
-      for (const k in q.mappa.z) if (q.mappa.buio[k]) delete q.mappa.z[k];
+      for (const k in q.mappa.z) if (q.mappa.buio[k]) delete q.mappa.z[k]; delete q.mappa.rotti; if (q.mano && !q.unita[q.mano.id]) q.mano = null;
       if (h.some(u => u.id === ora)) q.coperto = 1; if (S.fase === 'gioco' && !vero) q.aperto = 1; if (S.fase === 'prima' && !manca0) q.pronto = 1;
       this.leggi(s); return q;
     },
     /* uno stato salvato da una versione precedente */
-    aggiorna(s) { delete s.coperto; delete s.aperto; delete s.pronto; if (!s.modo) s.modo = 'pve'; s.schede = s.schede || {}; s.segreti = s.segreti || []; s.status = s.status || {}; Stato.miei = s.status; s.icone = s.icone || {}; Stato.foto = s.icone; s.mappa = s.mappa || { c: 8, r: 8, z: {}, buio: {} }; s.regole = { mappa: true, passo: 1, muoviGratis: false, ...s.regole };
+    aggiorna(s) { delete s.coperto; delete s.aperto; delete s.pronto; if (!s.modo) s.modo = 'pve'; s.schede = s.schede || {}; s.segreti = s.segreti || []; s.status = s.status || {}; Stato.miei = s.status; s.icone = s.icone || {}; Stato.foto = s.icone; s.mappa = s.mappa || { c: 8, r: 8, z: {}, buio: {} }; s.regole = { mappa: true, passo: 1, proiettili: 1, ...s.regole }; delete s.regole.muoviGratis; s.mano = s.mano || null; s.richieste = s.richieste || [];
+      for (const u of Object.values(s.unita)) { if (u.mov == null) u.mov = 1; if (u.mosse == null) u.mosse = u.mosso ? 1 : 0; delete u.mosso; if (u.solo === undefined) u.solo = null; if (u.sch !== 'nice' && u.s && u.s.insanity > 6) u.s.insanity = 6; }
       for (const u of Object.values(s.unita)) if (!u.vel) { u.vel = u.azioni > 0 && !u.passato ? [u.ini || 0] : []; u.tieni = u.azioni > 0 && u.passato ? [u.ini || 0] : []; u.velT = [u.ini || 0]; u.azMax = 1; delete u.azioni; delete u.passato; }
       for (const k in s.schede) s.schede[k].sk = Righe.pulisciTutte(s.schede[k].sk);
       for (const u of Object.values(s.unita)) if (u.sk) u.sk = Righe.pulisciTutte(u.sk); else if (u.att) { u.sk = Righe.pulisciTutte(u.att.map(Righe.daVecchio)); delete u.att; }
       /* una partita cominciata prima che ci fosse la mappa: si mettono le pedine */
       if (!(s.v >= 4) && s.fase === 'gioco' && s.regole.mappa) { S = s; for (const u of tutti()) if (vivo(u) && !u.p) metti(u); }
       s.v = VERSIONE; return s; },
+    /* annullando una mossa la mappa resta com'è adesso, ma i muri che quella mossa aveva colpito tornano come prima */
+    rialza(prima, ora) { const M = JSON.parse(JSON.stringify(ora)); for (const k in prima.z) { const v = prima.z[k], n = M.z[k]; if (v.t !== 'muro') continue; if (n ? n.t === 'muro' && (n.c || 0) > (v.c || 0) : M.rotti && M.rotti[k]) { M.z[k] = v; if (M.rotti) delete M.rotti[k]; } } return M; },
     segna(s, x) { this.leggi(s); scrivi({ k: 'nota', da: '', l: '', x }); },
-    esegui(s, cid, m) { this.leggi(s); N = []; uccisi = []; if (!S.persone[cid]) no('Non sei nella stanza.'); if (!Object.prototype.hasOwnProperty.call(AZ, m.t)) no('Mossa sconosciuta.'); AZ[m.t](cid, m); },
+    esegui(s, cid, m) { this.leggi(s); N = []; uccisi = []; if (!S.persone[cid]) no('Non sei nella stanza.'); if (!Object.prototype.hasOwnProperty.call(AZ, m.t)) no('Mossa sconosciuta.'); forza = m.t === 'correggi'; try { AZ[m.t](cid, m); } finally { forza = false; } sistema(); },
     trucca(f) { d = f; },
     VERSIONE, vivo, inCampo, parte, contro, manca, presente, conta, skillDi, opzioni, motivo, attuale, libero, extraDi, onde, vincitore, haStatus, nomeSt, comanda, daMaster, haMaster, puoRispondere, soloDifesa, schedaDi, numeri,
-    azioni, turni, distanza, dist, cella, zona, nascosto, chiC, gittata, arriva, passi, usaMappa, raggioCala, pulisciStato, LETTERE,
+    azioni, turni, distanza, dist, cella, zona, nascosto, chiC, gittata, arriva, ostacolo, murato, passi, usaMappa, raggioCala, pulisciStato, LETTERE, movimenti, soloMosse, proiettile, motivoP, muriEntro, inerte,
   };
 })();
 
@@ -1369,7 +1544,7 @@ const Stanza = (() => {
   let S = null, codice = '', nome = '', tengo = false, storia = [], visto = {}, fatte = new Map(), attese = new Map(), eco = 0, giro = 0, sospeso = false, lineaDa = 0, ultimoQui = 0; const storiaA = {};
   const su = { cambia() {}, avviso() {} };
   const piuNuovo = s => !S || s.ep > S.ep || (s.ep === S.ep && s.n > S.n);
-  const SENZA_STORIA = ['master', 'prendi', 'prendiU', 'lascia', 'regola', 'modo', 'squadra', 'segreti', 'caselle', 'grandezza', 'stato', 'invisibile', 'togliDallaMappa', 'icona'];
+  const SENZA_STORIA = ['master', 'prendi', 'prendiU', 'lascia', 'regola', 'modo', 'squadra', 'segreti', 'caselle', 'grandezza', 'stato', 'invisibile', 'togliDallaMappa', 'icona', 'fine', 'ritiraRichiesta', 'ricarica'];
   /* agli altri va solo quello che possono vedere: le pedine nascoste restano su questa pagina */
   const mieImmagini = () => [...Object.values(mem.leggi('arena:status') || {}), ...Object.values(mem.leggi('arena:miei') || {})].map(x => x && x.img).concat(Object.values(mem.leggi('arena:icone') || {}));
   const manda = () => Rete.manda({ t: 'st', s: Motore.pubblico(S) });
@@ -1395,14 +1570,14 @@ const Stanza = (() => {
       if (m.t === 'annulla') {
         if (!Motore.leggi(S).daMaster(id)) return 'Le mosse le annulla il master.';
         if (!storia.length) return 'Non c’è niente da annullare.';
-        const v = JSON.parse(storia.pop()); v.persone = S.persone; v.ep = S.ep; v.n = S.n; v.host = S.host; v.regole = S.regole; v.segreti = S.segreti; v.mappa = S.mappa; v.status = S.status; v.icone = S.icone;
+        const v = JSON.parse(storia.pop()); v.persone = S.persone; v.ep = S.ep; v.n = S.n; v.host = S.host; v.regole = S.regole; v.segreti = S.segreti; v.mappa = Motore.rialza(v.mappa, S.mappa); v.status = S.status; v.icone = S.icone;
         for (const k in v.unita) if (S.unita[k]) v.unita[k].chi = S.unita[k].chi;
         S = v; Motore.segna(S, `${S.persone[id].nome} ha annullato l’ultima mossa`); return '';
       }
       Motore.esegui(S, id, m); if (m.t === 'scheda') mem.scrivi('arena:schede', S.schede);
       const st = JSON.stringify(S.status); if (st !== salvati) { salvati = st; if (st !== '{}' || m.t === 'stato') mem.scrivi('arena:status', S.status); }
       if (m.t === 'icona') mem.scrivi('arena:icone', S.icone);
-      if (!SENZA_STORIA.includes(m.t) && !(m.t === 'muovi' && S.fase === 'prima')) { storia.push(prima); if (storia.length > 40) storia.shift(); }
+      if (!SENZA_STORIA.includes(m.t) && !(m.t === 'muovi' && S.fase === 'prima') && !(m.t === 'decidi' && !m.si)) { storia.push(prima); if (storia.length > 40) storia.shift(); }
       return '';
     } catch (e) {
       S = JSON.parse(prima);
@@ -1642,11 +1817,16 @@ const ICO = {
   fermo: ['#ffdd55', 'M8.500 2l1.700 4.300L14.500 8l-4.300 1.700L8.500 14l-1.700-4.300L2.500 8l4.300-1.700zM17 11l1.400 3.600L22 16l-3.600 1.400L17 21l-1.400-3.600L12 16l3.600-1.400z'],
   panico: ['#c77bff', 'M12 1.500l2.600 3.800 4.400-1.600.2 4.700 3.500 3.100-3.500 3.100-.2 4.700-4.400-1.600L12 22l-2.600-4.300L5 19.300l-.2-4.700-3.500-3.100 3.500-3.100L5 3.700l4.400 1.600zM10.600 6.500l.5 7h1.800l.5-7zM12 15.200a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z'],
   invincibile: ['#fff0b3', 'M12 5.500 17.500 12 12 18.500 6.500 12zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.200 5.600l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 17.700l1.400-1.400 2.100 2.100-1.400 1.400zM4.200 18.400l2.100-2.100 1.400 1.400-2.100 2.100zM16.300 6.300l2.100-2.100 1.400 1.400-2.100 2.100z'],
+  emorragia: ['#dd4a70', 'M12 1.500c3.500 5.200 7.200 8.700 7.200 13.300a7.200 7.200 0 0 1-14.400 0C4.800 10.200 8.500 6.700 12 1.500zM10.900 9.500v5.600l4 2.500 1.100-1.700-3-1.900V9.500z'],
+  fragile: ['#d3a878', 'M5 2h14v3.200L14 11.500v1l5 6.300V22H5v-3.200l5-6.300v-1L5 5.200zM8.200 5l3.800 4.900L15.800 5zM12 14.100 8.200 19h7.600z'],
+  lento: ['#e3b14e', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 4.600a7.400 7.400 0 1 1 0 14.800 7.400 7.400 0 0 1 0-14.800zM10.900 7v5.700l4.300 2.500 1.100-1.800-3.200-1.900V7z'],
+  bloccato: ['#a9bdff', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 4.600a7.400 7.400 0 1 1 0 14.800 7.400 7.400 0 0 1 0-14.800zM8.300 8.200h2.700v7.600H8.300zM13 8.200h2.700v7.600H13z'],
   nocyber: ['#93a9b3', 'M7 5h10v2h2.500v2H22v2h-2.500v2H22v2h-2.500v2H17v2H7v-2H4.500v-2H2v-2h2.500v-2H2V9h2.500V7H7zM8.700 7.300 7.300 8.700l8 8 1.400-1.400z'],
   /* poteri di una scheda sola */
   canto: ['#e8d7a5', 'M11 1.500h2l.7 13H18v2h-4.500v4L12 22.500l-1.500-2v-4H6v-2h4.300z'], arma: ['#c9d3da', 'M21.500 2.500 20 8 10.500 17.500l1.500 1.500-1.500 1.500-3-3L4 21l-1-1 3.500-3.500-3-3L5 12l1.500 1.500L16 4z'],
   sign: ['#e64545', 'M12 1.500l2 7 7-2-5 5.500 5 5.500-7-2-2 7-2-7-7 2 5-5.500L3 6.500l7 2z'], follia: ['#d8466a', 'M12 2C6.500 2 3 6 3 10.500c0 3 1.500 5 3 6V22h4v-2.500h4V22h4v-5.500c1.500-1 3-3 3-6C21 6 17.500 2 12 2zM7 9l4 1.500L10.500 13 7 12.300zM17 9v3.300l-3.500.7-.5-2.500z'],
   inebriata: ['#ff9fdc', 'M9 2h6v5l3 4v11H6V11l3-4zM8.500 13v6.500h7V13z'], enchain: ['#b98f5a', 'M9 3a5 5 0 0 0-3.500 8.500l2 2 2-2-2-2A2.200 2.200 0 1 1 10.600 6.400l2 2 2-2-2-2A5 5 0 0 0 9 3zM15 21a5 5 0 0 0 3.500-8.500l-2-2-2 2 2 2a2.200 2.200 0 1 1-3.100 3.100l-2-2-2 2 2 2A5 5 0 0 0 15 21zM8.500 14 14 8.500l1.500 1.500L10 15.500z'],
+  copia: ['#b9a8ff', 'M9 3a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7zM2 20c0-5 3-8 7-8 1.200 0 2.200.200 3.100.600C9.600 14.200 8.500 16.900 8.500 20zM16 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM10.300 21c0-5 2.200-8.500 5.700-8.500s6 3.500 6 8.500z'],
   triplo: ['#ff5a4a', 'M12 1.500l3 6.500 7-1-4.500 5L22 17l-7-1-3 6.500L9 16l-7 1 4.500-5L2 7l7 1z'], prossimo: ['#9fe07a', 'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z'], friend: ['#f5d63d', 'M5 6h14v12H5zM8 9v3h2.500V9zM13.500 9v3H16V9zM8 14v1.800h8V14zM11 2h2v3h-2z'], dono: ['#f7b733', 'M3 8h18v4H3zM4.500 13.500h6.300V22H4.500zM13.200 13.500h6.300V22h-6.300zM12 7C9 7 6.500 5.500 7 3.700 7.600 2 10.500 2 12 5c1.500-3 4.400-3 5-1.300C17.500 5.500 15 7 12 7z'],
   /* solo per gli status vostri */
   occhio: ['#e6cf8f', 'M12 5C6.500 5 3 9 1.500 12 3 15 6.500 19 12 19s9-4 10.500-7C21 9 17.500 5 12 5zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 10.200a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600z'], teschio: ['#e9e2d0', 'M12 2C7 2 3.500 5.500 3.500 10c0 3 1.500 5 3.500 6v3.500h2.500V22h5v-2.500H17V16c2-1 3.500-3 3.500-6C20.500 5.500 17 2 12 2zM8.500 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM15.500 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 13.500l1.300 2.300h-2.600z'],
@@ -1656,6 +1836,7 @@ const ICO = {
 };
 /* dadi e comandi, in un colore solo */
 const SEGNI = {
+  orologio: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 4.600a7.400 7.400 0 1 1 0 14.800 7.400 7.400 0 0 1 0-14.800zM10.900 7v5.700l4.300 2.500 1.100-1.800-3.200-1.900V7z', muro: 'M2 4h9v5H2zM13 4h9v5h-9zM2 10.500h4.500v5H2zM8 10.500h8v5H8zM17.500 10.500H22v5h-4.500zM2 17h9v4H2zM13 17h9v4h-9z',
   atk: 'M21.500 2.500 20 8 10.500 17.500l1.500 1.500-1.500 1.500-3-3L4 21l-1-1 3.500-3.500-3-3L5 12l1.500 1.500L16 4z', evade: 'M4 17c5 .5 9-1.500 11-5.500l-3.500.5 6-7.500 3.500 9-3-1.500C15.500 18 10 20.500 4 20zM3 11c3 .3 5.500-.8 7-3l1.500 1.500C9.500 12.500 6.500 14 3 13.500z', block: 'M12 1.500 21 5v6.500c0 5-3.600 9-9 11-5.400-2-9-6-9-11V5z',
   stamina: 'M13.500 1.500 5 13.500h5.500l-1 9 9-12.500H13z', mappa: 'M2 2h20v20H2zM4 4v4h4V4zM12 4v4h4V4zM8 8v4h4V8zM16 8v4h4V8zM4 12v4h4v-4zM12 12v4h4v-4zM8 16v4h4v-4zM16 16v4h4v-4z', passo: 'M8 2h7v10l6 3.500V20H5v-5l3-3zM5 21h16v2H5z', vicino: 'M3 3l3.500.7L13 10.200l-2.800 2.800L3.700 6.500zM21 3l-3.500.7L8 13.200 6.500 11.700 5 13.200l2 2-4 4L4.800 21l4-4 2 2 1.500-1.500-1.500-1.500L20.300 6.500zM15 13.500l4.500 4.500L18 21l-5-5z', lontano: 'M2 10.600h13.500l-4.300-4.400L13.300 4 21.500 12l-8.200 8-2.100-2.200 4.300-4.400H2z',
   area: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 4.500a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', nascosto: 'M3.500 2 22 20.500 20.500 22l-4-4c-1.400.6-2.900 1-4.500 1-5.500 0-9-4-10.500-7 .8-1.600 2.200-3.500 4.200-5L2 3.500zM8.300 9.800a4 4 0 0 0 5.900 5.900zM12 5c5.500 0 9 4 10.500 7-.7 1.400-1.800 3-3.400 4.300l-3.300-3.300a4 4 0 0 0-4.800-4.800L8.500 5.700C9.600 5.200 10.800 5 12 5z',
@@ -1755,7 +1936,7 @@ function disegna(el, html) {
 }
 const cid = Stanza.cid;
 let S = null, vista = 'ingresso', registro = [], chiave = '', avevoDaFare = false, ultimoVisto = '';
-const Mia = { skill: '', opz: {}, bers: [], casella: null, x: '', scelta: '', amici: false, altri: '' };
+const Mia = { skill: '', opz: {}, bers: [], casella: null, muro: null, muri: false, pro: '', x: '', scelta: '', amici: false, altri: '' };
 const M = Motore, VERSIONE = Motore.VERSIONE;
 
 /* ── pezzi ── */
@@ -1770,7 +1951,7 @@ const tintaNome = (n, l) => { const u = Object.values(S.unita).find(x => x.nome 
 const chiE = u => u.chi && S.persone[u.chi] ? S.persone[u.chi].nome : u.lato === 'nemici' ? (Object.values(S.persone).find(p => p.master && p.on) || {}).nome || 'master' : '';
 const fotoDi = u => { const id = u.img || (u.sch && S.schede && S.schede[u.sch] && S.schede[u.sch].img) || ''; return (id && Allegati.foto(id)) || (u.sch ? VOLTI[u.sch] : ''); };
 const figuraDi = k => { const m = S.schede[k]; return (m && m.img && Allegati.foto(m.img)) || FIGURE[k]; };
-const volto = (u, k = '') => { const f = fotoDi(u); return `<span class="volto ${tinta(u)} ${k}${u.inv ? ' inv' : ''}">${f ? `<img src="${f}" alt="">` : `<i>${esc((u.nome || '?')[0].toUpperCase())}</i>`}</span>`; };
+const volto = (u, k = '') => { const f = fotoDi(u); return `<span class="volto ${tinta(u)} ${k}${u.inv ? ' inv' : ''}${S && S.fase === 'gioco' && M.conta(u, 'bloccato') ? ' ghiaccio' : ''}">${f ? `<img src="${f}" alt="">` : `<i>${esc((u.nome || '?')[0].toUpperCase())}</i>`}</span>`; };
 const nascosta = u => S.regole.vitaNascosta && u.lato === 'nemici' && !M.daMaster(cid);
 const pvTesto = u => nascosta(u) ? (u.pv ? '' : 'a terra') : `${u.pv}/${u.pvMax}`;
 const barra = u => `<span class="barra${u.pv <= u.pvMax * .3 ? ' poca' : ''}"><i style="width:${Math.round(u.pv / u.pvMax * 100)}%"></i></span>`;
@@ -1801,6 +1982,7 @@ function statusDi(u) {
   }
   if (u.sch === 'alexei' && u.canto) l.push(u.canto < 6 ? [`${u.canto}/6`, 'canto', 1, 0, 'canto'] : ['', 'Unlimited Blade Works', 1, 0, 'canto']);
   for (const a of u.armi || []) l.push(['', ARMI[a].nome, 1, 0, 'arma']);
+  if (u.copia) l.push(['', 'Copia di Het', 1, 0, 'copia']);
   if (u.sign) l.push([u.sign, 'The Sign', 1, 0, 'sign']);
   if (u.follia) l.push([u.follia, 'Madness, turni', 1, 0, 'follia']);
   if (u.inebriata) l.push(['+2', 'Inebriation', 1, 0, 'inebriata']);
@@ -1832,10 +2014,10 @@ function tavola(e, c) {
     return `<li style="--i:${i}">${dado(r.a, la, r.w === 'a' ? 'vince' : 'perde')}<span class="mezzo">${t.join('')}${r.n.length ? `<small>${note(r.n)}</small>` : ''}</span>${dado(r.d, ld, r.w === 'd' ? 'vince' : 'perde')}</li>`;
   };
   return `<div class="duello"><p class="testa"><span><b>${esc(e.da)}</b> ${esc(e.sk)}</span><span><b>${esc(c.a)}</b> ${c.sk ? esc(c.sk) : 'subisce'}</span></p>
-    <ol>${c.righe.map(riga).join('')}</ol>${c.n.length ? `<p class="note">${note(c.n)}</p>` : ''}</div>`;
+    ${c.righe.length ? `<ol>${c.righe.map(riga).join('')}</ol>` : ''}${c.n.length ? `<p class="note">${note(c.n)}</p>` : ''}</div>`;
 }
 const persi = ([a, b]) => a === b ? 'nessun danno' : `${b < a ? '−' : '+'}${Math.abs(a - b)} PV`;
-const totali = e => `${elenco(e.contro.map(c => `${esc(c.a)}${c.sk ? ` (clash con ${esc(c.sk)})` : ''} ${persi(c.pv)}`))}${e.pv[0] !== e.pv[1] ? `; ${esc(e.da)} ${persi(e.pv)}` : ''}`;
+const totali = e => `${elenco(e.contro.map(c => `${esc(c.a)}${c.tutto ? ` (${esc(c.sk)})` : c.sk ? ` (clash con ${esc(c.sk)})` : ''} ${persi(c.pv)}`))}${e.pv[0] !== e.pv[1] ? `; ${esc(e.da)} ${persi(e.pv)}` : ''}`;
 function voce(e, grande) { try { return voce1(e, grande); } catch (x) { console.error(x); return `<p class="note"><b>${esc(e.da)}</b> ${esc(e.sk || e.x)}</p>`; } }
 function voce1(e, grande) {
   if (e.k === 'att') {
@@ -1879,9 +2061,9 @@ function ruoli() {
 }
 
 /* ── azione ── */
-function azzeraSe(k) { if (k !== chiave) { chiave = k; Object.assign(Mia, { skill: '', opz: {}, bers: [], casella: null, x: '', scelta: '', amici: false, altri: '' }); } }
+function azzeraSe(k) { if (k !== chiave) { chiave = k; Object.assign(Mia, { skill: '', opz: {}, bers: [], casella: null, muro: null, muri: false, pro: '', x: '', scelta: '', amici: false, altri: '' }); } }
 /* a quante caselle sta, e se ci arrivo */
-const lontanoDa = (u, t, r) => { const q = M.distanza(u, t); return { q, no: !!r && q != null && q > r }; };
+const lontanoDa = (u, t, r) => { const x = M.ostacolo(u, t, r); return { q: M.distanza(u, t), no: !!x, x }; };
 const nemiciDi = u => S.ordine.map(id => S.unita[id]).filter(x => M.vivo(x) && M.contro(x, u));
 const amiciDi = u => S.ordine.map(id => S.unita[id]).filter(x => M.vivo(x) && !M.contro(x, u) && x !== u);
 const tipoMossa = sk => sk.id === 'libero' ? 'lib' : sk.speciale || sk.annulla ? 'spe' : M.soloDifesa(sk) || sk.difesa ? 'dif' : '';
@@ -1891,20 +2073,26 @@ function mossaRiga(u, sk, modo) {
   return `<button class="mossa ${tipoMossa(sk)}" data-az="mossa" data-id="${esc(sk.id)}" ${no ? 'aria-disabled="true"' : ''}><span class="m1"><b>${esc(sk.nome)}</b>${costo(sk.costo)}</span>${d ? `<span class="m2">${d}</span>` : ''}${(sk.x || []).map(x => `<span class="m3">${conIcone(x)}</span>`).join('')}${(sk.opz || []).map(o => `<span class="m3">A scelta, ${conIcone(o.x[0].toLowerCase() + o.x.slice(1))}</span>`).join('')}${modo === 'attacco' && !no && M.soloDifesa(sk) ? '<span class="m3">Nel tuo turno vale solo l’effetto, non il dado</span>' : ''}${p ? `<span class="m5">${p}</span>` : ''}${no ? `<span class="m4">${esc(no)}</span>` : ''}</button>`;
 }
 const spunta = (id, on, x, no) => `<button class="spunta" role="checkbox" aria-checked="${!!on}" data-az="opz" data-id="${id}" ${no ? 'aria-disabled="true"' : ''}><i></i><span>${conIcone(x)}</span></button>`;
-const bersaglio = (u, da, r) => { const L = da ? lontanoDa(da, u, r) : { q: null }, v = pvTesto(u); return `<button class="bers" role="checkbox" aria-checked="${Mia.bers.includes(u.id)}" data-az="bers" data-id="${u.id}" ${L.no ? 'aria-disabled="true"' : ''}>${volto(u)}<span><b>${esc(u.nome)}</b><small>${[v + (v && !nascosta(u) ? ' PV' : ''), L.q == null ? '' : L.no ? `lontano ${quanteC(L.q)}` : L.q ? `a ${quanteC(L.q)}` : 'stessa casella'].filter(Boolean).join(', ')}</small></span></button>`; };
+const bersaglio = (u, da, r) => { const L = da ? lontanoDa(da, u, r) : { q: null }, v = pvTesto(u), gelo = S.fase === 'gioco' && M.conta(u, 'bloccato'); return `<button class="bers" role="checkbox" aria-checked="${Mia.bers.includes(u.id)}" data-az="bers" data-id="${u.id}" ${L.no || gelo ? 'aria-disabled="true"' : ''}>${volto(u)}<span><b>${esc(u.nome)}</b><small>${[v + (v && !nascosta(u) ? ' PV' : ''), gelo ? 'fermo nel tempo' : L.x === 'muro' ? 'dietro un muro' : L.q == null ? '' : L.no ? `lontano ${quanteC(L.q)}` : L.q ? `a ${quanteC(L.q)}` : 'stessa casella'].filter(Boolean).join(', ')}</small></span></button>`; };
+/* i muri che posso colpire da qui, dal più vicino */
+const nomeMuro = p => { const z = S.mappa.z[p[0] + ',' + p[1]]; return z && z.n ? `“${z.n}” in ${M.cella(p)}` : `il muro in ${M.cella(p)}`; };
+const muriDi = (u, r) => M.usaMappa() && u.p ? M.muriEntro(u.p, r || 99).filter(p => (!r || !M.murato(u.p, p)) && (sonoMaster() || !S.mappa.buio[p[0] + ',' + p[1]])).sort((a, b) => M.dist(u.p, a) - M.dist(u.p, b)) : [];
+const muroBtn = (u, p) => { const z = S.mappa.z[p[0] + ',' + p[1]], n = nomeMuro(p); return `<button class="bers" role="checkbox" aria-checked="${!!Mia.muro && Mia.muro + '' === p + ''}" data-az="muro" data-x="${p[0]}" data-y="${p[1]}"><span class="mattoni">${segno('muro')}</span><span><b>${esc(n[0].toUpperCase() + n.slice(1))}</b><small>a ${quanteC(M.dist(u.p, p))}${z.c ? `, ${z.c === 1 ? 'un colpo' : `${z.c} colpi`} su 3` : ''}</small></span></button>`; };
 /* un’area senza mappa: i bersagli si scelgono a mano */
 const piuDiUno = (sk, G) => G.raggio ? !M.usaMappa() : !!sk.area;
 const suMappa = () => S.regole.mappa && !Mp.aperta ? `<button class="t" data-az="mappa">Scegli sulla mappa</button>` : '';
 function dettaglio(u, modo) {
   Mia.bers = Mia.bers.filter(id => M.vivo(S.unita[id])); const indietro = '<button class="t" data-az="indietro">Indietro</button>';
+  if (Mia.skill === '_zaf') return zafkiel(u);
   if (Mia.skill === '_libera') return `<div class="scelta">${indietro}<h3>Azione libera</h3><p class="note">Racconta cosa fai e tira 1d20: come va ${M.haMaster() ? 'lo decide il master' : 'lo decidete insieme'}.</p><label>Cosa fai<textarea id="testo" rows="2" maxlength="200">${esc(Mia.x)}</textarea></label><button class="b pieno" data-az="libera">Tira 1d20</button></div>`;
   const ex = Mia.skill.startsWith('+') && M.extraDi(u).find(x => x.id === Mia.skill.slice(1));
   if (ex) { const l = nemiciDi(u).filter(x => x.cyber); return `<div class="scelta">${indietro}<h3>${esc(ex.nome)}</h3><p class="m3">${conIcone(ex.x)}</p><p class="etichetta">Su chi?</p>${l.length ? `<div class="bersagli">${l.map(x => bersaglio(x, u, LONTANO)).join('')}</div>` : '<p class="note">Nessun avversario ha cyberware. Se manca, il master lo segna nella sua scheda.</p>'}<button class="b pieno" data-az="extraVia" ${Mia.bers.length ? '' : 'disabled'}>Usa</button></div>`; }
   const sk = M.skillDi(u).find(k => k.id === Mia.skill); if (!sk) return '';
   const o = M.opzioni(u, sk), secca = !sk.speciale && (!sk.dadi || M.soloDifesa(sk)), vuole = modo === 'attacco' && (secca ? sk.bersaglio : sk.dadi || sk.bersaglio), G = M.gittata(u, sk, Mia.opz);
   const area = vuole && !secca && G.raggio && M.usaMappa() && u.p, attorno = area && G.centro === 'io', offre = modo === 'attacco' && secca && sk.amico, accanto = offre ? amiciDi(u).filter(x => M.arriva(u, x, 1)) : [];
-  if (modo === 'attacco' && !area) Mia.bers = Mia.bers.filter(id => offre || M.arriva(u, S.unita[id], G.r)); if (attorno) Mia.bers = [];
-  const nomi = Mia.bers.map(id => (S.unita[id] || {}).nome).filter(Boolean), pronto = attorno || nomi.length || (area && Mia.casella);
+  if (modo === 'attacco') Mia.bers = Mia.bers.filter(id => (offre || M.arriva(u, S.unita[id], G.r)) && !M.conta(S.unita[id], 'bloccato')); if (attorno) Mia.bers = [];
+  const muri = vuole && !secca && !attorno && !sk.speciale ? muriDi(u, G.r) : []; if (Mia.muro && !muri.some(p => p + '' === Mia.muro + '')) Mia.muro = null;
+  const nomi = Mia.bers.map(id => (S.unita[id] || {}).nome).filter(Boolean), pronto = attorno || nomi.length || Mia.muro || (area && Mia.casella), aMuri = muri.length && (Mia.muri || Mia.muro || !nemiciDi(u).some(x => M.arriva(u, x, G.r)));
   const caro = z => { const c = z.paga || z.alColpo || {}; for (const k in c) { const ho = k === 'st' ? (u.stMax == null ? 999 : u.st - (sk.costo || 0)) : (u.s[k] || 0) + (sk.uso || []).reduce((a, [q, s, n]) => a + (q === 'io' && s === k ? n : 0), 0); if (c[k] > ho) return true; } return false; };
   const dentro = attorno ? Object.values(S.unita).filter(x => x !== u && M.vivo(x) && x.p && M.dist(x.p, u.p) <= G.raggio && !(M.nascosto(x) && !sonoMaster())) : [];
   const lontano = modo === 'risposta' && S.attacco && (sk.dadi || []).some(z => z.t === 'atk') && !M.arriva(u, S.unita[S.attacco.da], G.r);
@@ -1914,18 +2102,18 @@ function dettaglio(u, modo) {
     ${sk.scelta && modo === 'attacco' ? `<p class="etichetta">Su cosa scommetti?</p><div class="fila sinistra">${sk.scelta.map(([k, n]) => `<button class="b${Mia.scelta === k ? ' giallo' : ''}" aria-pressed="${Mia.scelta === k}" data-az="scommetti" data-k="${k}">${n}</button>`).join('')}</div>` : ''}
     ${offre ? `<p class="etichetta">Per chi?</p><div class="bersagli"><button class="bers" role="checkbox" aria-checked="${!nomi.length}" data-az="perMe">${volto(u)}<span><b>${u.chi === cid ? 'Per te' : esc(u.nome)}</b></span></button>${accanto.map(x => bersaglio(x, u, 1)).join('')}</div>${accanto.length ? '' : '<p class="note">Nessun alleato nelle caselle accanto.</p>'}` : ''}
     ${attorno ? `<p class="etichetta">Colpisce tutti entro ${quanteC(G.raggio)}, alleati compresi${dentro.length ? `: ${esc(elenco(dentro.map(x => x.nome)))}` : '. Per ora non si vede nessuno'}</p>${suMappa()}`
-      : vuole ? `<p class="etichetta">${secca ? 'Su chi?' : 'Chi colpisci?'}${area ? ` Prende anche chi gli sta entro ${quanteC(G.raggio)}` : piuDiUno(sk, G) ? ' Puoi sceglierne più di uno' : ''}</p><div class="bersagli">${nemiciDi(u).map(x => bersaglio(x, u, G.r)).join('')}${Mia.amici ? amiciDi(u).map(x => bersaglio(x, u, G.r)).join('') : ''}</div><div class="fila sinistra">${amiciDi(u).length ? `<button class="t" data-az="amici">${Mia.amici ? 'Solo gli avversari' : 'Mostra anche i compagni'}</button>` : ''}${suMappa()}</div>` : ''}
+      : vuole ? `<p class="etichetta">${secca ? 'Su chi?' : 'Chi colpisci?'}${area ? ` Prende anche chi gli sta entro ${quanteC(G.raggio)}` : piuDiUno(sk, G) ? ' Puoi sceglierne più di uno' : ''}</p><div class="bersagli">${nemiciDi(u).map(x => bersaglio(x, u, G.r)).join('')}${Mia.amici ? amiciDi(u).map(x => bersaglio(x, u, G.r)).join('') : ''}</div><div class="fila sinistra">${amiciDi(u).length ? `<button class="t" data-az="amici">${Mia.amici ? 'Solo gli avversari' : 'Mostra anche i compagni'}</button>` : ''}${muri.length && !aMuri ? '<button class="t" data-az="muri">Colpisci un muro</button>' : ''}${suMappa()}</div>${aMuri ? `<p class="etichetta">Oppure un muro: crolla dopo tre attacchi</p><div class="bersagli">${muri.slice(0, 8).map(p => muroBtn(u, p)).join('')}</div>${muri.length > 8 ? '<p class="note">Gli altri si toccano sulla mappa.</p>' : ''}` : ''}` : ''}
     ${sk.id === 'libero' && modo === 'attacco' ? `<label>Come attacchi? (facoltativo)<textarea id="testo" rows="2" maxlength="200">${esc(Mia.x)}</textarea></label>` : ''}
-    ${modo === 'attacco' ? `<button class="b pieno" data-az="attacca" ${(vuole && !pronto) || (sk.scelta && !Mia.scelta) ? 'disabled' : ''}>${attorno ? 'Attacca' : vuole ? (nomi.length ? `${secca ? 'Usa su' : 'Attacca'} ${esc(elenco(nomi))}` : area && Mia.casella ? `Colpisci ${M.cella(Mia.casella)}` : 'Scegli un bersaglio') : offre && nomi.length ? `Offri ${ad(nomi[0])}` : 'Usa'}</button>`
+    ${modo === 'attacco' ? `<button class="b pieno" data-az="attacca" ${(vuole && !pronto) || (sk.scelta && !Mia.scelta) ? 'disabled' : ''}>${attorno ? 'Attacca' : vuole ? (nomi.length ? `${secca ? 'Usa su' : 'Attacca'} ${esc(elenco(nomi))}` : Mia.muro ? `Colpisci ${esc(nomeMuro(Mia.muro))}` : area && Mia.casella ? `Colpisci ${M.cella(Mia.casella)}` : 'Scegli un bersaglio') : offre && nomi.length ? `Offri ${ad(nomi[0])}` : 'Usa'}</button>`
       : `<button class="b pieno" data-az="clash">${sk.annulla ? 'Annulla l’attacco' : 'Fai il clash'}</button>`}</div>`;
 }
 function menuMosse(u, modo) {
   const l = M.skillDi(u), si = l.filter(k => modo === 'attacco' ? !k.annulla : k.dadi || (k.annulla && !k.chiunque));
-  const ex = modo === 'attacco' ? extraRiga(u) : '', R = S.regole, fermo = R.muoviGratis && u.mosso ? 'Ti sei già mosso' : !M.passi(u).length ? 'Non hai caselle libere accanto' : '';
-  const muovi = modo === 'attacco' && R.mappa ? `<button class="mossa lib" data-az="apriMuovi" ${fermo ? 'aria-disabled="true"' : ''}><span class="m1"><b>Muoviti</b></span><span class="m2"><span class="dd">${segno('passo')}${quanteC(R.passo)}</span></span><span class="m3">${R.muoviGratis ? 'Non usa l’azione, una volta a turno' : 'Usa l’azione del turno'}. Scegli la casella sulla mappa</span>${fermo ? `<span class="m4">${fermo}</span>` : ''}</button>` : '';
+  const ex = modo === 'attacco' ? extraRiga(u) : '', R = S.regole, resta = M.movimenti(u), fermo = !u.mov ? 'Non si può muovere' : !resta ? 'Ti sei già mosso' : !M.passi(u).length ? 'Non hai caselle libere accanto' : '';
+  const muovi = modo === 'attacco' && R.mappa ? `<button class="mossa lib" data-az="apriMuovi" ${fermo ? 'aria-disabled="true"' : ''}><span class="m1"><b>Muoviti</b></span><span class="m2"><span class="dd">${segno('passo')}${quanteC(R.passo)}</span></span><span class="m3">Non è un’azione: ${resta > 1 ? `lo puoi fare ${resta} volte` : 'una volta a turno'}, prima o dopo l’attacco</span>${fermo ? `<span class="m4">${fermo}</span>` : ''}</button>` : '';
   return `<div class="mosse">${si.map(k => mossaRiga(u, k, modo)).join('')}${modo === 'attacco' ? `${muovi}<button class="mossa lib" data-az="mossa" data-id="_libera"><span class="m1"><b>Azione libera</b></span><span class="m3">Analizzi, usi l’ambiente, parli: racconti cosa fai e tiri 1d20</span></button>` : ''}</div>${ex}`;
 }
-const extraRiga = u => { const l = M.extraDi(u); return l.length ? `<p class="etichetta">Senza usare l’azione</p><div class="mosse">${l.map(x => `<button class="mossa spe" data-az="extra" data-u="${u.id}" data-id="${x.id}" data-b="${x.bers || ''}" ${x.no ? 'aria-disabled="true"' : ''}><span class="m1"><b>${esc(x.nome)}</b>${costo(x.costo)}</span>${x.x ? `<span class="m3">${conIcone(x.x)}</span>` : ''}${x.bers && S.regole.mappa ? `<span class="m5"><span>${segno('lontano')}Fino a ${quanteC(LONTANO)}</span></span>` : ''}${x.no ? `<span class="m4">${esc(x.no)}</span>` : ''}</button>`).join('')}</div>` : ''; };
+const extraRiga = u => { const l = M.extraDi(u), z = zafCarta(u); return l.length || z ? `<p class="etichetta">Senza usare l’azione</p><div class="mosse">${z}${l.map(x => `<button class="mossa spe" data-az="extra" data-u="${u.id}" data-id="${x.id}" data-b="${x.bers || ''}" ${x.no ? 'aria-disabled="true"' : ''}><span class="m1"><b>${esc(x.nome)}</b>${costo(x.costo)}</span>${x.x ? `<span class="m3">${conIcone(x.x)}</span>` : ''}${x.bers && S.regole.mappa ? `<span class="m5"><span>${segno('lontano')}Fino a ${quanteC(LONTANO)}</span></span>` : ''}${x.no ? `<span class="m4">${esc(x.no)}</span>` : ''}</button>`).join('')}</div>` : ''; };
 const speedTesto = u => { const l = u.vel.length ? u.vel : u.velT; return `Speed ${elenco(l.map(String))}${u.azMax > 1 ? `, ${M.azioni(u)} ${M.azioni(u) === 1 ? 'azione' : 'azioni'} da usare` : ''}`; };
 const intesta = (u, t, k = '') => `<header class="tocca ${k}">${volto(u)}<div><h2>${t}</h2><p>${pvTesto(u) ? pvTesto(u) + (nascosta(u) ? '' : ' PV') : ''}${u.stMax != null ? `, ${u.st} stamina` : ''}${S.fase === 'gioco' ? `, ${speedTesto(u)}` : ''}</p>${chips(u)}</div></header>`;
 
@@ -1946,8 +2134,9 @@ function azione() {
     const dist1 = T => { const q = M.distanza(A, T); return q > 1 ? ` da ${quanteC(q)}` : ''; };
     const cosa = `<p class="colpo">${dadiRiga(sk)}${att.x ? ` <q>${esc(att.x)}</q>` : ''}</p>${(sk.x || []).length || opz.length ? `<div>${[...(sk.x || []), ...opz].map(x => `<p class="m3">${conIcone(x)}</p>`).join('')}</div>` : ''}`;
     const onda = onde.map(([u, k]) => `<button class="b" data-az="onda" data-u="${u.id}" data-id="${k.id}">${esc(k.nome)}: annulla questo attacco</button>`).join('');
+    const dalet = T && T.sch === 'alexei' && !M.motivoP(T, M.proiettile('dalet'), 1) ? `<button class="b dalet" data-az="dalet" data-u="${T.id}">${segno('orologio')}Dalet: schiva tutto</button>` : '';
     if (T) return `${intesta(T, `${esc(A.nome)} ${T.chi === cid ? 'ti attacca' : `attacca ${esc(T.nome)}`} con ${esc(sk.nome)}${dist1(T)}`, 'sotto-tiro')}${cosa}
-      ${Mia.skill ? dettaglio(T, 'risposta') : `<div class="fila sinistra"><button class="b male" data-az="subisci" data-u="${T.id}">Subisci l’attacco</button>${onda}</div><p class="etichetta">Oppure fai un clash, usando la tua azione</p>${menuMosse(T, 'risposta')}`}`;
+      ${Mia.skill ? dettaglio(T, 'risposta') : `<div class="fila sinistra"><button class="b male" data-az="subisci" data-u="${T.id}">${T.copia ? 'La copia prende l’attacco' : 'Subisci l’attacco'}</button>${dalet}${onda}</div><p class="etichetta">Oppure fai un clash, usando la tua azione</p>${menuMosse(T, 'risposta')}`}`;
     return `${intesta(A, `${esc(A.nome)} attacca ${esc(elenco(att.bers.map(b => S.unita[b.id].nome)))} con ${esc(sk.nome)}`, 'altri')}${cosa}<p class="aspetta">Si aspetta la risposta di ${esc(elenco(attesi.map(u => u.nome + (chiE(u) ? ` (${chiE(u)})` : ''))))}.</p>
       <div class="fila sinistra">${onda}${mio(A) ? '<button class="t" data-az="ritira">Ritira l’attacco</button>' : ''}${attesi.filter(alSuoPosto).map(u => `<button class="t" data-az="perAltri" data-u="${u.id}">Rispondo io per ${esc(u.nome)}</button>`).join('')}</div>`;
   }
@@ -1968,7 +2157,7 @@ function azione() {
   }
   const fine = M.vincitore(), id = M.attuale(), miei0 = Object.values(S.unita).filter(u => u.chi === cid);
   /* una pedina nascosta deve ancora muoversi: chi gioca vede solo che tocca al master */
-  if (S.coperto || (fine && S.aperto)) { azzeraSe('c' + S.turno + S.ri); return `<header class="tocca altri"><div><h2>${S.coperto ? 'Tocca al master' : 'Nessun avversario in vista'}</h2><p>Turno ${S.turno}</p></div></header><p class="aspetta">${S.coperto ? 'Il master sta muovendo qualcosa che non vedete.' : 'Ma lo scontro non è finito.'}</p>${miei0.map(extraRiga).join('')}`; }
+  if (S.coperto || (fine && S.aperto)) { azzeraSe('c' + S.turno + S.ri); return `<header class="tocca altri"><div><h2>${S.coperto ? 'Tocca al master' : 'Nessun avversario in vista'}</h2><p>Turno ${S.turno}</p></div></header><p class="aspetta">${S.coperto ? 'Il master sta muovendo qualcosa che non vedete.' : 'Ma lo scontro non è finito.'}</p>${gliExtra(miei0)}`; }
   if (fine) {
     azzeraSe('f' + S.turno); const tra = pvp(), w = Object.values(S.unita).filter(u => M.inCampo(u) && M.parte(u) === fine), io = w.some(u => u.chi === cid), gioco = !!miaParte();
     const t = !w.length || fine === 'nessuno' ? 'Tutti a terra: pari' : !tra ? (fine === 'voi' ? 'Avete vinto' : 'Siete tutti a terra') : io ? (w.length > 1 ? 'La tua squadra ha vinto' : 'Hai vinto') : `${w.length > 1 ? 'Vincono' : 'Vince'} ${esc(elenco(w.map(u => u.nome)))}`;
@@ -1979,13 +2168,21 @@ function azione() {
   }
   if (!id) {
     azzeraSe('n' + S.turno); const miei = Object.values(S.unita).filter(u => u.chi === cid);
-    return `<header class="tocca altri"><div><h2>Turno ${S.turno} finito</h2><p>Hanno agito tutti.</p></div></header>${M.daMaster(cid) ? '<button class="b giallo" data-az="nuovoTurno">Nuovo turno: tira la Speed</button>' : '<p class="aspetta">Il turno nuovo lo apre il master.</p>'}${Mia.skill.startsWith('+') && miei[0] ? dettaglio(miei[0], 'attacco') : miei.map(extraRiga).join('')}`;
+    return `<header class="tocca altri"><div><h2>Turno ${S.turno} finito</h2><p>Hanno agito tutti.</p></div></header>${M.daMaster(cid) ? '<button class="b giallo" data-az="nuovoTurno">Nuovo turno: tira la Speed</button>' : '<p class="aspetta">Il turno nuovo lo apre il master.</p>'}${gliExtra(miei)}`;
   }
   const u = S.unita[id], sua = [...S.registro].reverse().find(e => (e.k === 'att' || e.k === 'mossa') && e.da === u.nome); azzeraSe(`t${S.turno}${id}${sua ? sua.i : 0}`);
+  /* l'azione è già andata: ci si può ancora muovere, o sparare un proiettile */
+  if (M.soloMosse(u)) {
+    const passi = S.regole.mappa && M.movimenti(u) ? M.passi(u).length : 0, io = u.chi === cid;
+    if (!(mio(u) || Mia.altri === id)) return `${intesta(u, `${esc(u.nome)} può ancora ${passi ? 'muoversi' : 'sparare'}`, 'altri')}<p class="aspetta">Ha già usato l’azione.</p>${alSuoPosto(u) ? `<div class="fila sinistra"><button class="b" data-az="fineTurno" data-u="${u.id}">Chiudi il suo turno</button><button class="t" data-az="perAltri" data-u="${u.id}">Gioco io al suo posto</button></div>` : ''}${gliExtra(Object.values(S.unita).filter(x => x.chi === cid))}`;
+    return `${intesta(u, io ? (passi ? 'Puoi ancora muoverti' : 'Puoi ancora sparare') : `${esc(u.nome)} può ancora ${passi ? 'muoversi' : 'sparare'}`)}${Mia.skill ? dettaglio(u, 'attacco') : `<p class="aspetta">L’azione è già usata. ${passi ? `${Mp.aperta ? 'Tocca la casella sulla mappa' : `Ti puoi spostare di ${quanteC(S.regole.passo)}`}, oppure resta dove sei.` : 'Se non spari, il turno è finito.'}</p><div class="fila sinistra">${passi && !Mp.aperta ? '<button class="b giallo" data-az="apriMuovi">Scegli la casella</button>' : ''}<button class="b${passi && !Mp.aperta ? '' : ' giallo'}" data-az="fineTurno" data-u="${u.id}">Fine turno</button></div>${extraRiga(u)}`}`;
+  }
   if (mio(u) || Mia.altri === id) return `${intesta(u, u.chi === cid ? 'Tocca a te' : `Tocca ${ad(u.nome)}`)}${Mia.skill ? dettaglio(u, 'attacco') : `${menuMosse(u, 'attacco')}<button class="t" data-az="passa">Passa: tieni l’azione per un clash</button>`}`;
   const miei = Object.values(S.unita).filter(x => x.chi === cid);
-  return `${intesta(u, `Tocca ${ad(u.nome)}`, 'altri')}<p class="aspetta">${esc(chiE(u) || 'Il master')} sta scegliendo la mossa.</p>${alSuoPosto(u) ? '<button class="t" data-az="perAltri" data-u="' + u.id + '">Gioco io al suo posto</button>' : ''}${Mia.skill.startsWith('+') && miei[0] ? dettaglio(miei[0], 'attacco') : miei.map(extraRiga).join('')}`;
+  return `${intesta(u, `Tocca ${ad(u.nome)}`, 'altri')}<p class="aspetta">${esc(chiE(u) || 'Il master')} sta scegliendo la mossa.</p>${alSuoPosto(u) ? '<button class="t" data-az="perAltri" data-u="' + u.id + '">Gioco io al suo posto</button>' : ''}${gliExtra(miei)}`;
 }
+/* quello che si può fare anche quando non tocca a me */
+const gliExtra = miei => Mia.skill.startsWith('+') || Mia.skill === '_zaf' ? (x => x ? dettaglio(x, 'attacco') : '')(miei.find(x => x.id === Mia.exU) || miei[0]) : miei.map(extraRiga).join('');
 const premi = () => '<div class="fila sinistra"><button class="b pieno" data-az="premio" data-v="ancora">Tira ancora 1d12 (+2 Insanity)</button><button class="b" data-az="premio" data-v="nemici">4 Insanity e 1 Defense Power Down a ogni nemico</button></div>';
 
 /* ── campo ── */
@@ -1995,7 +2192,7 @@ function velDi(u) {
 }
 function ordine() {
   const ora = M.attuale(), at = S.attacco && S.attacco.bers.map(b => b.id) || [];
-  return S.ordine.map(id => S.unita[id]).filter(Boolean).map(u => `<li><button data-az="unita" data-id="${u.id}" class="${tinta(u)}${u.id === ora && !S.coperto ? ' ora' : ''}${at.includes(u.id) ? ' mira' : ''}${!M.vivo(u) ? ' giu' : S.fase === 'gioco' && (!M.libero(u)) ? ' fatto' : ''}" aria-label="${esc(u.nome)}">${velDi(u) || '<span class="vel"></span>'}${volto(u)}<span class="mini">${M.vivo(u) ? statusDi(u).filter(x => !x[3]).slice(0, 4).map(x => icona(x[4])).join('') : ''}</span>${nascosta(u) ? '' : barra(u)}</button></li>`).join('') + (S.coperto ? '<li><button class="ignoto ora" aria-label="Tocca al master" data-az="mappa"><span class="vel"></span><span class="volto"><i>?</i></span><span class="mini"></span></button></li>' : '');
+  return S.ordine.map(id => S.unita[id]).filter(Boolean).map(u => `<li><button data-az="unita" data-id="${u.id}" class="${tinta(u)}${u.id === ora && !S.coperto ? ' ora' : ''}${at.includes(u.id) ? ' mira' : ''}${!M.vivo(u) ? ' giu' : S.fase === 'gioco' && !M.libero(u) && u.id !== ora ? ' fatto' : ''}" aria-label="${esc(u.nome)}">${velDi(u) || '<span class="vel"></span>'}${volto(u)}<span class="mini">${M.vivo(u) ? statusDi(u).filter(x => !x[3]).slice(0, 4).map(x => icona(x[4])).join('') : ''}</span>${nascosta(u) ? '' : barra(u)}</button></li>`).join('') + (S.coperto ? '<li><button class="ignoto ora" aria-label="Tocca al master" data-az="mappa"><span class="vel"></span><span class="volto"><i>?</i></span><span class="mini"></span></button></li>' : '');
 }
 function schiera(q) {
   const tra = pvp(), p = tra ? miaParte() : '', l = S.ordine.map(id => S.unita[id]).filter(Boolean).filter(u => !tra ? u.lato === q : p ? (M.parte(u) === p) === (q === 'voi') : q === 'voi');
@@ -2023,18 +2220,19 @@ function tutto() {
   emoteRiga();
   if (S.registro.length) registro = registro.filter(e => e.i < S.registro[0].i).concat(S.registro); else registro = [];
   const pezzo = (id, f) => { try { disegna($(id), f()); } catch (e) { console.error(e); } };
-  pezzo('#testata', testata); pezzo('#ordine', ordine); pezzo('#azione', azione); pezzo('#nemici', () => schiera('nemici')); pezzo('#voi', () => schiera('voi')); try { mappa(); } catch (e) { console.error(e); } Scena.guarda();
+  pezzo('#testata', testata); pezzo('#ordine', ordine); pezzo('#azione', azione); pezzo('#nemici', () => schiera('nemici')); pezzo('#voi', () => schiera('voi')); try { mappa(); } catch (e) { console.error(e); } try { richieste(); rispostaMaster(); } catch (e) { console.error(e); } Scena.guarda();
   const u = registro[registro.length - 1], g = [...registro].reverse().find(e => e.k === 'att' || e.k === 'mossa' || e.k === 'turno'), segno = g ? JSON.stringify(g) : '';
   if (segno !== ultimoVisto) { const el = $('#esito'); el.classList.remove('nuovo'); disegna(el, g && g.k !== 'turno' ? `<h2>${u === g || g.k !== 'att' ? 'Ultima mossa' : 'Ultimo attacco'}</h2>${voce(g, true)}` : ''); if (ultimoVisto) { void el.offsetWidth; el.classList.add('nuovo'); } ultimoVisto = segno || '-'; }
   disegna($('#registro'), registro.length ? `<h2>Cosa è successo</h2><ol>${[...registro].reverse().filter(e => e !== g || g.k === 'turno').map(e => `<li class="r-${e.k}">${voce(e)}</li>`).join('')}</ol>` : '');
   /* avviso quando tocca a me */
   const at = S.attacco && S.attacco.bers.some(b => !b.r && S.unita[b.id].chi === cid), t = S.unita[M.attuale()], tocca = !S.attacco && !S.scelta && t && t.chi === cid;
-  document.title = at ? 'Ti attaccano! Arena' : tocca ? 'Tocca a te! Arena' : S.fase === 'prima' ? 'Arena' : `Turno ${S.turno}, Arena`;
+  const chiede = sonoMaster() && S.richieste.length;
+  document.title = chiede ? 'Una richiesta per te! Arena' : at ? 'Ti attaccano! Arena' : tocca ? 'Tocca a te! Arena' : S.fase === 'prima' ? 'Arena' : `Turno ${S.turno}, Arena`;
   if (ultimaStanza !== S.codice) { ultimaStanza = S.codice; Scena.daCapo(); Scena.guarda(); }
-  const sc = S.scelta && S.unita[S.scelta.chi] && S.unita[S.scelta.chi].chi === cid, f = at ? 'a' : sc ? 's' : tocca ? 't' : ''; if (f && f !== avevoDaFare) {
+  const sc = S.scelta && S.unita[S.scelta.chi] && S.unita[S.scelta.chi].chi === cid, f = chiede ? 'r' + S.richieste[0].id : at ? 'a' : sc ? 's' : tocca ? (M.soloMosse(t) ? 'm' : 't') : ''; if (f && f !== avevoDaFare) {
     /* il tempo si è fermato: le pedine si spostano sulla mappa, quindi si apre da sola */
     if (f === 's' && S.scelta.tipo === 'sposta' && S.regole.mappa && !Mp.aperta) { Mp.aperta = true; try { mappa(); } catch (e) { console.error(e); } }
-    if (navigator.vibrate) try { navigator.vibrate(90); } catch (e) {} if (scrollY > 60) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } avevoDaFare = f;
+    if (navigator.vibrate) try { navigator.vibrate(90); } catch (e) {} if (scrollY > 60 && !chiede) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } avevoDaFare = f;
   const ora = $('#ordine .ora'); if (ora && ora !== tutto.ora) { tutto.ora = ora; const o = $('#ordine'), x = ora.parentNode.offsetLeft - o.clientWidth / 2 + 30; o.scrollLeft = x; }
   if ($('#foglio').open && Foglio.vivo) Foglio.vivo();
 }
@@ -2061,7 +2259,7 @@ const link = () => location.origin + location.pathname + location.search + '#' +
 function foglioStanza() {
   const h = () => `${capo(`Stanza ${esc(S.codice)}`)}<p>Manda questo link agli altri: si apre e si entra col proprio nome.</p><p class="link">${esc(link())}</p><div class="fila sinistra"><button class="b pieno" data-az="invita">${navigator.share ? 'Manda il link' : 'Copia il link'}</button></div>
     <h3>Chi c’è</h3><ul class="gente">${Object.entries(S.persone).map(([k, p]) => `<li class="${p.on ? '' : 'via'}"><b>${esc(p.nome)}</b> ${esc([p.master ? 'master' : '', ...Object.values(S.unita).filter(u => u.chi === k).map(u => u.nome), k === S.host ? 'tiene la stanza' : '', p.on ? '' : 'assente'].filter(Boolean).join(', '))}</li>`).join('')}</ul>
-    ${M.daMaster(cid) ? `<h3>Regole della stanza</h3><div class="spunte">${[['finaleClash', 'I danni finali di Rhea valgono solo se vince almeno un clash'], ['poiseZero', 'Il Poise torna a 0 dopo il colpo doppio'], ['vitaNascosta', 'I giocatori non vedono la vita dei nemici'], ['mappa', 'Si usa la mappa: contano distanze e portata'], ...(S.regole.mappa ? [['muoviGratis', 'Muoversi non usa l’azione, una volta a turno']] : [])].map(([k, x]) => `<button class="spunta" role="checkbox" aria-checked="${!!S.regole[k]}" data-az="regola" data-id="${k}"><i></i><span>${x}</span></button>`).join('')}</div>${S.regole.mappa ? `<div class="passo"><span>Caselle a ogni movimento</span><button class="b" data-az="passoR" data-s="-1" aria-label="Una in meno">−</button><b>${S.regole.passo}</b><button class="b" data-az="passoR" data-s="1" aria-label="Una in più">+</button></div>` : ''}` : ''}
+    ${M.daMaster(cid) ? `<h3>Regole della stanza</h3><div class="spunte">${[['finaleClash', 'I danni finali di Rhea valgono solo se vince almeno un clash'], ['poiseZero', 'Il Poise torna a 0 dopo il colpo doppio'], ['vitaNascosta', 'I giocatori non vedono la vita dei nemici'], ['mappa', 'Si usa la mappa: contano distanze e portata']].map(([k, x]) => `<button class="spunta" role="checkbox" aria-checked="${!!S.regole[k]}" data-az="regola" data-id="${k}"><i></i><span>${x}</span></button>`).join('')}</div>${S.regole.mappa ? `<div class="passo"><span>Caselle a ogni movimento</span><button class="b" data-az="passoR" data-s="-1" aria-label="Una in meno">−</button><b>${S.regole.passo}</b><button class="b" data-az="passoR" data-s="1" aria-label="Una in più">+</button></div>` : ''}${Object.values(S.unita).some(u => u.sch === 'alexei') ? `<div class="passo"><span>Proiettili di Zafkiel a ogni turno</span><button class="b" data-az="passoP" data-s="-1" aria-label="Uno in meno">−</button><b>${S.regole.proiettili}</b><button class="b" data-az="passoP" data-s="1" aria-label="Uno in più">+</button></div>` : ''}` : ''}
     <h3>Animazioni</h3><div class="attr">${[['piena', 'Complete'], ['veloce', 'Veloci'], ['spente', 'Spente']].map(([k, n]) => `<button class="b" data-az="animazioni" data-k="${k}" aria-pressed="${Scena.modo() === k}">${n}</button>`).join('')}</div><p class="note">Vale solo per questo dispositivo. Un tocco salta la scena in corso.</p>
     <div class="fila sinistra"><button class="b" data-az="ruoli">Cambia personaggio o ruolo</button><button class="b" data-az="stati">Status nuovi</button>${M.daMaster(cid) && S.fase !== 'prima' ? `<button class="b" data-az="ricomincia" ${pvp() ? '' : 'data-via="1"'}>Chiudi lo scontro e prepara il prossimo</button>` : ''}<button class="t" data-az="esci">Esci dalla stanza</button></div>
     <p class="note">${Stanza.tengo() ? 'I conti li tiene questa pagina: lasciala aperta.' : ''} Collegato a ${Rete.attive()} server su ${Rete.quante()}.</p>`;
@@ -2070,14 +2268,15 @@ function foglioStanza() {
 function foglioUnita(id) {
   const h = () => {
     const u = S.unita[id]; if (!u) return `${capo('Non c’è più')}`;
-    const c = u.sch ? SCHEDE[u.sch] : null, posso = M.comanda(cid, u), l = Stato.tutti().filter(k => M.haStatus(u, k)), campi = [u.sch === 'alexei' && ['canto', 'Righe del canto', 6], u.sch === 'rhea' && ['sign', 'The Sign', 2], u.sch === 'femme' && ['inebriata', 'Inebriation', 1], u.sch === 'nice' && ['follia', 'Madness', 3], u.sch === 'nice' && ['friend', 'F.R.I.E.N.D.', 20], (u.lato === 'nemici' || pvp()) && u.sch !== 'rhea' && ['enchain', 'Enchain', 1], u.sch && ['cyber', 'Ha cyberware', 1]].filter(Boolean);
-    return `${capo(esc(c ? c.nome : u.nome))}<div class="tocca altri">${volto(u, 'grande')}<div><p>${c ? esc(c.titolo) : u.umano ? 'Umano' : 'Non umano'}${u.cyber ? ', con cyberware' : ''}</p><p>${[pvTesto(u) && !nascosta(u) ? pvTesto(u) + ' PV' : pvTesto(u), u.stMax != null ? `${u.st}/${u.stMax} stamina` : '', `Speed ${u.sp[0]}-${u.sp[1]}`, u.azMax > 1 ? `${u.azMax} azioni a turno` : '', u.p && S.regole.mappa ? `in ${M.cella(u.p)}` : ''].filter(Boolean).join(', ')}</p>${chips(u)}</div></div>
+    const c = u.sch ? SCHEDE[u.sch] : null, posso = M.comanda(cid, u), l = Stato.tutti().filter(k => M.haStatus(u, k)), campi = [u.sch === 'alexei' && ['canto', 'Righe del canto', 6], u.sch === 'alexei' && ['copia', 'Copia di Het', 1], u.sch === 'rhea' && ['sign', 'The Sign', 2], u.sch === 'femme' && ['inebriata', 'Inebriation', 1], u.sch === 'nice' && ['follia', 'Madness', 3], u.sch === 'nice' && ['friend', 'F.R.I.E.N.D.', 20], (u.lato === 'nemici' || pvp()) && u.sch !== 'rhea' && ['enchain', 'Enchain', 1], u.sch && ['cyber', 'Ha cyberware', 1]].filter(Boolean);
+    return `${capo(esc(c ? c.nome : u.nome))}<div class="tocca altri">${volto(u, 'grande')}<div><p>${c ? esc(c.titolo) : u.umano ? 'Umano' : 'Non umano'}${u.cyber ? ', con cyberware' : ''}</p><p>${[pvTesto(u) && !nascosta(u) ? pvTesto(u) + ' PV' : pvTesto(u), u.stMax != null ? `${u.st}/${u.stMax} stamina` : '', `Speed ${u.sp[0]}-${u.sp[1]}`, u.azMax > 1 ? `${u.azMax} azioni a turno` : '', u.mov !== 1 && S.regole.mappa ? (u.mov ? `${u.mov} movimenti a turno` : 'non si può muovere') : '', u.p && S.regole.mappa ? `in ${M.cella(u.p)}` : ''].filter(Boolean).join(', ')}</p>${chips(u)}</div></div>
       ${posso ? `<h3>Correggi</h3><div class="corr"><label>Quanto<input id="quanto" type="number" inputmode="numeric" min="1" value="5"></label><button class="b" data-az="corr" data-u="${id}" data-c="pv" data-s="-1">Togli PV</button><button class="b" data-az="corr" data-u="${id}" data-c="pv" data-s="1">Dai PV</button>${u.stMax != null ? `<button class="b" data-az="corr" data-u="${id}" data-c="st" data-s="-1">Togli stamina</button><button class="b" data-az="corr" data-u="${id}" data-c="st" data-s="1">Dai stamina</button>` : ''}</div>
         <div class="corr"><label>Status<select id="quale">${Stato.tutti().map(k => `<option value="${k}">${esc(Stato(k).n)}</option>`).join('')}</select></label><label>Count<input id="count" type="number" inputmode="numeric" min="1" value="1"></label><button class="b" data-az="corrSt" data-u="${id}">Aggiungi</button></div>
         ${l.length ? `<div class="fila sinistra">${l.map(k => `<button class="t" data-az="viaSt" data-u="${id}" data-k="${k}">Togli ${esc(M.nomeSt(k))}</button>`).join('')}</div>` : ''}
         ${campi.map(([k, n, max]) => `<div class="passo"><span>${n}</span><button class="b" data-az="campoU" data-u="${id}" data-k="${k}" data-s="-1" aria-label="${n}, meno">−</button><b>${+(u[k] || 0)}</b><button class="b" data-az="campoU" data-u="${id}" data-k="${k}" data-s="1" aria-label="${n}, più">+</button></div>`).join('')}
         <div class="fila sinistra">${S.fase === 'gioco' ? `<button class="b" data-az="corr" data-u="${id}" data-c="azione" data-s="1">Dai un’altra azione</button>` : ''}<button class="b" data-az="modifica" data-id="${id}">Cambia statistiche e attacchi</button>${sonoMaster() ? `<button class="b" data-az="invisibile" data-id="${id}">${u.inv ? 'Falla vedere ai giocatori' : 'Rendila invisibile'}</button>` : ''}<button class="t pericolo" data-az="togliU" data-id="${id}">Togli dal campo</button></div>` : ''}
       ${nascosta(u) ? '' : u.segreto && u.chi !== cid && u.di !== cid && !(S.persone[cid] || {}).master ? '<p class="note">È un personaggio segreto: le sue skill si scoprono quando le usa.</p>' : `<h3>Skill</h3><div class="mosse">${M.skillDi(u).filter(k => k.id !== 'libero').map(k => `<div class="mossa ${tipoMossa(k)}"><span class="m1"><b>${esc(k.nome)}</b>${costo(k.costo)}</span>${k.dadi ? `<span class="m2">${dadiRiga(k)}</span>` : ''}${[k.annulla ? 'Solo quando ti attaccano' : '', ...(k.x || [])].filter(Boolean).map(x => `<span class="m3">${conIcone(x)}</span>`).join('')}${portataTesto(u, k) ? `<span class="m5">${portataTesto(u, k)}</span>` : ''}</div>`).join('')}</div>`}
+      ${u.sch === 'alexei' ? zafFoglio(u) : ''}
       ${c || (u.pas && u.pas.length && !(u.segreto && u.chi !== cid && u.di !== cid && !sonoMaster()) && !nascosta(u)) ? `<h3>Passive</h3><ul class="lista">${(c ? c.passive : u.pas).map(([n, x]) => `<li><b>${esc(n)}</b> ${conIcone(x)}</li>`).join('')}</ul>` : ''}`;
   };
   Foglio.apri(h(), () => { const f = document.activeElement; if (f && ['quanto', 'quale', 'count'].includes(f.id)) return; const v = ['quanto', 'quale', 'count'].map(k => [k, ($('#' + k) || {}).value]); if (disegna($('#foglio'), h())) for (const [k, x] of v) if (x != null && $('#' + k)) $('#' + k).value = x; });
@@ -2087,7 +2286,8 @@ function foglioGuida() {
     <li>A ogni turno si tira la Speed: agisce per primo chi fa di più. Chi ha più azioni tira una volta per ognuna, e le gioca nei momenti in cui escono.</li>
     <li>Quando tocca a te usi una skill, un attacco libero (1d20) o un’azione libera. Le skill costano stamina: ne hai 20 per tutto lo scontro.</li>
     <li>Chi viene attaccato subisce, oppure fa un clash. Il clash consuma un’azione, la più lenta che resta: chi le ha finite può solo subire.</li>
-    <li>Sulla mappa ci si muove di ${quanteC(S ? S.regole.passo : 1)}, anche in diagonale${S && S.regole.muoviGratis ? '' : ', e muoversi usa l’azione'}. Si passa sugli alleati e ci si può fermare insieme a loro. Il master sposta chi vuole.</li>
+    <li>Una volta a turno ti muovi di ${quanteC(S ? S.regole.passo : 1)}, anche in diagonale, prima o dopo l’attacco: non è un’azione. Chi ha più movimenti lo dice la sua scheda. Si passa sugli alleati e ci si può fermare insieme a loro. Il master sposta chi vuole.</li>
+    <li>Un muro ferma i colpi da lontano, ma non le esplosioni e le mosse che arrivano ovunque. Si può attaccare: dopo tre attacchi crolla, e contano anche quelli ad area.</li>
     <li>Un attacco da vicino arriva alle caselle accanto. Se chi risponde è troppo lontano per colpire, il suo clash annulla i dadi e basta.</li>
     <li>Un attacco ad area prende tutti quelli che ci stanno dentro, alleati compresi, e scopre le pedine nascoste.</li>
     <li>Nel clash i dadi si confrontano uno alla volta. Chi fa di più colpisce con tutto il valore, in parità spariscono entrambi, i dadi rimasti senza avversario colpiscono.</li>
@@ -2124,7 +2324,7 @@ const AZIONI = {
   rivincita() { via({ t: 'ricomincia', subito: true }); }, modo(b) { via({ t: 'modo', v: b.dataset.k }); },
   continua() { Stanza.continua(); },
   mossa(b) {
-    Mia.skill = b.dataset.id; Mia.opz = {}; Mia.scelta = ''; Mia.bers = []; Mia.casella = null; Mp.ped = ''; Mp.casa = null;
+    Mia.skill = b.dataset.id; Mia.opz = {}; Mia.scelta = ''; Mia.bers = []; Mia.casella = null; Mia.muro = null; Mia.muri = false; Mp.ped = ''; Mp.casa = null;
     const u = corrente(), sk = u && M.skillDi(u).find(k => k.id === Mia.skill);
     if (sk && !S.attacco && (sk.dadi || sk.bersaglio)) {
       const G = M.gittata(u, sk, {}), l = nemiciDi(u).filter(x => M.arriva(u, x, G.r)), secca = !sk.speciale && (!sk.dadi || M.soloDifesa(sk));
@@ -2133,16 +2333,18 @@ const AZIONI = {
     tutto(); $('#azione').scrollIntoView({ block: 'nearest' });
   },
   apriMuovi() { Mia.skill = ''; Mp.casa = null; Mp.ped = ''; Mp.aperta = true; tutto(); $('#mappa').scrollTop = 0; }, perMe() { Mia.bers = []; tutto(); },
-  indietro() { Mia.skill = ''; Mia.bers = []; Mia.casella = null; if (S.fase === 'prima') Mia.altri = ''; tutto(); },
+  indietro() { if (Mia.skill === '_zaf') Mia.x = ''; Mia.skill = ''; Mia.pro = ''; Mia.bers = []; Mia.casella = null; Mia.muro = null; if (S.fase === 'prima') Mia.altri = ''; tutto(); },
   opz(b) { Mia.opz[b.dataset.id] = !Mia.opz[b.dataset.id]; tutto(); },
   bers(b) {
     const id = b.dataset.id, u = S.fase === 'gioco' ? corrente() : null, sk = u && M.skillDi(u).find(k => k.id === Mia.skill);
-    Mia.casella = null;
+    Mia.casella = null; Mia.muro = null;
     if (sk && piuDiUno(sk, M.gittata(u, sk, Mia.opz))) Mia.bers = Mia.bers.includes(id) ? Mia.bers.filter(x => x !== id) : [...Mia.bers, id]; else Mia.bers = [id]; tutto();
   },
   amici() { Mia.amici = !Mia.amici; tutto(); },
   scommetti(b) { Mia.scelta = b.dataset.k; tutto(); },
-  attacca() { const u = corrente(); if (!u) return; via({ t: 'attacca', chi: u.id, skill: Mia.skill, bers: Mia.bers, opz: Mia.opz, x: Mia.x, scelta: Mia.scelta, ...(Mia.casella ? { casella: Mia.casella } : {}) }); },
+  attacca() { const u = corrente(); if (!u) return; Mp.casa = null; via({ t: 'attacca', chi: u.id, skill: Mia.skill, bers: Mia.bers, opz: Mia.opz, x: Mia.x, scelta: Mia.scelta, ...(Mia.casella ? { casella: Mia.casella } : {}), ...(Mia.muro ? { muro: Mia.muro } : {}) }); },
+  muri() { Mia.muri = true; tutto(); }, muro(b) { Mia.muro = [+b.dataset.x, +b.dataset.y]; Mia.bers = []; Mia.casella = null; tutto(); },
+  fineTurno(b) { via({ t: 'fine', chi: b.dataset.u }); }, dalet(b) { via({ t: 'rispondi', chi: b.dataset.u, modo: 'dalet' }); },
   libera() { const u = corrente(); if (u) via({ t: 'libera', chi: u.id, x: Mia.x }); },
   passa() { const u = corrente(); if (u) via({ t: 'passa', chi: u.id }); },
   subisci(b) { via({ t: 'rispondi', chi: b.dataset.u, modo: 'subisce' }); },
@@ -2161,7 +2363,7 @@ const AZIONI = {
   corrSt(b) { via({ t: 'correggi', id: b.dataset.u, cosa: 'status', k: $('#quale').value, n: Math.max(1, parseInt($('#count').value, 10) || 1) }); },
   viaSt(b) { via({ t: 'correggi', id: b.dataset.u, cosa: 'status', k: b.dataset.k, n: 0 }); },
   campoU(b) { via({ t: 'correggi', id: b.dataset.u, cosa: 'campo', k: b.dataset.k, n: +b.dataset.s }); },
-  passoR(b) { via({ t: 'regola', k: 'passo', v: S.regole.passo + +b.dataset.s }); }, animazioni(b) { Stanza.mem.scrivi('arena:anim', b.dataset.k); if (Foglio.vivo) Foglio.vivo(); },
+  passoR(b) { via({ t: 'regola', k: 'passo', v: S.regole.passo + +b.dataset.s }); }, passoP(b) { via({ t: 'regola', k: 'proiettili', v: S.regole.proiettili + +b.dataset.s }); }, animazioni(b) { Stanza.mem.scrivi('arena:anim', b.dataset.k); if (Foglio.vivo) Foglio.vivo(); },
   togliU(b) { via({ t: 'togli', id: b.dataset.id }); Foglio.chiudi(); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-az]'); if (e.target.id === 'foglio') return Foglio.chiudi(); if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return; AZIONI[b.dataset.az](b); });
@@ -2212,6 +2414,12 @@ const Scena = (() => {
       const PA = uno(A, a, e.sk, pvA), PC = uno(C, b, c.sk || 'Subisce', pvC); $('#scena .sc-corpo').innerHTML = (a === 'sx' ? PA + tavolo + PC : PC + tavolo + PA); $('#scena .sc-corpo').className = 'sc-corpo';
       for (const [q, s] of [['sx', -1], ['dx', 1]]) { anima(el('.sc-fig', q), [{ transform: `translateX(${s * 60}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 * k }); anima(el('.sc-pagina', q), [{ transform: `translateX(${s * 40}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260 * k, delay: 120 * k, fill: 'backwards' }); }
       await dorme(430 * k);
+      /* schivata garantita, o la copia al posto suo: niente dadi */
+      if (c.tutto && !salta) {
+        const esito = $('#scena .sc-esito'), F = el('.sc-fig', b), s = b === 'sx' ? -1 : 1; esito.textContent = c.tutto === 'dalet' ? 'Schivato' : 'Era la copia'; anima(esito, [{ transform: 'scale(1.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 160 });
+        if (F) { const f = F.cloneNode(true); f.className = 'sc-fig sc-ombra'; F.appendChild(f); setTimeout(() => f.remove(), 900 * k); anima(f, c.tutto === 'dalet' ? [{ transform: 'none', opacity: .8 }, { transform: `translateX(${-s * 40}%)`, opacity: 0 }] : [{ transform: 'none', opacity: 1, filter: 'none' }, { transform: `translateX(${-s * 26}%)`, opacity: 1, filter: 'brightness(1.6) saturate(.3)', offset: .45 }, { transform: `translateX(${-s * 30}%) scale(1.15)`, opacity: 0, filter: 'brightness(3) blur(6px)' }], { duration: 820 * k, fill: 'both' }); if (c.tutto === 'dalet') anima(F.querySelector('img, i'), [{ transform: 'none' }, { transform: `translateX(${s * 22}%) skewX(${-s * 7}deg)`, offset: .35 }, { transform: 'none' }], { duration: 620 * k }); }
+        note(c.n, dove); await dorme(1000 * k); continue;
+      }
       for (const r of c.righe) {
         if (salta) return; const esito = $('#scena .sc-esito'); esito.textContent = ''; for (const q of ['sx', 'dx']) el('.sc-note', q).textContent = '';
         const da = dado(r.a, a, A.t), dd = dado(r.d, b, C.t), ms = 620 * k; await Promise.all([da, dd].filter(Boolean).map(x => x.tira(ms))); if (salta) return; for (const x of [da, dd]) if (x) x.mostra(); await dorme(190 * k);
@@ -2231,8 +2439,9 @@ const Scena = (() => {
   async function mossa(e) {
     const k = passo(), A = chi(e.id, e.da, e.l); if (!e.id || (!e.dadi.length && !e.n.length)) return;
     if (e.sor) { const T = chi(e.sor, e.dadi[1][0], ''); return attacco({ id: e.id, da: e.da, l: e.l, sk: 'Attacco a sorpresa', pv: [(S.unita[e.id] || {}).pv || 0, 0], n: [], contro: [{ id: e.sor, a: T.nome, l: (S.unita[e.sor] || {}).lato, sk: 'Reagisce', pv: [(S.unita[e.sor] || {}).pv || 0, (S.unita[e.sor] || {}).pv || 0], n: e.n, righe: [{ a: { t: 'atk', v: e.dadi[0][1], f: [0, e.dadi[0][1], 0], n: 20 }, d: { t: 'evade', v: e.dadi[1][1], f: [0, e.dadi[1][1], 0], n: 20 }, w: e.dadi[1][1] > e.dadi[0][1] ? 'd' : 'a', da: 0, dd: 0, n: [] }] }] }); }
-    const u = S.unita[e.id]; $('#scena .sc-corpo').className = 'sc-corpo sola';
-    $('#scena .sc-corpo').innerHTML = uno(A, 'sx', e.sk, u ? u.pv : 0) + `<div class="sc-dadi tanti">${e.dadi.slice(0, 5).map(() => '<div class="sc-dado"><canvas></canvas><b></b><small></small></div>').join('')}</div>`;
+    const u = S.unita[e.id], ora = PROIETTILI.findIndex(P => P.id === e.zaf) + 1; $('#scena .sc-corpo').className = 'sc-corpo sola' + (ora ? ' zafk' : '');
+    $('#scena .sc-corpo').innerHTML = (ora ? `<svg class="sc-orologio" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="178"/><g class="tacche">${TACCHE}</g>${PROIETTILI.map((P, i) => `<text x="${200 + 150 * Math.sin((i + 1) * Math.PI / 6)}" y="${212 - 150 * Math.cos((i + 1) * Math.PI / 6)}" ${i + 1 === ora ? 'class="ora-t"' : ''}>${P.num}</text>`).join('')}<g transform="rotate(${ora * 30} 200 200)"><path class="lancetta" d="M200 68l9 34-5 98h-8l-5-98z"/></g></svg>` : '') + uno(A, 'sx', e.sk, u ? u.pv : 0) + `<div class="sc-dadi tanti">${e.dadi.slice(0, 5).map(() => '<div class="sc-dado"><canvas></canvas><b></b><small></small></div>').join('')}</div>`;
+    if (ora) { const l = $('#scena .lancetta'); anima(l, [{ transform: `rotate(${-ora * 30 - 360}deg)` }, { transform: 'rotate(0deg)' }], { duration: 760 * k, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
     anima(el('.sc-fig', 'sx'), [{ transform: 'translateX(-50%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280 * k }); anima(el('.sc-pagina', 'sx'), [{ transform: 'translateX(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260 * k, delay: 100 * k, fill: 'backwards' }); await dorme(360 * k);
     const D = [...document.querySelectorAll('#scena .sc-dado')]; await Promise.all(D.map((d, i) => { const [t, v] = e.dadi[i], n = parseInt(String(t).split('d')[1], 10) || 20; return tiraDado(d.querySelector('canvas'), { n, v: Math.min(v, n), col: A.t, ms: (700 + i * 90) * k, da: 1 }).then(() => { d.querySelector('b').textContent = v; d.querySelector('small').textContent = t; anima(d.querySelector('b'), [{ transform: 'scale(2.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 160 }); }); })); if (salta) return;
     const b = el('.sc-note', 'sx'); for (const [n, , x] of e.n.slice(0, 7)) { const s = document.createElement('span'); s.innerHTML = `${n === A.nome ? '' : `<b>${esc(n)}</b> `}${conIcone(x)}`; b.appendChild(s); } await dorme((e.dadi.length ? 1100 : 950) * k);
@@ -2277,24 +2486,27 @@ function contesto() {
   const pausa = S.scelta && S.scelta.tipo === 'sposta' && mio(S.unita[S.scelta.chi]), id = M.attuale(), u = id && S.unita[id], tocca = !S.attacco && !S.scelta && u && (mio(u) || Mia.altri === id);
   const sk = tocca && Mia.skill && Mia.skill[0] !== '_' && Mia.skill[0] !== '+' && M.skillDi(u).find(k => k.id === Mia.skill), secca = sk && !sk.speciale && (!sk.dadi || M.soloDifesa(sk));
   const G = sk && !secca ? M.gittata(u, sk, Mia.opz) : null, senza = muovibili().filter(x => !x.p && S.fase === 'prima' && (mio(x) || sonoMaster()));
-  return { pausa, u: tocca ? u : null, sk, secca, G, senza, muove: tocca && !Mia.skill && !(S.regole.muoviGratis && u.mosso) ? M.passi(u) : [] };
+  const zaf = tocca && Mia.skill === '_zaf' && Mia.pro && M.proiettile(Mia.pro), spara = zaf && zaf.su !== 'io' && !M.motivoP(u, zaf) ? zaf : null;
+  return { pausa, u: tocca ? u : null, sk, secca, G, senza, spara, dopo: tocca && M.soloMosse(u), muove: tocca && !Mia.skill && M.movimenti(u) ? M.passi(u) : [] };
 }
 /* le caselle prese dall'attacco che sto preparando */
 function areaOra(c) { if (!c.G || !c.G.raggio || !c.u.p) return null; const t = S.unita[Mia.bers[0]], p = c.G.centro === 'io' ? c.u.p : Mia.casella || (t && t.p); return p ? { p, r: c.G.raggio } : null; }
 function testoMappa(c) {
-  const qui = Mp.casa, ped = S.unita[Mp.ped]; let h = '';
+  const qui = Mp.casa, ped = S.unita[Mp.ped], fine = c.dopo ? `<button class="b${c.muove.length ? '' : ' giallo'}" data-az="fineTurno" data-u="${c.u.id}">Fine turno</button>` : ''; let h = '';
   if (!S.regole.mappa) return '<p>La mappa è spenta: le distanze non contano. Il master la riaccende dalle regole della stanza.</p>';
   if (c.pausa) h = `<p>Il tempo è fermo. ${ped ? `Tocca dove mettere ${punto(esc(ped.nome))}` : 'Tocca una pedina, poi la casella dove metterla.'}</p><button class="b pieno" data-az="premio" data-v="fatto">Il tempo riparte</button>`;
   else if (c.sk && !c.secca) {
     const n = Mia.bers.map(i => (S.unita[i] || {}).nome).filter(Boolean), a = areaOra(c), dentroA = a ? Object.values(S.unita).filter(x => x !== c.u && M.vivo(x) && x.p && M.dist(x.p, a.p) <= a.r && !(M.nascosto(x) && !sonoMaster())) : [];
-    const io = c.G.raggio && c.G.centro === 'io', pronto = io || n.length || (c.G.raggio && Mia.casella);
-    h = `<p><b>${esc(c.sk.nome)}</b>: ${io ? 'colpisce tutti quelli nelle caselle rosse.' : `${c.G.r ? `arrivi a ${c.G.r} ${c.G.r === 1 ? 'casella' : 'caselle'}` : 'arriva ovunque'}. ${c.G.raggio ? 'Tocca chi colpire, oppure una casella vuota.' : 'Tocca chi colpire.'}`}</p>${a ? `<p class="note">${dentroA.length ? `Dentro: ${punto(esc(elenco(dentroA.map(x => x.nome))))}` : 'Nell’area non si vede nessuno.'}</p>` : ''}
-      <button class="b pieno" data-az="attacca" ${pronto && !(c.sk.scelta && !Mia.scelta) ? '' : 'disabled'}>${io ? 'Attacca' : n.length ? `Attacca ${esc(elenco(n))}` : Mia.casella ? `Colpisci ${M.cella(Mia.casella)}` : 'Scegli un bersaglio'}</button>`;
+    const io = c.G.raggio && c.G.centro === 'io', pronto = io || n.length || Mia.muro || (c.G.raggio && Mia.casella);
+    h = `<p><b>${esc(c.sk.nome)}</b>: ${io ? 'colpisce tutti quelli nelle caselle rosse.' : `${c.G.r ? `arrivi a ${c.G.r} ${c.G.r === 1 ? 'casella' : 'caselle'}` : 'arriva ovunque'}. ${c.G.raggio ? 'Tocca chi colpire, oppure una casella vuota.' : 'Tocca chi colpire, oppure un muro.'}`}</p>${a ? `<p class="note">${dentroA.length ? `Dentro: ${punto(esc(elenco(dentroA.map(x => x.nome))))}` : 'Nell’area non si vede nessuno.'}</p>` : ''}
+      <button class="b pieno" data-az="attacca" ${pronto && !(c.sk.scelta && !Mia.scelta) ? '' : 'disabled'}>${io ? 'Attacca' : n.length ? `Attacca ${esc(elenco(n))}` : Mia.muro ? `Colpisci ${esc(nomeMuro(Mia.muro))}` : Mia.casella ? `Colpisci ${M.cella(Mia.casella)}` : 'Scegli un bersaglio'}</button>`;
+  } else if (c.spara) {
+    const T = S.unita[Mia.bers[0]]; h = `<p><b>${c.spara.nome}</b>: tocca su chi spararlo. Nelle caselle chiare va sempre a segno.</p><button class="b pieno" data-az="spara" data-u="${c.u.id}" ${T ? '' : 'disabled'}>${T ? `${c.spara.rotto && !sonoMaster() ? 'Chiedi di sparare' : 'Spara'} ${c.spara.nome} su ${T === c.u ? (c.u.chi === cid ? 'di te' : 'di sé') : esc(T.nome)}` : 'Scegli su chi'}</button>`;
   } else if (c.senza.length || (S.fase === 'prima' && muovibili().length)) h = `<p>${ped ? `Tocca la casella dove mettere ${punto(esc(ped.nome))}` : 'Ognuno si mette dove vuole. Chi non si mette finisce al centro, di fronte agli avversari.'}</p>`;
-  else if (c.u) h = ped && sonoMaster() ? `<p>Tocca dove spostare ${esc(ped.nome)}: lo fai da master, non usa azioni.</p>` : c.muove.length ? `<p>${esc(c.u.chi === cid ? 'Puoi muoverti' : `${c.u.nome} può muoversi`)} di ${S.regole.passo} ${S.regole.passo === 1 ? 'casella' : 'caselle'}${S.regole.muoviGratis ? '' : ': usa l’azione'}.</p>${qui && c.muove.some(p => ck(p) === ck(qui)) ? `<button class="b pieno" data-az="vaiCasa">${esc(c.u.chi === cid ? 'Muoviti' : `Muovi ${c.u.nome}`)} in ${M.cella(qui)}</button>` : ''}` : '<p>Tocca a te: scegli una mossa.</p>';
+  else if (c.u) h = ped && sonoMaster() ? `<p>Tocca dove spostare ${esc(ped.nome)}: lo fai da master, non usa azioni.</p>` : c.muove.length ? `<p>${esc(c.u.chi === cid ? (c.dopo ? 'Puoi ancora muoverti' : 'Puoi muoverti') : `${c.u.nome} può ${c.dopo ? 'ancora ' : ''}muoversi`)} di ${quanteC(S.regole.passo)}${M.movimenti(c.u) > 1 ? `, ${M.movimenti(c.u)} volte` : ''}${c.dopo ? '.' : ', prima o dopo l’attacco.'}</p>${qui && c.muove.some(p => ck(p) === ck(qui)) ? `<button class="b pieno" data-az="vaiCasa">${esc(c.u.chi === cid ? 'Muoviti' : `Muovi ${c.u.nome}`)} in ${M.cella(qui)}</button>` : ''}${fine}` : c.dopo ? `<p>L’azione è già usata.</p>${fine}` : `<p>${c.u.chi === cid ? 'Tocca a te' : `${punto(`Tocca ${ad(c.u.nome)}`).slice(0, -1)}`}: scegli una mossa.</p>`;
   else h = `<p>${ped && sonoMaster() ? `Tocca dove spostare ${punto(esc(ped.nome))}` : S.attacco ? `${esc(S.unita[S.attacco.da].nome)} attacca ${punto(esc(elenco(S.attacco.bers.map(b => S.unita[b.id].nome))))}` : M.attuale() ? `${punto(`Tocca ${ad(S.unita[M.attuale()].nome)}`)}` : 'Tocca una casella per sapere cosa c’è.'}</p>`;
   if (c.senza.length) h += `<div class="vassoio">${c.senza.map(u => `<button data-az="pedina" data-id="${u.id}" class="${Mp.ped === u.id ? 'presa' : ''}">${volto(u, 'grande')}${esc(u.nome)}</button>`).join('')}</div>`;
-  if (qui) { const z = S.mappa.z[ck(qui)], b = S.mappa.buio[ck(qui)], chi = M.chiC(qui).filter(x => !M.nascosto(x) || sonoMaster()), io = c.u || miaUnita(), NZ = { alta: 'zona alta', bassa: 'zona bassa', muro: 'muro', segno: 'zona segnata' };
+  if (qui) { const z = S.mappa.z[ck(qui)], b = S.mappa.buio[ck(qui)], chi = M.chiC(qui).filter(x => !M.nascosto(x) || sonoMaster()), io = c.u || miaUnita(), NZ = { alta: 'zona alta', bassa: 'zona bassa', muro: `muro${z && z.c ? `, ${z.c === 1 ? 'un colpo' : `${z.c} colpi`} su 3` : ''}`, segno: 'zona segnata' };
     h += `<p class="note"><b>${M.cella(qui)}</b>${b && !sonoMaster() ? ': non si vede' : `${b ? ', nascosta ai giocatori' : ''}${z ? `: ${NZ[z.t]}${z.n ? ` “${esc(z.n)}”` : ''}${z.b ? `, ${z.b > 0 ? '+' : '−'}${Math.abs(z.b)} ai dadi` : ''}` : ''}${chi.length ? `. C’è ${esc(elenco(chi.map(x => x.nome)))}` : ''}`}${io && io.p ? `. A ${M.dist(io.p, qui)} da ${io.chi === cid ? 'te' : esc(io.nome)}` : ''}.</p>`; }
   if (ped) h += `<div class="fila sinistra"><button class="t" data-az="unita" data-id="${ped.id}">Scheda di ${esc(ped.nome)}</button>${sonoMaster() ? `<button class="t" data-az="invisibile" data-id="${ped.id}">${ped.inv ? 'Falla vedere ai giocatori' : 'Rendila invisibile'}</button>` : ''}${ped.p && (S.fase === 'prima' || sonoMaster()) ? `<button class="t" data-az="viaPedina" data-id="${ped.id}">Togli dalla mappa</button>` : ''}<button class="t" data-az="pedina" data-id="">Lascia</button></div>`;
   return h;
@@ -2320,8 +2532,8 @@ function mappa() {
   const s = $('#scacchi'); s.style.gridTemplateColumns = `repeat(${K.c}, minmax(0, 1fr))`; s.style.touchAction = dip ? 'none' : '';
   let ca = $('#caselle'); if (!ca) { s.innerHTML = '<div id="caselle" style="display:contents"></div><svg id="archi" preserveAspectRatio="none"></svg><div id="pedine"></div>'; ca = $('#caselle'); }
   disegna(ca, righe.map(y => [...Array(K.c).keys()].map(x => {
-    const p = [x, y], k = ck(p), z = K.z[k], b = K.buio[k], nero = b && !vede; let q = (x + y) % 2 ? 'ch' : 'sc'; if (nero) q = 'buio'; else { if (z) q += ' ' + z.t; if (b) q += ' velata'; }
-    if (dove.has(k)) q += ' puoi'; if (c.G && c.u && c.u.p && !(a && c.G.centro === 'io') && c.G.r && M.dist(c.u.p, p) <= c.G.r) q += ' arrivo'; if (a && M.dist(a.p, p) <= a.r) q += ' area'; if (Mp.casa && ck(Mp.casa) === k) q += ' scelta-c';
+    const p = [x, y], k = ck(p), z = K.z[k], b = K.buio[k], nero = b && !vede; let q = (x + y) % 2 ? 'ch' : 'sc'; if (nero) q = 'buio'; else { if (z) q += ' ' + z.t + (z.t === 'muro' && z.c ? ' c' + z.c : ''); if (b) q += ' velata'; } if (Mia.muro && c.sk && Mia.muro + '' === p + '') q += ' preso';
+    if (dove.has(k)) q += ' puoi'; if (c.G && c.u && c.u.p && !(a && c.G.centro === 'io') && c.G.r && M.dist(c.u.p, p) <= c.G.r && !M.murato(c.u.p, p)) q += ' arrivo'; if (c.spara && c.u.p && M.dist(c.u.p, p) <= VICINO3 && !M.murato(c.u.p, p)) q += ' arrivo'; if (a && M.dist(a.p, p) <= a.r) q += ' area'; if (Mp.casa && ck(Mp.casa) === k) q += ' scelta-c';
     return `<button class="casa ${q}" data-az="casa" data-x="${x}" data-y="${y}" aria-label="${M.cella(p)}">${!nero && z && z.n ? `<em>${esc(z.n)}</em>` : ''}${!nero && z && z.b ? `<span class="bz">${z.b > 0 ? '+' : '−'}${Math.abs(z.b)}</span>` : ''}</button>`;
   }).join('')).join(''));
   /* pedine: restano le stesse, così si vedono scivolare */
@@ -2332,7 +2544,7 @@ function mappa() {
   for (const k in pila) pila[k].forEach((u, i) => {
     ci.add(u.id); let e = cont.querySelector(`[data-id="${u.id}"]`); if (!e) { e = document.createElement('button'); e.dataset.az = 'pedina'; e.dataset.id = u.id; cont.appendChild(e); }
     const n = pila[k].length, f = n > 1 ? .62 : 1, ox = n > 1 ? (i % 2) * .38 : 0, oy = n > 1 ? Math.min(1, Math.floor(i / 2)) * .38 : 0; e.style.cssText = `left:${(u.p[0] + ox) * w}%;top:${(K.r - 1 - u.p[1] + oy) * h}%;width:${w * f}%;height:${h * f}%`;
-    const lont = c.G && !c.G.raggio && c.u !== u && c.G.r && c.u && M.distanza(c.u, u) > c.G.r; e.className = `pedina ${tinta(u)}${u.id === ora ? ' ora' : ''}${at.includes(u.id) || (c.sk && Mia.bers.includes(u.id)) ? ' mira' : ''}${Mp.ped === u.id ? ' presa' : ''}${M.nascosto(u) ? ' nas' : ''}${lont ? ' fuorip' : ''}`; e.setAttribute('aria-label', `${u.nome}, ${M.cella(u.p)}`); disegna(e, volto(u));
+    const lont = (c.G && !c.G.raggio && c.u !== u && c.u && M.ostacolo(c.u, u, c.G.r)) || (c.spara && c.u !== u && c.u.p && M.murato(c.u.p, u.p)); e.className = `pedina ${tinta(u)}${u.id === ora ? ' ora' : ''}${at.includes(u.id) || ((c.sk || c.spara) && Mia.bers.includes(u.id)) ? ' mira' : ''}${Mp.ped === u.id ? ' presa' : ''}${M.nascosto(u) ? ' nas' : ''}${lont ? ' fuorip' : ''}${u.copia ? ' copia' : ''}`; e.setAttribute('aria-label', `${u.nome}, ${M.cella(u.p)}`); disegna(e, volto(u));
   });
   for (const e of [...cont.children]) if (!ci.has(e.dataset.id)) e.remove();
   const A = S.attacco && S.unita[S.attacco.da], X = p => [(p[0] + .5) * 100, (K.r - .5 - p[1]) * 100]; $('#archi').setAttribute('viewBox', `0 0 ${K.c * 100} ${K.r * 100}`);
@@ -2341,18 +2553,25 @@ function mappa() {
 /* per nascondere qualcosa i conti li deve tenere il master: così sulle altre pagine non arriva proprio */
 function tengoIo() { if (Stanza.tengo()) return; Stanza.prendo(); S = Stanza.stato(); avviso('Ora la stanza la tieni tu: lascia aperta questa pagina, così gli altri non possono vedere quello che nascondi.'); }
 function bersaglioMappa(u, c) {
-  if (u === c.u || !c.G || (c.G.raggio && c.G.centro === 'io')) return; const q = M.distanza(c.u, u); if (c.G.r && q > c.G.r) return avviso(`${u.nome} è troppo lontano: ${q} caselle, arrivi a ${c.G.r}.`);
-  Mia.casella = null; Mia.bers = c.sk.area && !c.G.raggio ? (Mia.bers.includes(u.id) ? Mia.bers.filter(x => x !== u.id) : [...Mia.bers, u.id]) : [u.id];
+  if (u === c.u || !c.G || (c.G.raggio && c.G.centro === 'io')) return; const q = M.distanza(c.u, u), x = M.ostacolo(c.u, u, c.G.r); if (M.conta(u, 'bloccato')) return avviso(`${u.nome} è fermo nel tempo: nessuno può toccarlo.`); if (x) return avviso(x === 'muro' ? `C’è un muro tra ${c.u.nome} e ${u.nome}.` : `${u.nome} è troppo lontano: ${q} caselle, arrivi a ${c.G.r}.`);
+  Mia.casella = null; Mia.muro = null; Mia.bers = c.sk.area && !c.G.raggio ? (Mia.bers.includes(u.id) ? Mia.bers.filter(x => x !== u.id) : [...Mia.bers, u.id]) : [u.id];
 }
+/* un muro toccato sulla mappa mentre si prepara un attacco */
+function muroMappa(p, c) {
+  if (c.G.r && M.dist(c.u.p, p) > c.G.r) return avviso(`Troppo lontano: ${M.dist(c.u.p, p)} caselle, arrivi a ${c.G.r}.`); if (c.G.r && M.murato(c.u.p, p)) return avviso('C’è un altro muro in mezzo.');
+  Mia.muro = p; Mia.bers = []; Mia.casella = null;
+}
+function bersaglioZaf(u, c) { if (c.spara.su === 'altri' && u === c.u) return; if (M.conta(u, 'bloccato')) return avviso(`${u.nome} è fermo nel tempo: nessuno può toccarlo.`); if (u !== c.u && c.u.p && u.p && M.murato(c.u.p, u.p)) return avviso(`C’è un muro tra ${c.u.nome} e ${u.nome}.`); Mia.bers = [u.id]; }
 Object.assign(AZIONI, {
   mappa() { Mp.aperta = !Mp.aperta; Mp.casa = null; if (!Mp.aperta) Mp.mezzo = 'sposta'; tutto(); if (Mp.aperta && $('#ordine .ora')) $('#mappa').scrollTop = 0; },
   pedina(b) {
     const u = S.unita[b.dataset.id]; if (!u) { Mp.ped = ''; return tutto(); } if (Mp.mezzo !== 'sposta' && M.daMaster(cid)) return; const c = contesto(); Mp.casa = u.p || null;
-    if (c.sk && !c.secca) bersaglioMappa(u, c); else if (muovibili().includes(u)) Mp.ped = Mp.ped === u.id ? '' : u.id; else if (Mp.ped && u.p) return AZIONI.casa({ dataset: { x: u.p[0], y: u.p[1] } }); tutto();
+    if (c.sk && !c.secca) bersaglioMappa(u, c); else if (c.spara) bersaglioZaf(u, c); else if (muovibili().includes(u)) Mp.ped = Mp.ped === u.id ? '' : u.id; else if (Mp.ped && u.p) return AZIONI.casa({ dataset: { x: u.p[0], y: u.p[1] } }); tutto();
   },
   casa(b) {
     const p = [+b.dataset.x, +b.dataset.y], c = contesto(), u = S.unita[Mp.ped]; if (Mp.mezzo !== 'sposta' && M.daMaster(cid)) return;
-    if (c.sk && !c.secca) { const t = M.chiC(p).filter(x => x !== c.u && (!M.nascosto(x) || sonoMaster())); if (t.length) bersaglioMappa(t.find(x => !Mia.bers.includes(x.id)) || t[0], c); else if (c.G.raggio && c.G.centro !== 'io') { if (c.G.r && c.u.p && M.dist(c.u.p, p) > c.G.r) avviso(`Troppo lontano: ${M.dist(c.u.p, p)} caselle, arrivi a ${c.G.r}.`); else { Mia.casella = p; Mia.bers = []; } } Mp.casa = p; return tutto(); }
+    if (c.sk && !c.secca) { const t = M.chiC(p).filter(x => x !== c.u && (!M.nascosto(x) || sonoMaster())); if (t.length) bersaglioMappa(t.find(x => !Mia.bers.includes(x.id)) || t[0], c); else if (c.G.raggio && c.G.centro !== 'io') { if (c.G.r && c.u.p && M.dist(c.u.p, p) > c.G.r) avviso(`Troppo lontano: ${M.dist(c.u.p, p)} caselle, arrivi a ${c.G.r}.`); else if (c.G.r && c.u.p && M.murato(c.u.p, p)) avviso('C’è un muro in mezzo.'); else { Mia.casella = p; Mia.bers = []; } } else if (!c.G.raggio && c.u.p && !c.sk.speciale && S.mappa.z[ck(p)] && S.mappa.z[ck(p)].t === 'muro' && (sonoMaster() || !S.mappa.buio[ck(p)])) muroMappa(p, c); Mp.casa = p; return tutto(); }
+    if (c.spara) { const t = M.chiC(p).filter(x => !M.nascosto(x) || sonoMaster()); if (t.length) bersaglioZaf(t.find(x => !Mia.bers.includes(x.id)) || t[0], c); return tutto(); }
     if (u && muovibili().includes(u)) { via({ t: 'muovi', chi: u.id, p, ...(sonoMaster() ? { sposta: 1 } : {}) }); Mp.messe.add(u.id); Mp.ped = ''; Mp.casa = null; return tutto(); }
     Mp.casa = Mp.casa && ck(Mp.casa) === ck(p) ? null : p; tutto();
   },
@@ -2373,6 +2592,89 @@ document.addEventListener('pointerup', () => { if (!Mp.linea) return; const l = 
 document.addEventListener('pointercancel', () => { Mp.linea = null; });
 const segna1 = p => { const k = document.querySelector(`.casa[data-x="${p[0]}"][data-y="${p[1]}"]`); if (k) k.classList.add('scelta-c'); };
 document.addEventListener('input', e => { if (e.target.id === 'zonanome') Mp.nome = e.target.value; if (e.target.id === 'zonab') Mp.b = parseInt(e.target.value, 10) || 0; });
+
+/* ───────── Zafkiel: il quadrante dei dodici proiettili ─────────
+   Ogni ora è un proiettile. Usato resta il bossolo vuoto, quello rotto ha una crepa, quelli persi sono incatenati. */
+const CATENA = (() => { const anelli = v => Array.from({ length: 6 }, (_, i) => { const x = -4 + i * 9.6, y = v > 0 ? 6 + i * 10.4 : 58 - i * 10.4; return `<ellipse cx="${x}" cy="${y}" rx="6.6" ry="${i % 2 ? 1.3 : 3.7}" transform="rotate(${v * 47} ${x} ${y})"/>`; }).join(''); return `<g class="catena">${anelli(1)}${anelli(-1)}</g>`; })();
+const bossolo = (P, usato) => `<svg viewBox="-8 -4 56 70" aria-hidden="true">${usato ? '<path class="vuoto" d="M8 24h24v28H8zM5 54h30v7H5z"/>'
+  : `<path class="punta" d="M20 0c7 6 11 14 12.400 23H7.600C9 14 13 6 20 0z"/><path class="corpo-b" d="M7 24h26v28H7zM5 54h30v7H5z"/><path class="lucido" d="M11 26h3.500v24H11z"/>${P.rotto ? '<path class="crepa" d="M3 21l8 6 5-7 6 9 6-6 9 5"/>' : ''}`}</svg>`;
+const TACCHE = Array.from({ length: 60 }, (_, i) => `<path d="M200 ${i % 5 ? 8 : 4}V${i % 5 ? 13 : 15}" transform="rotate(${i * 6} 200 200)"/>`).join('');
+const sparatoDa = (u, P) => (u.sparati || []).includes(P.id);
+const inAttesa = (u, P) => S.richieste.find(r => r.chi === u.id && r.p === P.id && r.rotto);
+/* due parole sullo stato di un proiettile */
+const statoP = (u, P) => P.perso ? `${P.perso} Bullet` : inAttesa(u, P) ? 'Lo decide il master' : sparatoDa(u, P) ? 'Già usato' : P.rotto ? 'Broken Bullet' : 'Pronto';
+function quadrante(u, scelto, az) {
+  const Q = M.proiettile(scelto), i0 = PROIETTILI.indexOf(Q);
+  return `<div class="quadrante"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="197"/><circle cx="200" cy="200" r="181"/><circle cx="200" cy="200" r="104"/><circle class="dentro" cx="200" cy="200" r="96"/><g class="tacche">${TACCHE}</g>${Q ? `<g transform="rotate(${(i0 + 1) * 30} 200 200)"><path class="lancetta" d="M200 80l11 26-11-6-11 6z"/></g>` : ''}</svg>
+    ${PROIETTILI.map((P, i) => { const a = (i + 1) * Math.PI / 6, usato = sparatoDa(u, P), c = P.perso ? 'perso' : inAttesa(u, P) ? 'attesa' : usato ? 'usato' : ''; return `<button type="button" class="bossolo ${c}" data-az="${az}" data-p="${P.id}" data-u="${u.id}" aria-pressed="${scelto === P.id}" aria-label="${P.num}, ${P.nome}, ${statoP(u, P)}" style="left:${(50 + 36.8 * Math.sin(a)).toFixed(2)}%;top:${(50 - 36.8 * Math.cos(a)).toFixed(2)}%"><span style="transform:rotate(${(i + 1) * 30}deg)">${bossolo(P, usato)}${P.perso ? `<svg viewBox="-8 -4 56 70" aria-hidden="true">${CATENA}</svg>` : ''}</span><b>${P.num}</b></button>`; }).join('')}
+    <div class="mozzo">${Q ? `<b>${Q.nome}</b><small>${statoP(u, Q)}</small>` : `<b>Zafkiel</b><small>${restanoP(u)} pronti</small>`}</div></div>`;
+}
+const restanoP = u => PROIETTILI.filter(P => !P.perso && !sparatoDa(u, P)).length;
+/* la carta tra le mosse che non usano l'azione */
+function zafCarta(u) {
+  if (u.sch !== 'alexei' || !(u.armi || []).includes('zafkiel')) return '';
+  const att = S.richieste.filter(r => r.chi === u.id && r.rotto).map(r => M.proiettile(r.p).nome), ora = M.attuale() === u.id && !S.attacco && !S.scelta, max = S.regole.proiettili;
+  return `<button class="mossa spe zaf" data-az="apriZaf" data-u="${u.id}"><span class="m1"><b>Proiettili di Zafkiel</b></span><span class="m3">${restanoP(u)} pronti su 10. ${!ora ? 'Si sparano solo nel suo turno' : (u.spari || 0) >= max ? 'Per questo turno ha già sparato' : `Niente stamina e non è un’azione: ${max === 1 ? 'uno' : `fino a ${max}`} a turno`}</span>${att.length ? `<span class="m4">In attesa del master: ${esc(elenco(att))}</span>` : ''}</button>`;
+}
+/* a chi si può sparare, e quanto è sicuro */
+function bersP(u, x) {
+  const q = x === u ? null : M.distanza(u, x), muro = q != null && M.murato(u.p, x.p), gelo = M.conta(x, 'bloccato'), no = muro || gelo;
+  const come = gelo ? 'fermo nel tempo' : muro ? 'dietro un muro' : q == null || q <= VICINO3 ? `${q ? `a ${quanteC(q)}, ` : ''}sempre a segno` : `a ${quanteC(q)}, serve ${11 + 2 * Math.floor(q / OGNI)} o più sul d20`;
+  return `<button class="bers" role="checkbox" aria-checked="${Mia.bers.includes(x.id)}" data-az="bersP" data-id="${x.id}" ${no ? 'aria-disabled="true"' : ''}>${volto(x)}<span><b>${x === u ? (u.chi === cid ? 'Su di te' : `${esc(u.nome)}, su di sé`) : esc(x.nome)}</b><small>${come}</small></span></button>`;
+}
+/* chi può riceverlo: prima quelli a cui di solito serve */
+function possibili(u, P) {
+  if (P.su === 'io') return [u]; const io = P.su === 'altri' ? [] : [u], n = nemiciDi(u), a = amiciDi(u);
+  return ['bet', 'gimel', 'zayin'].includes(P.id) ? [...n, ...a, ...io] : [...io, ...a, ...n];
+}
+function zafkiel(u) {
+  const P = M.proiettile(Mia.pro), r = P && S.richieste.find(z => z.chi === u.id && z.p === P.id), no = P ? M.motivoP(u, P) : '', capo = sonoMaster(); let sotto = `<p class="note">Ognuno si usa una volta per scontro. Oltre le 3 caselle si tira un d20: serve più di 10, con −2 ogni 7 caselle.</p>`;
+  if (P) {
+    const T = S.unita[Mia.bers[0]], su = P.su === 'io' ? '' : T ? (T === u ? (u.chi === cid ? ' su di te' : ' su di sé') : ` su ${esc(T.nome)}`) : null;
+    sotto = `<div class="detp"><p class="m3">${conIcone(P.x)}</p>${P.rotto ? `<p class="note">Broken Bullet: parte solo se il master dà il permesso. Se dice di no, il proiettile resta.</p>` : ''}</div>${r ? `<p class="attenti">${r.rotto ? 'La richiesta è arrivata al master: intanto si continua a giocare.' : 'Il master ha ricevuto la domanda.'}</p>${r.rotto ? `<button class="t" data-az="ritiraR" data-id="${r.id}">Ritira la richiesta</button>` : ''}` : no ? `<p class="m4">${esc(no)}</p>`
+      : `${P.su === 'io' ? '' : `<p class="etichetta">Su chi?</p><div class="bersagli">${possibili(u, P).map(x => bersP(u, x)).join('')}</div>${suMappa()}`}${P.chiede || P.rotto ? `<label>${P.chiede ? 'Cosa chiedi al master?' : 'Un messaggio per il master'} (facoltativo)<textarea id="testo" rows="2" maxlength="300">${esc(Mia.x)}</textarea></label>` : ''}
+      <button class="b pieno" data-az="spara" data-u="${u.id}" ${su == null ? 'disabled' : ''}>${su == null ? 'Scegli su chi' : P.rotto && !capo ? `Chiedi di sparare ${P.nome}${su}` : `Spara ${P.nome}${su}`}</button>`}`;
+  }
+  return `<div class="scelta"><button class="t" data-az="indietro">Indietro</button><h3>Proiettili di Zafkiel</h3>${quadrante(u, Mia.pro, 'proiettile')}${sotto}</div>`;
+}
+/* nella scheda di Alexei: cosa fa ognuno, e il master li ricarica */
+function zafFoglio(u) {
+  const P = M.proiettile(Mia.pf), capo = M.daMaster(cid) && S.fase === 'gioco', usati = (u.sparati || []).length;
+  return `<h3>Proiettili di Zafkiel</h3>${quadrante(u, Mia.pf, 'proiettileF')}${P ? `<p class="m3">${conIcone(P.x)}</p>${P.rotto ? '<p class="note">Broken Bullet: serve il permesso del master.</p>' : ''}${capo && sparatoDa(u, P) ? `<button class="b" data-az="ricarica" data-u="${u.id}" data-p="${P.id}">Ricarica ${P.nome}</button>` : ''}` : '<p class="note">Tocca un proiettile per sapere cosa fa.</p>'}${capo && usati ? `<div class="fila sinistra"><button class="b" data-az="ricarica" data-u="${u.id}">Ricarica tutti</button></div>` : ''}`;
+}
+
+/* ── le richieste che arrivano al master ── */
+document.body.insertAdjacentHTML('beforeend', '<aside id="richieste" aria-live="assertive" hidden></aside>');
+function richieste() {
+  const el = $('#richieste'), l = S && S.persone[cid] && sonoMaster() && vista === 'campo' ? S.richieste.filter(r => S.unita[r.chi]) : []; el.hidden = !l.length; const f = $('#foglio'), gia = f.querySelector('.avviso-r'); if (gia && !l.length) gia.remove(); if (!l.length) { Mia.risp = ''; disegna(el, ''); return; }
+  /* con un foglio aperto la richiesta resterebbe coperta: lo si dice lì */
+  if (f.open && !gia) { const b = document.createElement('button'); b.type = 'button'; b.className = 'avviso-r'; if (!Bozza) b.dataset.az = 'chiudi'; b.textContent = `${S.unita[l[0].chi].nome} ti chiede una cosa: ${Bozza ? 'la trovi quando chiudi' : 'tocca qui per rispondere'}`; f.prepend(b); }
+  const r = l[0], u = S.unita[r.chi], T = S.unita[r.t], P = M.proiettile(r.p), su = T && T !== u ? ` su ${esc(T.nome)}` : '';
+  disegna(el, `<p class="titolo-r">${segno('orologio')}<b>${r.rotto ? `${esc(u.nome)} vuole sparare ${P.nome}${su}` : `${esc(u.nome)} ti fa una domanda con ${P.nome}${su}`}</b>${l.length > 1 ? `<small>1 di ${l.length}</small>` : ''}</p>${r.x ? `<p class="detto">“${esc(r.x)}”</p>` : ''}<p class="note">${esc(P.x)}</p>
+    <label>Risposta (facoltativa, la leggono tutti)<input id="risposta" maxlength="300" autocomplete="off" value="${esc(Mia.risp || '')}"></label><div class="fila sinistra">${r.rotto ? `<button class="b pieno" data-az="decidi" data-id="${r.id}" data-si="1">Permetti</button><button class="b" data-az="decidi" data-id="${r.id}">No</button>` : `<button class="b pieno" data-az="decidi" data-id="${r.id}">Fatto</button>`}</div>`);
+}
+/* chi ha chiesto viene avvisato di com'è andata */
+function rispostaMaster() {
+  const mie = S.richieste.filter(r => S.unita[r.chi] && S.unita[r.chi].chi === cid).map(r => r.id), prima = rispostaMaster.mie || [];
+  if (prima.some(id => !mie.includes(id)) && !sonoMaster()) { const e = [...S.registro].reverse().find(e => e.i > rispostaMaster.i && e.k === 'nota' && /^Il master /.test(e.x || '')); if (e) avviso(e.x); }
+  rispostaMaster.mie = mie; rispostaMaster.i = S.ri;
+}
+document.addEventListener('input', e => { if (e.target.id === 'risposta') Mia.risp = e.target.value; });
+const girata = (da, a) => { const l = document.querySelector('.quadrante .lancetta'); if (!l || Scena.modo() === 'spente' || da === a) return; let g = ((a - da) % 12 + 18) % 12 - 6; try { l.animate([{ transform: `rotate(${-g * 30}deg)` }, { transform: 'none' }], { duration: 160 + Math.abs(g) * 50, easing: 'cubic-bezier(.3,1.3,.5,1)' }); } catch (e) {} };
+Object.assign(AZIONI, {
+  apriZaf(b) { Mia.skill = '_zaf'; Mia.exU = b.dataset.u; Mia.pro = ''; Mia.bers = []; Mia.x = ''; tutto(); $('#azione').scrollIntoView({ block: 'nearest' }); },
+  proiettile(b) {
+    const u = S.unita[b.dataset.u], P = M.proiettile(b.dataset.p), prima = PROIETTILI.findIndex(x => x.id === Mia.pro); if (!u || !P) return; Mia.pro = P.id; Mia.x = '';
+    const si = possibili(u, P).filter(x => x !== u && !M.conta(x, 'bloccato') && !(M.distanza(u, x) != null && M.murato(u.p, x.p))), n = si.filter(x => M.contro(x, u));
+    Mia.bers = P.su === 'io' || P.id === 'aleph' || (P.chiede && !P.su) ? [u.id] : (n.length === 1 ? n : []).map(x => x.id); tutto(); girata(prima < 0 ? -1 : prima, PROIETTILI.indexOf(P));
+  },
+  bersP(b) { Mia.bers = [b.dataset.id]; tutto(); },
+  spara(b) { via({ t: 'spara', chi: b.dataset.u, p: Mia.pro, bers: Mia.bers[0], x: Mia.x }); Object.assign(Mia, { skill: '', pro: '', bers: [], x: '' }); tutto(); },
+  ritiraR(b) { via({ t: 'ritiraRichiesta', id: +b.dataset.id }); },
+  decidi(b) { via({ t: 'decidi', id: +b.dataset.id, ...(b.dataset.si ? { si: true } : {}), x: Mia.risp || '' }); Mia.risp = ''; const i = $('#risposta'); if (i) i.value = ''; },
+  proiettileF(b) { const da = PROIETTILI.findIndex(x => x.id === Mia.pf); Mia.pf = b.dataset.p; if (Foglio.vivo) Foglio.vivo(); girata(da, PROIETTILI.findIndex(x => x.id === Mia.pf)); },
+  ricarica(b) { via({ t: 'ricarica', id: b.dataset.u, ...(b.dataset.p ? { p: b.dataset.p } : {}) }); },
+});
 
 /* ───────── Editor: nemici, personaggi nuovi, schede pronte, personaggi segreti ───────── */
 let Bozza = null, Aperti = null, Parola = '';
@@ -2409,7 +2711,7 @@ function effetto(r, i, z, j) {
   const frase = Righe.dire(Righe.pulisci({ ...r, e: [z] }, i).e[0]);
   return `<details class="eff" data-i="${i}" data-j="${j}" ${Bozza.aperte.has(r.id + '/' + j) ? 'open' : ''}><summary>${esc(frase)}</summary><div class="campi"><label>Quando<select data-p="${p}w" data-r="1">${opz(Object.entries(Righe.QUANDO), z.w)}</select></label>
     ${conta && r.d.length > 1 ? `<label>Con quale dado<select data-p="${p}d">${opz([[0, z.w === 'vinci' ? 'una volta sola' : 'ogni dado'], ...quali], z.d)}</select></label>` : ''}
-    <label class="corto">Quanto<input type="number" inputmode="numeric" min="1" data-p="${p}n" value="${esc(z.n)}"></label><label>Che cosa<select data-p="${p}k" data-r="1">${opz(cose, z.k)}</select></label>
+    ${z.k === 'burst' ? '' : `<label class="corto">Quanto<input type="number" inputmode="numeric" min="1" data-p="${p}n" value="${esc(z.n)}"></label>`}<label>Che cosa<select data-p="${p}k" data-r="1">${opz(cose, z.k)}</select></label>
     ${z.k === 'bonus' ? '' : `<label>A chi<select data-p="${p}a">${opz([['lui', 'al bersaglio'], ['io', 'a chi la usa']], z.a)}</select></label>`}
     ${Stato(z.k) ? `<label>Da quando<select data-p="${p}q">${opz([[0, 'subito'], [1, 'dal turno dopo']], z.q)}</select></label>` : ''}
     ${z.w === 'uso' || z.w === 'colpo' ? `<label>Costa<select data-p="${p}pk" data-r="1">${opz([['', 'niente'], ...Object.entries(Righe.PAGA)], z.pk)}</select></label>${z.pk ? `<label class="corto">Quanto costa<input type="number" inputmode="numeric" min="1" data-p="${p}pn" value="${esc(z.pn || 1)}"></label>` : ''}` : ''}
@@ -2440,7 +2742,7 @@ function editor() {
     <div class="foto"><div class="cornice">${Foto.im ? '<canvas id="tela" width="240" height="240"></canvas>' : vecchia ? `<img src="${vecchia}" alt="">` : `<i>${esc((b.nome || '?')[0].toUpperCase())}</i>`}</div>
       <div class="fotocomandi"><label class="b">${mia ? 'Cambia immagine' : 'Scegli un’immagine'}<input type="file" accept="image/*" id="filefoto" class="solo-lettori"></label>${Foto.im ? `<label>Ingrandisci<input type="range" id="zoom" min="1" max="4" step="0.02" value="${Foto.s}"></label><p class="note">Trascina la foto per inquadrarla.</p>` : ''}${mia ? '<button type="button" class="t" data-az="fotoVia">Togli l’immagine</button>' : ''}</div></div>
     ${b.tipo === 'scheda' ? '' : `<label>Nome<input data-p="nome" maxlength="32" value="${esc(b.nome)}" required></label>`}
-    <div class="quattro">${numero('pvMax', b.pvMax, 'Vita', 1)}${numero('sp.0', b.sp[0], 'Speed da')}${numero('sp.1', b.sp[1], 'Speed a')}${numero('stMax', b.stMax, b.lato === 'nemici' ? 'Stamina (vuoto: senza limite)' : 'Stamina')}${numero('azMax', b.azMax, 'Azioni a turno', 1)}</div>
+    <div class="quattro">${numero('pvMax', b.pvMax, 'Vita', 1)}${numero('sp.0', b.sp[0], 'Speed da')}${numero('sp.1', b.sp[1], 'Speed a')}${numero('stMax', b.stMax, b.lato === 'nemici' ? 'Stamina (vuoto: senza limite)' : 'Stamina')}${numero('azMax', b.azMax, 'Azioni a turno', 1)}${numero('mov', b.mov, 'Movimenti a turno')}</div>
     ${b.tipo === 'scheda' ? '' : `<div class="spunte">${[['umano', 'È umano'], ['cyber', 'Ha cyberware'], ...(b.tipo === 'nemico' && !b.id && sonoMaster() ? [['inv', 'Invisibile: i giocatori non lo vedono finché non si scopre']] : [])].map(([k, x]) => `<button type="button" class="spunta" role="checkbox" aria-checked="${!!b[k]}" data-az="bSpunta" data-k="${k}"><i></i><span>${x}</span></button>`).join('')}</div>`}
     <h3>Attacchi</h3><div class="sks">${b.sk.map(skEditor).join('') || '<p class="note">Nessun attacco: può usare solo l’attacco libero.</p>'}</div>
     ${b.sk.length < 10 ? '<button type="button" class="b" data-az="skNuova">Aggiungi un attacco</button>' : ''}
@@ -2449,16 +2751,16 @@ function editor() {
     <div class="fila">${b.tipo === 'nemico' && !b.id ? numero('quanti', b.quanti, 'Quanti ne metti', 1, 'stretta') : ''}<button class="b pieno" type="submit">${b.tipo === 'segreto' || b.id || b.tipo === 'scheda' || (b.mio && giaInCampo(b.prima)) ? 'Salva' : b.mio ? 'Salva e metti in campo' : 'Metti in campo'}</button></div>
     ${b.tipo === 'scheda' && S.schede[b.sch] ? '<button type="button" class="t pericolo" data-az="originale">Torna alla scheda originale</button>' : ''}</form>`;
 }
-function apriEditor(o) { Bozza = { quanti: 1, pw: '', azMax: 1, ...o, aperte: new Set() }; Foto.im = null; rifaiEditor(true); }
+function apriEditor(o) { Bozza = { quanti: 1, pw: '', azMax: 1, mov: 1, ...o, aperte: new Set() }; Foto.im = null; rifaiEditor(true); }
 function rifaiEditor(alto) { const f = $('#foglio'), y = alto ? 0 : f.scrollTop; Foglio.apri(editor()); f.scrollTop = y; Foto.disegna(); }
 const daModello = i => { const m = MODELLI[i]; return { tipo: 'nemico', lato: 'nemici', mod: i, nome: m.nome, pvMax: m.pv, sp: m.sp.slice(), stMax: '', umano: m.umano !== false, cyber: false, img: '', sk: m.att.map(Righe.daVecchio) }; };
 const nuovoPersonaggio = tipo => ({ tipo, lato: 'voi', nome: '', pvMax: 60, sp: [1, 4], stMax: 20, umano: true, cyber: false, img: '', sk: [
   { ...Righe.nuova('Skill 1'), base: 4, costo: 1 }, { ...Righe.nuova('Skill 2'), base: 3, dado: 8, costo: 3, d: ['atk', 'atk'] }, { ...Righe.nuova('Difesa'), base: 0, dado: 8, costo: 1, d: ['evade'] }] });
 function apriScheda(k) {
   const m = S.schede[k], n = M.numeri(k);
-  apriEditor({ tipo: 'scheda', sch: k, lato: 'voi', nome: SCHEDE[k].breve, pvMax: n.pvMax, sp: n.sp.slice(), stMax: n.stMax ?? '', azMax: n.azMax || 1, img: (m && m.img) || '', sk: JSON.parse(JSON.stringify(m ? m.sk : Righe.diScheda(k))) });
+  apriEditor({ tipo: 'scheda', sch: k, lato: 'voi', nome: SCHEDE[k].breve, pvMax: n.pvMax, sp: n.sp.slice(), stMax: n.stMax ?? '', azMax: n.azMax || 1, mov: n.mov, img: (m && m.img) || '', sk: JSON.parse(JSON.stringify(m ? m.sk : Righe.diScheda(k))) });
 }
-const datiBozza = () => ({ nome: Bozza.nome, pvMax: Bozza.pvMax, sp: [parseInt(Bozza.sp[0], 10), parseInt(Bozza.sp[1], 10)], stMax: Bozza.stMax, azMax: Bozza.azMax, umano: Bozza.umano, cyber: Bozza.cyber, sk: Righe.pulisciTutte(Bozza.sk), pas: Bozza.pas || [], stati: statiDi(Bozza.sk) });
+const datiBozza = () => ({ nome: Bozza.nome, pvMax: Bozza.pvMax, sp: [parseInt(Bozza.sp[0], 10), parseInt(Bozza.sp[1], 10)], stMax: Bozza.stMax, azMax: Bozza.azMax, mov: Bozza.mov, umano: Bozza.umano, cyber: Bozza.cyber, sk: Righe.pulisciTutte(Bozza.sk), pas: Bozza.pas || [], stati: statiDi(Bozza.sk) });
 async function salvaBozza() {
   const b = Bozza; if (!b) return; const dati = datiBozza(), foto = Foto.im ? Foto.esporta() : '';
   if (b.tipo === 'segreto') {
@@ -2515,7 +2817,7 @@ Object.assign(AZIONI, {
   nuovoEroe() { apriEditor(nuovoPersonaggio('eroe')); }, nuovoNemico() { apriEditor(daModello(2)); },
   modifica(b) {
     const u = S.unita[b.dataset.id]; if (!u) return; if (u.sch) return apriScheda(u.sch);
-    apriEditor({ tipo: u.lato === 'nemici' ? 'nemico' : 'eroe', id: u.id, lato: u.lato, nome: u.nome, pvMax: u.pvMax, sp: u.sp.slice(), stMax: u.stMax ?? '', azMax: u.azMax || 1, umano: u.umano, cyber: u.cyber, img: u.img || '', pas: JSON.parse(JSON.stringify(u.pas || [])), sk: JSON.parse(JSON.stringify(u.sk || [])) });
+    apriEditor({ tipo: u.lato === 'nemici' ? 'nemico' : 'eroe', id: u.id, lato: u.lato, nome: u.nome, pvMax: u.pvMax, sp: u.sp.slice(), stMax: u.stMax ?? '', azMax: u.azMax || 1, mov: u.mov ?? 1, umano: u.umano, cyber: u.cyber, img: u.img || '', pas: JSON.parse(JSON.stringify(u.pas || [])), sk: JSON.parse(JSON.stringify(u.sk || [])) });
   },
   qualeScheda() { Foglio.apri(`${capo('Cambia statistiche e attacchi')}<p>Le modifiche valgono per tutta la stanza e restano salvate sul dispositivo di chi le fa e di chi tiene la stanza.</p><div class="schede">${Object.keys(SCHEDE).map(k => `<button class="scheda" data-az="apriScheda" data-k="${k}"><img src="${figuraDi(k)}" alt=""><span><b>${SCHEDE[k].breve}</b><small>${S.schede[k] ? 'modificata' : 'originale'}</small></span></button>`).join('')}</div>`); },
   apriScheda(b) { apriScheda(b.dataset.k); },
@@ -2775,7 +3077,7 @@ const Lettore = (() => {
   }
 
   /* ── dal testo agli effetti ── */
-  const VOCI = { burn: 'burn', bleed: 'bleed', tremor: 'tremor', rupture: 'rupture', rapture: 'rupture', sinking: 'sinking', poise: 'poise', charge: 'charge', 'mana loading': 'mana', 'charge mana loading': 'mana', haste: 'haste', bind: 'bind', drunkenness: 'drunk', insanity: 'insanity', funny: 'funny', 'rejection of the prescript': 'reject', protection: 'protection', shock: 'shock', paralyze: 'shock', 'attack power up': 'atkup', 'attack power down': 'atkdown', 'defense power up': 'defup', 'defense power down': 'defdown', 'offense level up': 'atkup', 'offense level down': 'atkdown', 'defense level up': 'defup', 'defense level down': 'defdown', stun: 'fermo', invincible: 'invincibile' };
+  const VOCI = { burn: 'burn', bleed: 'bleed', tremor: 'tremor', 'tremor burst': 'burst', 'temporal hemorrhage': 'emorragia', rupture: 'rupture', rapture: 'rupture', sinking: 'sinking', poise: 'poise', charge: 'charge', 'mana loading': 'mana', 'charge mana loading': 'mana', haste: 'haste', bind: 'bind', drunkenness: 'drunk', insanity: 'insanity', funny: 'funny', 'rejection of the prescript': 'reject', protection: 'protection', shock: 'shock', paralyze: 'shock', 'attack power up': 'atkup', 'attack power down': 'atkdown', 'defense power up': 'defup', 'defense power down': 'defdown', 'offense level up': 'atkup', 'offense level down': 'atkdown', 'defense level up': 'defup', 'defense level down': 'defdown', stun: 'fermo', invincible: 'invincibile' };
   function lev(a, b) { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[b.length]; }
   /* il nome di uno status in testa a una frase, anche se letto male */
   function trovaStato(s, nuovi) {
@@ -2795,7 +3097,7 @@ const Lettore = (() => {
     const conStato = (a, v, s, z) => { const t = trovaStato(s, nuovi); if (!t) return null; let r = s.replace(new RegExp(`^(?:[^A-Za-z]*[A-Za-z']+){${t.parole}}`), ''); const c = /^\s*count\b/i.exec(r); if (c) r = r.slice(c[0].length); const q = dopo(r); if (q) r = r.slice(q[0].length); met(a, t.k, v, q, z); const altro = /^\W*(?:and|e|,)\s*(\d+)\s+/i.exec(r); if (altro) { const r2 = conStato(a, +altro[1], r.slice(altro[0].length), z); if (r2 != null) return r2; } return r; };
     poi(/\b(?:use|consume)\s*(\d+)\s+(charge[^[\]]{0,26}?|mana[^[\]]{0,14}?|stamina|poise|funny|insanity)\s+to\s+(inflict|gain|boost)\b/i, (m, s) => { const pk = /mana/i.test(m[2]) ? 'mana' : /charge/i.test(m[2]) ? 'charge' : /stam/i.test(m[2]) ? 'st' : m[2].toLowerCase(), p = { pk, pn: +m[1] }; if (/boost/i.test(m[3])) { const b = /^.*?by\s+(\d+)/i.exec(s); if (!b) return null; e.push({ w: 'uso', d: 0, a: 'io', k: 'bonus', n: +b[1], q: 0, ...p }); return s.slice(b[0].length); } const v = /^\s*(\d+)?/.exec(s); return conStato(/inflict/i.test(m[3]) ? 'lui' : 'io', n1(v[1]), s.slice(v[0].length), w === 'uso' || w === 'colpo' ? p : {}); });
     poi(/\bheal\s+(\d+)\s*(?:hp|pv)?/i, (m, s) => { met('io', 'cura', +m[1]); return s; }); poi(/\bgain\s+(\d+)\s+stamina/i, (m, s) => { met('io', 'stamina', +m[1]); return s; }); poi(/\bdeals?\s+(\d+)\s*(?:dmg|damage|danni)/i, (m, s) => { met('lui', 'danno', +m[1]); return s; });
-    poi(/\bbecome\s+immobili[sz]ed(\s+next\s+turn)?/i, (m, s) => { met('io', 'fermo', 1, 1); return s; });
+    poi(/\b(?:(?:inflicts?|triggers?|causes?)\s+)?tremor\s*burst\b/i, (m, s) => { met('lui', 'burst', 1); return s; }); poi(/\bbecome\s+immobili[sz]ed(\s+next\s+turn)?/i, (m, s) => { met('io', 'fermo', 1, 1); return s; });
     poi(new RegExp('\\b(?:inflicts?|infligge|gives? (?:the )?(?:enemy|target)|the enemy gets?|enemy gains?|deals?)\\s*' + NUM, 'i'), (m, s) => { const r = conStato('lui', n1(m[1]), s); return r; });
     poi(new RegExp('\\b(?:gains?|gets?|give (?:n\\.?i\\.?c\\.?e\\.?|self)|ottieni|prendi)\\s*' + NUM, 'i'), (m, s) => conStato('io', n1(m[1]), s));
     /* "1 Drunkenness and 1 Rupture": il secondo segue il primo */
