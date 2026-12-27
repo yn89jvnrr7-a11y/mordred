@@ -227,12 +227,13 @@ const CALA_STATO = { resta: 'Resta finché non lo togliete', uno: 'Scende di 1 a
 
 /* ───────── Le cinque schede ─────────
    Un dado vale base + 1dN; Evade e Block solo 1dN. Effetti: [a chi, cosa, quanto, quando]. */
+const CANTO_X = 'Una riga del canto a turno. Alla sesta, e solo in quel turno, puoi evocare tutto l’arsenale insieme, senza stamina';
 const SCHEDE = {
   alexei: {
     breve: 'Alexei', nome: 'Alexei Rua Kashlana', titolo: 'The Faker', pv: 68, sp: [1, 4], dif: 8,
     skill: [
       { id: 'canto', nome: 'Projection Magecraft', tag: 'Skill 1', costo: 0, speciale: 'canto',
-        x: ['Una riga del canto a turno. Alla sesta Unlimited Blade Works è pronta: evochi tutto l’arsenale insieme, gratis', 'Se evochi un’arma prima, il canto ricomincia'] },
+        x: [CANTO_X, 'Se evochi un’arma prima, il canto ricomincia'] },
       { id: 'hollow', nome: 'The steps of a Hollow', tag: 'Skill 2', costo: 3, base: 2, dado: 8,
         dadi: [{ t: 'evade' }, { t: 'atk', colpo: [['io', 'haste', 1]] }], uso: [['io', 'haste', 2]],
         x: ['All’uso: +2 Haste per il turno dopo', 'II, a segno: +1 Haste'] },
@@ -242,7 +243,7 @@ const SCHEDE = {
       { id: 'rho', nome: 'Rho aias', tag: 'Defense', difesa: 1, costo: 1, base: 0, dado: 8, dadi: [{ t: 'block' }], uso: [['io', 'stamina', 3]],
         x: ['All’uso: +3 stamina'] },
     ],
-    passive: [['Unlimited Bladeworks', 'Ogni turno può evocare un’arma spendendo stamina, ma il canto si interrompe. Finito il canto le evoca tutte insieme, senza stamina, per tutto lo scontro.'], ['A Mysterious Girl', 'Ogni volta che subisce danni: +1 Haste.']],
+    passive: [['Unlimited Bladeworks', 'Ogni turno può evocare un’arma spendendo stamina, ma il canto si interrompe. Appena finisce il canto può evocarle tutte insieme, senza stamina: se chiude il turno senza farlo, l’occasione è persa.'], ['A Mysterious Girl', 'Ogni volta che subisce danni: +1 Haste.']],
   },
   femme: {
     breve: 'Femme', nome: 'Femme Soule', titolo: 'Drunken D.E.M.O.N.', pv: 60, sp: [1, 4], dif: 4, cyber: 1,
@@ -260,7 +261,7 @@ const SCHEDE = {
       { id: 'wave', nome: 'Distracting wave', tag: 'Defense 2', r: 0, annulla: 1, gratis: 1, chiunque: 1, costo: 0, unaVolta: 1, serve: [['inebriata', 1, 'Inebriation']],
         x: ['Annulla l’attacco di un nemico, anche contro un alleato', 'Non consuma l’azione, una volta per scontro'] },
     ],
-    passive: [['The drunk goddess', 'Dopo Alcohol intoxication ottiene Inebriation: +2 a ogni tiro e 1 Drunkenness in più a ogni colpo, per tutto lo scontro.'], ['Resistence to Alcohol', 'La Drunkenness non le abbassa i tiri e l’intossicazione la ferma 1 turno solo.'], ['Cyberware', 'CyberDeck e Ottiche Kiroshi: QuickHack senza consumare l’azione.']],
+    passive: [['The drunk goddess', 'Dopo Alcohol intoxication ottiene Inebriation: +2 a ogni tiro per tutto lo scontro. Ogni suo colpo dà 1 Drunkenness in più, e anche lei ne prende 1 in più quando beve o una sua mossa gliela dà.'], ['Resistence to Alcohol', 'La Drunkenness non le abbassa i tiri e l’intossicazione la ferma 1 turno solo.'], ['Cyberware', 'CyberDeck e Ottiche Kiroshi: QuickHack senza consumare l’azione, a qualsiasi distanza.']],
   },
   mordred: {
     breve: 'Mordred', nome: 'Mordred Pendragon', titolo: 'First Heir of Pendragon', pv: 65, sp: [1, 4], dif: 12,
@@ -313,26 +314,28 @@ const SCHEDE = {
       { id: 'rebel', nome: 'A rebellion to the Will', tag: 'Defense', difesa: 1, costo: 1, base: 0, dado: 12, dadi: [{ t: 'evade' }], uso: [['io', 'stamina', 3]], vinci: [['io', 'reject', 1]],
         x: ['All’uso: +3 stamina', 'Clash vinto: +1 Rejection'] },
     ],
-    passive: [['Blood Edge', 'Il primo colpo della katana in uno scontro dà Enchain: quel nemico prende anche gli status che Rhea infligge ai suoi compagni.'], ['Zetatech Sandevistan', 'Spende stamina per iniziativa, dadi o un Evade in più.'], ['Refuse the Will', 'Quando uccide un nemico: +1 Rejection.'], ['The Sign', 'I: 1 Attack Power Up e 2 Protection a ogni turno. II: 2 e 4.']],
+    passive: [['Blood Edge', 'Il primo colpo della katana in uno scontro dà Enchain: quel nemico prende anche gli status che Rhea infligge ai suoi compagni.'], ['Zetatech Sandevistan', 'Spende stamina per iniziativa, dadi o un Evade in più.'], ['Refuse the Will', 'Quando uccide un nemico: +1 Rejection.'], ['The Sign', 'I: 1 Attack Power Up e 2 Protection a ogni turno. II: 2 e 4, al posto di quelli del primo stadio. Valgono da subito.']],
   },
 };
 
-/* Le armi di Unlimited Blade Works: tirano tutte un d20, sopra il 10 è un direct hit. */
-const ARMI = {
-  arco: { nome: 'Bow of -archer-', costo: 3, x: 'Raddoppia gli effetti delle spade lanciate.', mosse: [] },
-  caladbolg: { nome: 'Caladbolg, the prototype', costo: 2, x: 'Fa scattare tutti gli status del nemico e li cancella.', mosse: [
-    { id: 'calad1', nome: 'Caladbolg: colpisci', scatena: 'colpo', x: ['A segno: scattano tutti gli status del nemico, poi spariscono'] },
-    { id: 'calad2', nome: 'Caladbolg: lancia', scatena: 'diretto', lancia: 1, r: 5, raggio: 2, x: ['Esplode: prende tutti quelli attorno al punto colpito, alleati compresi', 'Direct hit sul primo bersaglio: scattano tutti i suoi status', 'La spada si perde'],
-      opz: [{ id: 'spenta', x: 'Senza far scattare gli status (metà raggio)' }] }] },
-  michael: { nome: 'Michael, the blade of reveal', costo: 1, x: '1 Rupture a colpo; lanciata 5, o 7 con un direct hit.', mosse: [
-    { id: 'mich1', nome: 'Michael: colpisci', rupt: [1, 1], x: ['A segno: 1 Rupture'] },
-    { id: 'mich2', nome: 'Michael: lancia', rupt: [5, 7], lancia: 1, r: 5, x: ['A segno: 5 Rupture, 7 con un direct hit', 'La spada si perde'] }] },
-  camael: { nome: 'Camael, enveloping fire', costo: 4, x: 'Un raggio di fuoco, poi si distrugge.', mosse: [
-    { id: 'cama1', nome: 'Camael: raggio di fuoco', unColpo: 1, r: 5, x: ['Dopo un colpo a segno si distrugge', 'Il Burn non è scritto sulla scheda: si aggiunge a mano'] }] },
-  zafkiel: { nome: 'Zafkiel', costo: 1, x: 'Ogni direct hit dà 1 Temporal Hemorrhage. Finché la tieni in mano puoi sparare i suoi dodici proiettili.', mosse: [
-    { id: 'zafk1', nome: 'Zafkiel: colpisci', emo: 1, x: ['Direct hit: 1 Temporal Hemorrhage'] },
-    { id: 'zafk2', nome: 'Zafkiel: lancia', emo: 1, lancia: 1, r: 5, x: ['Direct hit: 1 Temporal Hemorrhage', 'L’arma si perde'] }] },
-};
+/* Le armi di Unlimited Blade Works: tirano un d20, sopra il 10 è un direct hit. Ogni mossa è una riga come quelle delle schede, più
+   arma: { l: lanciata, si perde; u: si distrugge al primo colpo a segno; s: fa scattare gli status, '' 'colpo' o 'diretto' } */
+const ARMI = (() => {
+  const E = (w, k, n) => ({ w, d: 0, a: 'lui', k, n, q: 0, pk: '', pn: 0 });
+  const R = (id, nome, o = {}) => ({ id, o: '', nome, costo: 0, base: 0, dado: 20, d: ['atk'], e: [], p: 1, g: 0, c: 'lui', f: { area: false, una: false, duro: false, amico: false }, x: '', ...o, arma: { l: 0, u: 0, s: '', ...o.arma } });
+  return {
+    arco: { nome: 'Bow of -archer-', costo: 3, x: 'Raddoppia gli effetti delle armi lanciate.', mosse: [] },
+    caladbolg: { nome: 'Caladbolg, the prototype', costo: 2, x: 'Fa scattare tutti gli status del nemico e li cancella.', mosse: [R('calad1', 'Caladbolg: colpisci', { arma: { s: 'colpo' } }), R('calad2', 'Caladbolg: lancia', { p: 5, g: 2, arma: { l: 1, s: 'diretto' } })] },
+    michael: { nome: 'Michael, the blade of reveal', costo: 1, x: '1 Rupture a colpo; lanciata 5, o 7 con un direct hit.', mosse: [R('mich1', 'Michael: colpisci', { e: [E('colpo', 'rupture', 1)] }), R('mich2', 'Michael: lancia', { p: 5, e: [E('colpo', 'rupture', 5), E('diretto', 'rupture', 2)], arma: { l: 1 } })] },
+    camael: { nome: 'Camael, enveloping fire', costo: 4, x: 'Un raggio di fuoco, poi si distrugge.', mosse: [R('cama1', 'Camael: raggio di fuoco', { p: 5, arma: { u: 1 }, x: 'Il Burn non è scritto sulla scheda: si aggiunge a mano' })] },
+    zafkiel: { nome: 'Zafkiel', costo: 1, x: 'Ogni direct hit dà 1 Temporal Hemorrhage. Finché la tieni in mano puoi sparare i suoi dodici proiettili.', mosse: [R('zafk1', 'Zafkiel: colpisci', { e: [E('diretto', 'emorragia', 1)] }), R('zafk2', 'Zafkiel: lancia', { p: 5, e: [E('diretto', 'emorragia', 1)], arma: { l: 1 } })] },
+  };
+})();
+/* l'arsenale della stanza: quelle di partenza, quelle cambiate e quelle nuove */
+const haArma = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const Arma = k => haArma(Arma.mie, k) ? Arma.mie[k] : haArma(ARMI, k) ? ARMI[k] : null;
+Arma.mie = {};
+Arma.tutte = () => [...Object.keys(ARMI), ...Object.keys(Arma.mie).filter(k => !haArma(ARMI, k))];
 /* I dodici proiettili di Zafkiel, come le ore di un orologio. su: chi può riceverlo ('io' solo Alexei, 'altri' tutti tranne lui); rotto: parte solo con il
    permesso del master; chiede: è una domanda al master; perso: non si può usare mai. */
 const PROIETTILI = [
@@ -373,7 +376,7 @@ const MODELLI = [
      f: { area (più bersagli a scelta), una, duro, amico }, x: testo (solo skill speciali) } */
 const Righe = (() => {
   const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'], TIPI = ['atk', 'evade', 'block'];
-  const QUANDO = { uso: 'Quando la usi', colpo: 'A segno', vinci: 'Se vinci il clash', perdi: 'Se perdi il clash', uccide: 'Se uccidi' };
+  const QUANDO = { uso: 'Quando la usi', colpo: 'A segno', diretto: 'Con un direct hit (più di 10)', vinci: 'Se vinci il clash', perdi: 'Se perdi il clash', uccide: 'Se uccidi' };
   const PAGA = { st: 'stamina', mana: 'Mana loading', charge: 'Charge', funny: 'Funny', insanity: 'Insanity', poise: 'Poise', reject: 'Rejection' };
   const COSE = { danno: 'danni in più', cura: 'PV curati', stamina: 'stamina', bonus: 'a ogni dado', burst: 'Tremor Burst' };
   const FISSE = ['finale', 'katana', 'distrugge', 'ritorce', 'veloce', 'tag'];
@@ -412,7 +415,7 @@ const Righe = (() => {
     if (D.uno) return `${n}${z.n > 1 ? ` per ${z.n} turni` : ''}${io ? ' a te' : ''}${dopo}`;
     return (io ? (D.su === 'io' ? `+${z.n} ${n}` : `tu prendi ${z.n} ${n}`) : `${z.n} ${n}${D.su === 'io' ? ' al bersaglio' : ''}`) + dopo;
   }
-  const quando = z => ({ uso: 'All’uso', colpo: 'A segno', vinci: 'Clash vinto', perdi: 'Clash perso', uccide: 'Se uccide' })[z.w];
+  const quando = z => ({ uso: 'All’uso', colpo: 'A segno', diretto: 'Direct hit', vinci: 'Clash vinto', perdi: 'Clash perso', uccide: 'Se uccide' })[z.w];
   /* un effetto in una frase */
   const dire = z => z.pk ? `A scelta${z.w === 'colpo' ? ', se va a segno' : ''}, ${z.pn} ${PAGA[z.pk]}: ${cosa(z)}` : `${z.d ? `${ROM[z.d]}, ${quando(z).toLowerCase()}` : quando(z)}: ${cosa(z)}`;
   function testi(r, k) {
@@ -427,6 +430,10 @@ const Righe = (() => {
     if (r.f.duro) t.push('Unbreakable: colpisce anche se perde il clash');
     if (r.f.una) t.push('Una volta per scontro');
     if (r.f.amico) t.push('Nel suo turno può usarla su un alleato vicino: prende tutto lui');
+    if (r.arma) {
+      if (r.arma.s) t.push(r.arma.s === 'colpo' ? 'A segno: scattano tutti gli status del nemico, poi spariscono' : 'Direct hit sul primo bersaglio: scattano tutti i suoi status, poi spariscono');
+      if (r.arma.u) t.push('Dopo un colpo a segno si distrugge'); if (r.arma.l) t.push('L’arma si perde');
+    }
     if (r.x) t.push(...r.x.split('\n').map(s => s.trim()).filter(Boolean));
     return t;
   }
@@ -440,12 +447,13 @@ const Righe = (() => {
     const k = { id: r.id, nome: r.nome, costo: r.costo, base: r.base, dado: r.dado, r: r.p, raggio: r.g, centro: r.c, amico: r.f.amico ? 1 : 0, area: r.f.area && !r.g ? 1 : 0, unaVolta: r.f.una ? 1 : 0 };
     if (k0) for (const f of FISSE) if (k0[f]) k[f] = k0[f];
     const eff = z => [z.a, z.k, z.n, z.q ? 'dopo' : undefined], prendi = f => { const l = r.e.filter(f).map(eff); return l.length ? l : undefined; };
-    if (r.d.length) k.dadi = r.d.map((t, i) => { const z = { t }; if (t === 'atk' && r.f.duro) z.duro = 1; if (t === 'atk') z.colpo = prendi(x => x.w === 'colpo' && !x.pk && (!x.d || x.d === i + 1)); z.vinci = prendi(x => x.w === 'vinci' && !x.pk && x.d === i + 1); return z; });
+    if (r.d.length) k.dadi = r.d.map((t, i) => { const z = { t }; if (t === 'atk' && r.f.duro) z.duro = 1; if (t === 'atk') { z.colpo = prendi(x => x.w === 'colpo' && !x.pk && (!x.d || x.d === i + 1)); z.diretto = prendi(x => x.w === 'diretto' && (!x.d || x.d === i + 1)); } z.vinci = prendi(x => x.w === 'vinci' && !x.pk && x.d === i + 1); return z; });
     k.uso = prendi(x => x.w === 'uso' && !x.pk && x.k !== 'bonus');
     k.vinci = prendi(x => x.w === 'vinci' && !x.pk && !x.d); k.perdi = prendi(x => x.w === 'perdi' && !x.pk); k.uccide = prendi(x => x.w === 'uccide' && !x.pk);
     k.fisso = r.e.filter(x => x.k === 'bonus' && !x.pk).reduce((a, x) => a + x.n, 0);
     k.opz = r.e.map((z, i) => { if (!z.pk) return null; const p = { [z.pk]: z.pn }, x = `${z.pn} ${PAGA[z.pk]}: ${cosa(z)}`; return z.w === 'colpo' ? { id: 'o' + i, x: 'Se va a segno, ' + x, alColpo: p, colpo: [eff(z)] } : z.k === 'bonus' ? { id: 'o' + i, x, paga: p, bonus: z.n } : { id: 'o' + i, x, paga: p, fa: [eff(z)] }; }).filter(Boolean);
     if (!r.d.length && r.e.some(z => z.a === 'lui' && z.w === 'uso')) k.bersaglio = 1;
+    if (r.arma) { k.tag = 'Arma'; k.lancia = r.arma.l ? 1 : 0; k.unColpo = r.arma.u ? 1 : 0; k.scatena = r.arma.s; if (r.arma.s === 'diretto' && r.g) k.opz.push({ id: 'spenta', x: 'Senza far scattare gli status (metà raggio)' }); }
     k.x = testi(r, k);
     return k;
   }
@@ -456,10 +464,12 @@ const Righe = (() => {
     r = r || {}; const k0 = origine(r.o), o = k0 ? r.o : '';
     const q = { id: o ? o.split(':')[1] : /^[a-z][a-z0-9]{0,11}$/.test(r.id) ? r.id : 'r' + i, o, nome: String(r.nome || '').trim().slice(0, 60) || 'Attacco', costo: intero(r.costo, 0, 99, 0), base: intero(r.base, 0, 99, 0), dado: intero(r.dado, 1, 999, 6), p: intero(r.p, 0, 99, k0 ? portata(k0) : 1), g: intero(r.g, 0, 20, k0 ? k0.raggio || 0 : 0), c: r.c === 'io' || r.c === 'lui' ? r.c : (k0 && k0.centro) || 'lui',
       d: (Array.isArray(r.d) ? r.d : []).filter(t => TIPI.includes(t)).slice(0, 8), e: [], f: { area: !!(r.f && r.f.area && !(k0 && k0.raggio)), una: !!(r.f && r.f.una), duro: !!(r.f && r.f.duro), amico: r.f && r.f.amico != null ? !!r.f.amico : !!(k0 && k0.amico) }, x: String(r.x || '').slice(0, 600) };
+    if (o === 'alexei:canto') q.x = q.x.replace('Una riga del canto a turno. Alla sesta Unlimited Blade Works è pronta: evochi tutto l’arsenale insieme, gratis', CANTO_X);
+    if (r.arma) q.arma = { l: r.arma.l ? 1 : 0, u: r.arma.u ? 1 : 0, s: ['colpo', 'diretto'].includes(r.arma.s) ? r.arma.s : '' };
     q.e = (Array.isArray(r.e) ? r.e : []).slice(0, 16).filter(z => z && ha(QUANDO, z.w) && (ha(COSE, z.k) || Stato(z.k))).map(z => {
       if (z.k === 'bonus') z = { ...z, w: 'uso' };
       const pk = ha(PAGA, z.pk) && (z.w === 'uso' || z.w === 'colpo') ? z.pk : '';
-      return { w: z.w, d: z.w === 'colpo' || z.w === 'vinci' ? Math.min(intero(z.d, 0, 8, 0), q.d.length) : 0, a: z.a === 'io' || z.k === 'bonus' ? 'io' : 'lui', k: z.k, n: intero(z.n, 1, 99, 1), q: z.q && Stato(z.k) ? 1 : 0, pk, pn: pk ? intero(z.pn, 1, 99, 1) : 0 };
+      return { w: z.w, d: z.w === 'colpo' || z.w === 'vinci' || z.w === 'diretto' ? Math.min(intero(z.d, 0, 8, 0), q.d.length) : 0, a: z.a === 'io' || z.k === 'bonus' ? 'io' : 'lui', k: z.k, n: intero(z.n, 1, 99, 1), q: z.q && Stato(z.k) ? 1 : 0, pk, pn: pk ? intero(z.pn, 1, 99, 1) : 0 };
     });
     return q;
   }
@@ -523,7 +533,7 @@ const Motore = (() => {
   function gittata(u, sk, opz) {
     opz = opz || {}; let r = sk.r ?? (sk.speciale || sk.annulla ? 0 : 1), raggio = sk.raggio || 0;
     if (sk.id === 'libero') r = opz.lontano ? LONTANO : 1;
-    if (sk.id === 'calad2') { raggio = u.cala || 2; if (opz.spenta) raggio = Math.max(1, Math.floor(raggio / 2)); }
+    if (sk.id === 'calad2') raggio = raggio && Math.max(1, (u.cala || 2) + raggio - 2); if (opz.spenta) raggio = Math.max(1, Math.floor(raggio / 2));
     return { r, raggio, centro: sk.centro || 'lui' };
   }
   const muroIn = (x, y) => { const z = S.mappa.z[kk(x, y)]; return !!z && z.t === 'muro'; };
@@ -589,7 +599,7 @@ const Motore = (() => {
   const soloDifesa = sk => !!sk.dadi && !sk.dadi.some(z => z.t === 'atk');
   function skillDi(u) {
     const f = schedaDi(u), l = f && f.sk ? f.sk.map(compila) : u.sch ? SCHEDE[u.sch].skill.slice() : [];
-    for (const k of u.armi || []) for (const m of ARMI[k].mosse) l.push({ base: 0, dado: 20, dadi: [{ t: 'atk' }], costo: 0, arma: k, tag: 'Arma', ...m });
+    for (const k of u.armi || []) for (const m of (Arma(k) || { mosse: [] }).mosse) l.push({ ...compila(m), arma: k });
     l.push(LIBERO);
     return l;
   }
@@ -610,6 +620,7 @@ const Motore = (() => {
     if (conta(u, 'bloccato')) return 'È fermo nel tempo';
     if (conta(u, 'fermo')) return 'È in stun';
     if (modo === 'attacco' && sk.annulla) return 'Solo quando ti attaccano';
+    if (sk.speciale === 'canto' && u.ubw === 3) return 'L’occasione di Unlimited Blade Works è già passata';
     if (sk.speciale === 'canto' && u.canto >= 6) return 'Il canto è già finito';
     if (modo === 'attacco' && soloDifesa(sk) && !(sk.uso || []).length && !(sk.opz || []).length) return 'Da sola, nel tuo turno, non fa niente';
     if (modo === 'risposta' && !sk.dadi && !sk.annulla) return 'Non ha dadi per il clash';
@@ -632,12 +643,17 @@ const Motore = (() => {
   /* tocca a lui, ma l'azione è già andata: può solo muoversi, sparare un proiettile o finire il turno */
   const soloMosse = u => !!u && ((!!S.mano && S.mano.id === u.id && !!S.mano.f) || !u.vel.length);
   const agisce = u => { if (attuale() !== u.id) no('Non è il suo turno.'); if (soloMosse(u)) no('L’azione è già usata: adesso può solo muoversi o finire il turno.'); };
-  const resta = u => vivo(u) && !inerte(u) && (puoMuoversi(u) || PROIETTILI.some(P => !motivoP(u, P)));
+  const resta = u => vivo(u) && !inerte(u) && (u.ubw === 1 || puoMuoversi(u) || PROIETTILI.some(P => !motivoP(u, P)));
   /* dopo ogni mossa: chi non può fare più niente lascia il turno al prossimo */
   function sistema() {
     if (S.fase !== 'gioco' || vincitore()) { S.mano = null; return; } if (S.attacco || S.scelta) return;
     if (S.mano) { const h = S.unita[S.mano.id], t = turni()[0]; if (!h || !vivo(h) || inerte(h) || (S.mano.f ? !resta(h) || (t && !t[4] && t[0] === h.id) : !h.vel.length)) S.mano = null; }
     for (let t; !S.mano && (t = turni()[0]) && t[4] && !resta(S.unita[t[0]]);) S.unita[t[0]].solo = null;
+    /* finito il canto, l'arsenale si evoca in quel turno o mai più: ubw 1 si può adesso, 2 evocato, 3 occasione persa */
+    for (const u of tutti()) if (u.sch === 'alexei') {
+      const suo = attuale() === u.id; if (u.canto >= 6 && !u.ubw && suo) u.ubw = 1;
+      if (u.ubw === 1 && !suo) { u.ubw = 3; u.canto = 0; scrivi({ k: 'nota', da: u.nome, l: u.lato, x: 'chiude il turno senza evocare l’arsenale: l’occasione di Unlimited Blade Works è persa' }); }
+    }
   }
 
   /* ── Zafkiel ── */
@@ -683,14 +699,15 @@ const Motore = (() => {
   }
   /* Caladbolg: 2 caselle, una in più per ogni riga di canto già detta, 6 dentro Unlimited Blade Works */
   const raggioCala = u => u.canto >= 6 ? 6 : Math.min(6, 2 + (u.canto || 0));
+  const raggioLancio = u => { const m = (Arma('caladbolg') || { mosse: [] }).mosse.find(x => x.id === 'calad2'); return m && m.g ? Math.max(1, raggioCala(u) + m.g - 2) : 0; };
   function extraDi(u) {
     if (!vivo(u) || S.fase !== 'gioco' || conta(u, 'bloccato')) return [];
     const l = [], st = n => u.stMax != null && u.st < n ? `Servono ${n} stamina, ne hai ${u.st}` : '';
     const cy = conta(u, 'nocyber') ? 'Cyberware spento' : conta(u, 'fermo') ? 'È in stun' : '';
     if (u.sch === 'alexei') {
       const fermo = conta(u, 'fermo') ? 'È in stun' : '', gia = u.evocata === S.turno;
-      if (u.canto >= 6) l.push({ id: 'ubw', nome: 'Unlimited Blade Works', costo: 0, x: 'Evochi tutto l’arsenale insieme, senza stamina', no: Object.keys(ARMI).every(k => u.armi.includes(k)) ? 'Hai già tutte le armi' : gia ? 'Una volta a turno' : fermo });
-      else for (const k in ARMI) l.push({ id: 'arma:' + k, nome: 'Evoca ' + ARMI[k].nome, costo: ARMI[k].costo, x: ARMI[k].x + (k === 'caladbolg' ? ` Lanciata, adesso esplode per ${raggioCala(u)} caselle.` : '') + (u.canto ? ' Il canto si interrompe.' : ''), no: u.armi.includes(k) ? 'Già evocata' : gia ? 'Una sola arma a turno' : fermo || st(ARMI[k].costo) });
+if (u.ubw === 1) l.push({ id: 'ubw', nome: 'Unlimited Blade Works', costo: 0, x: 'Evochi tutto l’arsenale insieme, senza stamina. Solo adesso: se chiudi il turno, l’occasione è persa', no: fermo });
+      else for (const k of Arma.tutte()) { const W = Arma(k), g = k === 'caladbolg' ? raggioLancio(u) : 0; l.push({ id: 'arma:' + k, nome: 'Evoca ' + W.nome, costo: W.costo, x: W.x + (g ? ` Lanciata, adesso esplode per ${g} caselle.` : '') + (u.canto && u.ubw !== 2 ? ' Il canto si interrompe.' : ''), no: u.armi.includes(k) ? 'Già evocata' : gia ? 'Una sola arma a turno' : fermo || st(W.costo) }); }
     }
     if (u.sch === 'femme') {
       l.push({ id: 'short', nome: 'QuickHack: Short Circuit', costo: 2, x: '10 danni e 2 Shock a chi ha cyberware', bers: 'cyber', no: cy || st(2) });
@@ -716,6 +733,11 @@ const Motore = (() => {
   const scrivi = e => { const chi = e.da && tutti().find(u => u.nome === e.da); S.registro.push({ i: ++S.ri, t: S.turno, ...e, ...(chi && nascosto(chi) ? { segr: 1 } : {}) }); if (S.registro.length > 36) S.registro.splice(0, S.registro.length - 36); };
 
   /* ── dare status, curare, ferire ── */
+  /* The Sign: lo stadio nuovo prende il posto di quello vecchio, non si somma */
+  function segnoSu(u) {
+    u.t = u.t.filter(x => !x.sg); if (!u.sign || S.fase !== 'gioco') return;
+    for (const [k, n] of [['atkup', u.sign], ['protection', u.sign * 2]]) { const q = u.t.length; dai(u, k, n, 'inizio'); if (u.t.length > q) u.t[u.t.length - 1].sg = 1; }
+  }
   const maxDi = (u, k) => k === 'insanity' && u.sch !== 'nice' ? 6 : (Stato(k) || {}).max || 999;
   /* quanto pesano gli attacchi su chi è stato colpito da Bet (doppio) o da Gimel (triplo) */
   const volte = u => (conta(u, 'lento') ? 2 : 1) * (conta(u, 'fragile') ? 3 : 1);
@@ -738,6 +760,7 @@ const Motore = (() => {
       const z = (u.vel.length ? S.turno : S.turno + 1) + n - 1; ferma(u); u.t.push({ k, n: 1, da: S.turno, fino: z }); nota(u, `fermo nel tempo${z > S.turno ? ' fino alla fine del turno dopo' : ''}`); return;
     }
     const D = Stato(k); if (!D) return;
+    if (k === 'drunk' && n > 0 && da === u && u.sch === 'femme' && u.inebriata) n++;   // Inebriation: 1 in più anche a lei
     if (D.t) {
       let a = S.turno, z = S.turno;
       if (q === 'dopo') a = z = S.turno + 1;
@@ -766,7 +789,7 @@ const Motore = (() => {
     if (k === 'tremor' && ora >= 15) burst(u);
     if (k === 'emorragia' && ora >= 10) { delete u.s.emorragia; burst(u); }
     if (k === 'sinking' && ora >= 20) { delete u.s.sinking; if (u.umano) dai(u, 'panico', 2); else { u.triplo = true; nota(u, 'il prossimo attacco gli fa il triplo'); } }
-    if (k === 'reject') while ((u.s.reject || 0) >= 3 && (u.sign || 0) < 2) { u.s.reject -= 3; if (!u.s.reject) delete u.s.reject; u.sign = (u.sign || 0) + 1; nota(u, `sblocca The Sign ${'I'.repeat(u.sign)}`); }
+    if (k === 'reject') while ((u.s.reject || 0) >= 3 && (u.sign || 0) < 2) { u.s.reject -= 3; if (!u.s.reject) delete u.s.reject; u.sign = (u.sign || 0) + 1; nota(u, `sblocca The Sign ${'I'.repeat(u.sign)}`); segnoSu(u); }
     if (k === 'drunk' && ora >= 5) {
       const fem = u.sch === 'femme';
       delete u.s.drunk;
@@ -879,9 +902,9 @@ const Motore = (() => {
     X.colpi++; X.colpiTot++;
     const bow = (X.u.armi || []).includes('arco') && X.sk.lancia ? 2 : 1;
     if (X.sk.scatena && vivo(b) && !X.opz.spenta && (X.sk.scatena === 'colpo' || (v > 10 && X.primo === b))) { if (X.sk.scatena === 'diretto') nota(b, 'direct hit'); t += scatenaStatus(b, bow, X.u); }
-    if (X.sk.rupt) { if (X.sk.lancia && v > 10) nota(b, 'direct hit'); dai(b, 'rupture', X.sk.rupt[v > 10 ? 1 : 0] * bow, '', X.u); }
-    if (X.sk.emo && v > 10) { nota(b, 'direct hit'); dai(b, 'emorragia', X.sk.emo * bow, '', X.u); }
-    effetti(x.colpo, X.u, b);
+    const doppi = l => bow > 1 ? (l || []).map(([a, k, n, q]) => [a, k, a === 'lui' ? n * bow : n, q]) : l;
+    effetti(doppi(x.colpo), X.u, b);
+    if (x.diretto && v > 10) { nota(b, 'direct hit'); effetti(doppi(x.diretto), X.u, b); }
     if (X.sk.veloce && X.u.ini > 6) dai(b, 'bleed', X.sk.veloce, '', X.u);
     for (const o of X.alColpo.splice(0)) {
       if (Object.keys(o.alColpo).every(k => (X.u.s[k] || 0) >= o.alColpo[k])) { paga(X.u, o.alColpo); effetti(o.colpo, X.u, b); } else nota(X.u, 'non ha abbastanza Charge');
@@ -1001,7 +1024,7 @@ const Motore = (() => {
     return v;
   }
   const SPECIALI = {
-    canto(u) { u.canto = lim((u.canto || 0) + 1, 0, 6); nota(u, u.canto < 6 ? `riga ${u.canto} di 6 del canto` : 'Unlimited Blade Works è pronta'); },
+    canto(u) { u.canto = lim((u.canto || 0) + 1, 0, 6); if (u.canto >= 6) u.ubw = 1; nota(u, u.canto < 6 ? `riga ${u.canto} di 6 del canto` : 'finisce il canto: adesso può evocare tutto l’arsenale'); },
     risate(u, b, e) {
       const a = d(4), c = d(6); e.dadi.push(['1d4', a], ['1d6', c]);
       dai(u, 'funny', a * 2); dai(b[0], 'insanity', c + (u.friend || 0), '', u); dai(u, 'atkup', 1);
@@ -1046,7 +1069,7 @@ const Motore = (() => {
       ferma(u); u.bonusU = false; u.mosse = 0; u.spari = 0;
       if (conta(u, 'bloccato')) { u.velT = []; u.ini = 0; continue; }
       if (u.sch === 'mordred') dai(u, 'mana', 1);
-      if (u.sign) { dai(u, 'atkup', u.sign, 'inizio'); dai(u, 'protection', u.sign * 2, 'inizio'); }
+      if (u.sign) segnoSu(u);
       if (u.follia) { dai(u, 'atkup', 1, 'inizio'); dai(u, 'haste', 1); }
       if (u.crollo) { u.crollo = false; if (d(2) === 1) { nota(u, 'circuiti surriscaldati'); u.t.push({ k: 'fermo', n: 1, da: S.turno, fino: S.turno }); } else dai(u, 'funny', 2); }
       iniziativa(u);
@@ -1078,11 +1101,15 @@ const Motore = (() => {
   /* ── unità ── */
   const vuota = o => ({ id: 'u' + (++S.ui), chi: '', sch: '', umano: true, cyber: false, st: null, stMax: null, s: {}, t: [], vel: [], velT: [], tieni: [], solo: null, azMax: 1, mov: 1, mosse: 0, ini: 0, sorte: 0, usate: {}, armi: [], ...o });
   function entraInCampo(u) {
-    S.unita[u.id] = u;
-    if (S.fase !== 'gioco') rifaiOrdine();
-    else if (pvp()) { u.fuori = true; u.dopo = true; scrivi({ k: 'nota', da: u.nome, l: u.lato, x: 'entra dal prossimo scontro' }); }
-    else { iniziativa(u); riordina(); if (S.regole.mappa) metti(u); }
+    const ora = S.fase === 'gioco' ? attuale() : null; S.unita[u.id] = u;
+    if (S.fase !== 'gioco') rifaiOrdine(); else scende(u, ora);
     return u;
+  }
+  /* a scontro iniziato: tira subito la Speed e gioca già in questo turno. Chi stava agendo finisce il suo, anche se il nuovo è più veloce */
+  function scende(u, ora) {
+    iniziativa(u); u.entrato = S.turno; riordina(); if (S.regole.mappa) metti(u);
+    if (ora && !S.mano && S.unita[ora] && attuale() !== ora) S.mano = { id: ora, f: S.unita[ora].vel.length ? 0 : 1 };
+    scrivi({ k: 'nota', da: u.nome, l: u.lato, x: `entra in campo, Speed ${u.ini}` });
   }
   function unico(nome) {
     const c = new Set(tutti().map(u => u.nome)); if (!c.has(nome)) return nome;
@@ -1111,8 +1138,10 @@ const Motore = (() => {
       pas: (Array.isArray(x.pas) ? x.pas : []).slice(0, 8).filter(p => Array.isArray(p) && String(p[0] || '').trim()).map(p => [String(p[0]).trim().slice(0, 60), String(p[1] || '').trim().slice(0, 600)]),
       img: /^[0-9a-f]{16}$/.test(x.img) ? x.img : '', sk: Righe.pulisciTutte(x.sk || (x.att || []).map(Righe.daVecchio)) };
   }
-  const VERSIONE = 5;
-  const nuovo = codice => ({ v: VERSIONE, modo: 'pvp', codice, ep: 1, n: 0, host: '', persone: {}, unita: {}, ordine: [], schede: {}, segreti: [], status: {}, icone: {}, mappa: { c: 8, r: 8, z: {}, buio: {} }, turno: 0, fase: 'prima', attacco: null, scelta: null, mano: null, richieste: [], registro: [], ri: 0, ui: 0, regole: { finaleClash: true, poiseZero: false, vitaNascosta: false, mappa: true, passo: 1, proiettili: 1 } });
+  /* un'arma di Alexei, nuova o cambiata */
+  function pulisciArma(x) { x = x || {}; return { nome: String(x.nome || '').trim().slice(0, 60) || 'Arma nuova', costo: intero(x.costo, 0, 99, 1), x: String(x.x || '').trim().slice(0, 300), mosse: Righe.pulisciTutte((Array.isArray(x.mosse) ? x.mosse : []).slice(0, 6).map(r => ({ ...r, o: '', arma: (r && r.arma) || {} }))) }; }
+  const VERSIONE = 6;
+  const nuovo = codice => ({ v: VERSIONE, modo: 'pvp', codice, ep: 1, n: 0, host: '', persone: {}, unita: {}, ordine: [], schede: {}, armi: {}, segreti: [], status: {}, icone: {}, mappa: { c: 8, r: 8, z: {}, buio: {} }, turno: 0, fase: 'prima', attacco: null, scelta: null, mano: null, richieste: [], registro: [], ri: 0, ui: 0, regole: { finaleClash: true, poiseZero: false, vitaNascosta: false, mappa: true, passo: 1, proiettili: 1 } });
 
   /* ── azioni ── */
   const haMaster = () => Object.values(S.persone).some(p => p.master && !p.via);
@@ -1151,7 +1180,7 @@ const Motore = (() => {
       if (!SCHEDE[m.sch]) no('Scheda sconosciuta.');
       let u = tutti().find(x => x.sch === m.sch);
       if (u && u.chi && u.chi !== cid && S.persone[u.chi] && S.persone[u.chi].on) no(`${u.nome} è già di ${nomeDi(u.chi)}.`);
-      if (!u) { const c = SCHEDE[m.sch]; u = entraInCampo(vuota({ sch: m.sch, nome: c.breve, lato: 'voi', ...numeri(m.sch), umano: c.umano !== false, cyber: !!c.cyber })); u.pv = u.pvMax; u.st = u.stMax; }
+      if (!u) { const c = SCHEDE[m.sch]; const n = numeri(m.sch); u = entraInCampo(vuota({ sch: m.sch, nome: c.breve, lato: 'voi', ...n, pv: n.pvMax, st: n.stMax, chi: cid, umano: c.umano !== false, cyber: !!c.cyber })); }
       u.chi = cid;
     },
     prendiU(cid, m) {
@@ -1180,6 +1209,14 @@ const Motore = (() => {
       if (u) applica(u, numeri(m.sch));
       scrivi({ k: 'nota', da: '', l: '', x: `${nomeDi(cid)} ${m.dati ? 'ha cambiato la scheda di' : 'ha rimesso la scheda originale di'} ${SCHEDE[m.sch].breve}` });
     },
+    /* un'arma dell'arsenale: dati nuovi, oppure niente per toglierla (o rimettere com'era quella di partenza) */
+    arma(cid, m) {
+      const k = String(m.k || ''), base = haArma(ARMI, k), u = tutti().find(x => x.sch === 'alexei'), c = Arma(k); if (!base && !/^a[0-9a-z]{6,10}$/.test(k)) no('Arma sconosciuta.');
+      if (u && !comanda(cid, u)) no('Le armi le cambia chi gioca Alexei, o il master.'); if (S.attacco) no('Prima va chiusa la mossa in corso.');
+      if (!m.dati) { if (!c) return; delete S.armi[k]; if (!base && u) u.armi = u.armi.filter(x => x !== k); }
+      else { if (!c && Object.keys(S.armi).filter(x => !haArma(ARMI, x)).length >= 20) no('Ci sono già 20 armi nuove: toglietene qualcuna.'); portaStati(m.dati.stati, cid); S.armi[k] = pulisciArma(m.dati); }
+      scrivi({ k: 'nota', da: '', l: '', x: `${nomeDi(cid)} ${m.dati ? (c ? 'ha cambiato' : 'ha aggiunto all’arsenale') : base ? 'ha rimesso com’era' : 'ha tolto dall’arsenale'} ${m.dati ? S.armi[k].nome : base ? ARMI[k].nome : c.nome}` });
+    },
     /* solo le etichette dei personaggi segreti: il contenuto gira cifrato, a parte */
     segreti(cid, m) {
       if (m.via) S.segreti = S.segreti.filter(x => x !== m.via);
@@ -1198,8 +1235,13 @@ const Motore = (() => {
     /* '' da solo, '1' '2' '3' una squadra, 'fuori' a guardare */
     squadra(cid, m) {
       const u = S.unita[m.id] || no('Non c’è più.'); if (u.lato !== 'voi') return;
-      if (!daMaster(cid) && !(u.chi === cid && S.fase === 'prima')) no('Lo decide il master.');
-      if (S.fase !== 'prima') no('Si cambia prima dello scontro.');
+      if (S.fase !== 'prima') {
+        /* a scontro iniziato: chi guardava può entrare, e chi è appena entrato sceglie la squadra */
+        if (!daMaster(cid) && !(u.chi === cid && (u.fuori || u.entrato === S.turno))) no('Lo decide il master.');
+        if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.'); if (m.v === 'fuori') no('A scontro iniziato si può solo togliere dal campo.');
+        const ora = attuale(), entra = u.fuori; u.fuori = u.dopo = false; u.sq = ['1', '2', '3'].includes(m.v) ? m.v : ''; if (entra) scende(u, ora); else riordina(); return;
+      }
+      if (!daMaster(cid) && u.chi !== cid) no('Lo decide il master.');
       u.fuori = m.v === 'fuori'; u.dopo = false; u.sq = ['1', '2', '3'].includes(m.v) ? m.v : ''; rifaiOrdine();
     },
     inizia(cid) {
@@ -1302,12 +1344,12 @@ const Motore = (() => {
     extra(cid, m) {
       const u = S.unita[m.chi]; if (!comanda(cid, u)) no('Questo personaggio non è tuo.'); if (S.attacco || S.scelta) no('Prima va chiusa la mossa in corso.');
       const x = extraDi(u).find(z => z.id === m.id) || no('Non si può usare adesso.'); if (x.no) no(x.no + '.');
-      const T = S.unita[m.bers]; if (x.bers) { if (!vivo(T)) no('Scegli un bersaglio.'); if (x.bers === 'cyber' && !T.cyber) no(`${T.nome} non ha cyberware.`); if (x.id === 'short' && conta(T, 'nocyber')) no('Il suo cyberware è spento.'); const y = intoccabile(T) || perche(u, T, LONTANO); if (y) no(y); }
+      const T = S.unita[m.bers]; if (x.bers) { if (!vivo(T)) no('Scegli un bersaglio.'); if (x.bers === 'cyber' && !T.cyber) no(`${T.nome} non ha cyberware.`); if (x.id === 'short' && conta(T, 'nocyber')) no('Il suo cyberware è spento.'); const y = intoccabile(T); if (y) no(y); }
       const e = { k: 'mossa', da: u.nome, l: u.lato, id: u.id, sk: x.nome, dadi: [], n: [] }; N = e.n; uccisi = [];
       if (x.costo && u.stMax != null) u.st -= x.costo;
       const [a, b] = m.id.split(':');
-      if (a === 'arma') { u.armi.push(b); u.evocata = S.turno; if (b === 'caladbolg') u.cala = raggioCala(u); if (u.canto) { u.canto = 0; nota(u, 'il canto si interrompe'); } }
-      if (a === 'ubw') { u.evocata = S.turno; u.cala = 6; for (const k in ARMI) if (!u.armi.includes(k)) u.armi.push(k); nota(u, 'evoca tutto l’arsenale'); }
+      if (a === 'arma') { u.armi.push(b); u.evocata = S.turno; if (b === 'caladbolg') u.cala = raggioCala(u); if (u.canto && u.ubw !== 2) { u.canto = 0; nota(u, 'il canto si interrompe'); } }
+      if (a === 'ubw') { u.evocata = S.turno; u.cala = 6; u.ubw = 2; for (const k of Arma.tutte()) if (!u.armi.includes(k)) u.armi.push(k); nota(u, 'evoca tutto l’arsenale'); }
       if (a === 'short') { ferita(T, Math.max(0, 10 * volte(T) - conta(T, 'protection')), u, { sempre: t => `${t} danni` }); dai(T, 'shock', 2, '', u); }
       if (a === 'malf') dai(T, 'nocyber', 3, '', u);
       if (a === 'corsa') dai(u, 'haste', 2);
@@ -1360,7 +1402,7 @@ const Motore = (() => {
       else if (m.cosa === 'status' && Stato(m.k)) { if (n > 0) dai(u, m.k, n); else { togliStatus(u, m.k); nota(u, `via ${nomeSt(m.k)}`); } }
       else if (m.cosa === 'campo') {
         const max = { canto: 6, sign: 2, inebriata: 1, follia: 3, friend: 20, enchain: 1, cyber: 1, copia: 1 }[m.k]; if (max == null) return;
-        const v = lim(+(u[m.k] || 0) + n, 0, max); u[m.k] = m.k === 'inebriata' || m.k === 'cyber' ? !!v : v; if (m.k === 'follia') u.folliaDa = S.turno; nota(u, `${{ canto: 'canto', sign: 'The Sign', inebriata: 'Inebriation', follia: 'Madness', friend: 'F.R.I.E.N.D.', enchain: 'Enchain', cyber: 'cyberware', copia: 'copia di Het' }[m.k]}: ${v}`);
+        const v = lim(+(u[m.k] || 0) + n, 0, max); u[m.k] = m.k === 'inebriata' || m.k === 'cyber' ? !!v : v; if (m.k === 'follia') u.folliaDa = S.turno; if (m.k === 'canto') u.ubw = 0; if (m.k === 'sign') segnoSu(u); nota(u, `${{ canto: 'canto', sign: 'The Sign', inebriata: 'Inebriation', follia: 'Madness', friend: 'F.R.I.E.N.D.', enchain: 'Enchain', cyber: 'cyberware', copia: 'copia di Het' }[m.k]}: ${v}`);
       } else return;
       uccisi = []; if (e.n.length) scrivi(e);
     },
@@ -1426,7 +1468,7 @@ const Motore = (() => {
 
   return {
     Stop, nuovo, STATI: () => S,
-    leggi(s) { S = s; if (!s.richieste) s.richieste = []; Stato.miei = s.status || {}; Stato.foto = s.icone || {}; return this; },
+    leggi(s) { S = s; if (!s.richieste) s.richieste = []; Stato.miei = s.status || {}; Stato.foto = s.icone || {}; Arma.mie = s.armi || {}; return this; },
     /* quello che possono sapere i giocatori: via le pedine invisibili e quello che sta sotto le parti nascoste */
     pubblico(s) {
       this.leggi(s); const h = tutti().filter(nascosto), scuro = Object.keys(S.mappa.z).some(k => S.mappa.buio[k]);
@@ -1439,9 +1481,10 @@ const Motore = (() => {
       this.leggi(s); return q;
     },
     /* uno stato salvato da una versione precedente */
-    aggiorna(s) { delete s.coperto; delete s.aperto; delete s.pronto; if (!s.modo) s.modo = 'pve'; s.schede = s.schede || {}; s.segreti = s.segreti || []; s.status = s.status || {}; Stato.miei = s.status; s.icone = s.icone || {}; Stato.foto = s.icone; s.mappa = s.mappa || { c: 8, r: 8, z: {}, buio: {} }; s.regole = { mappa: true, passo: 1, proiettili: 1, ...s.regole }; delete s.regole.muoviGratis; s.mano = s.mano || null; s.richieste = s.richieste || [];
+    aggiorna(s) { delete s.coperto; delete s.aperto; delete s.pronto; if (!s.modo) s.modo = 'pve'; s.schede = s.schede || {}; s.segreti = s.segreti || []; s.status = s.status || {}; Stato.miei = s.status; s.icone = s.icone || {}; Stato.foto = s.icone; s.armi = s.armi || {}; for (const k in s.armi) s.armi[k] = pulisciArma(s.armi[k]); Arma.mie = s.armi; s.mappa = s.mappa || { c: 8, r: 8, z: {}, buio: {} }; s.regole = { mappa: true, passo: 1, proiettili: 1, ...s.regole }; delete s.regole.muoviGratis; s.mano = s.mano || null; s.richieste = s.richieste || [];
       for (const u of Object.values(s.unita)) { if (u.mov == null) u.mov = 1; if (u.mosse == null) u.mosse = u.mosso ? 1 : 0; delete u.mosso; if (u.solo === undefined) u.solo = null; if (u.sch !== 'nice' && u.s && u.s.insanity > 6) u.s.insanity = 6; }
       for (const u of Object.values(s.unita)) if (!u.vel) { u.vel = u.azioni > 0 && !u.passato ? [u.ini || 0] : []; u.tieni = u.azioni > 0 && u.passato ? [u.ini || 0] : []; u.velT = [u.ini || 0]; u.azMax = 1; delete u.azioni; delete u.passato; }
+      for (const u of Object.values(s.unita)) if (u.sch === 'alexei' && u.canto >= 6 && u.ubw == null && Object.keys(ARMI).every(k => (u.armi || []).includes(k))) u.ubw = 2;
       for (const k in s.schede) s.schede[k].sk = Righe.pulisciTutte(s.schede[k].sk);
       for (const u of Object.values(s.unita)) if (u.sk) u.sk = Righe.pulisciTutte(u.sk); else if (u.att) { u.sk = Righe.pulisciTutte(u.att.map(Righe.daVecchio)); delete u.att; }
       /* una partita cominciata prima che ci fosse la mappa: si mettono le pedine */
@@ -1453,7 +1496,7 @@ const Motore = (() => {
     esegui(s, cid, m) { this.leggi(s); N = []; uccisi = []; if (!S.persone[cid]) no('Non sei nella stanza.'); if (!Object.prototype.hasOwnProperty.call(AZ, m.t)) no('Mossa sconosciuta.'); forza = m.t === 'correggi'; try { AZ[m.t](cid, m); } finally { forza = false; } sistema(); },
     trucca(f) { d = f; },
     VERSIONE, vivo, inCampo, parte, contro, manca, presente, conta, skillDi, opzioni, motivo, attuale, libero, extraDi, onde, vincitore, haStatus, nomeSt, comanda, daMaster, haMaster, puoRispondere, soloDifesa, schedaDi, numeri,
-    azioni, turni, distanza, dist, cella, zona, nascosto, chiC, gittata, arriva, ostacolo, murato, passi, usaMappa, raggioCala, pulisciStato, LETTERE, movimenti, soloMosse, proiettile, motivoP, muriEntro, inerte,
+    azioni, turni, distanza, dist, cella, zona, nascosto, chiC, gittata, arriva, ostacolo, murato, passi, usaMappa, raggioCala, pulisciStato, pulisciArma, LETTERE, movimenti, soloMosse, proiettile, motivoP, muriEntro, inerte,
   };
 })();
 
@@ -1544,7 +1587,7 @@ const Stanza = (() => {
   let S = null, codice = '', nome = '', tengo = false, storia = [], visto = {}, fatte = new Map(), attese = new Map(), eco = 0, giro = 0, sospeso = false, lineaDa = 0, ultimoQui = 0; const storiaA = {};
   const su = { cambia() {}, avviso() {} };
   const piuNuovo = s => !S || s.ep > S.ep || (s.ep === S.ep && s.n > S.n);
-  const SENZA_STORIA = ['master', 'prendi', 'prendiU', 'lascia', 'regola', 'modo', 'squadra', 'segreti', 'caselle', 'grandezza', 'stato', 'invisibile', 'togliDallaMappa', 'icona', 'fine', 'ritiraRichiesta', 'ricarica'];
+  const SENZA_STORIA = ['master', 'prendi', 'prendiU', 'lascia', 'regola', 'modo', 'squadra', 'segreti', 'caselle', 'grandezza', 'stato', 'arma', 'invisibile', 'togliDallaMappa', 'icona', 'fine', 'ritiraRichiesta', 'ricarica'];
   /* agli altri va solo quello che possono vedere: le pedine nascoste restano su questa pagina */
   const mieImmagini = () => [...Object.values(mem.leggi('arena:status') || {}), ...Object.values(mem.leggi('arena:miei') || {})].map(x => x && x.img).concat(Object.values(mem.leggi('arena:icone') || {}));
   const manda = () => Rete.manda({ t: 'st', s: Motore.pubblico(S) });
@@ -1570,11 +1613,11 @@ const Stanza = (() => {
       if (m.t === 'annulla') {
         if (!Motore.leggi(S).daMaster(id)) return 'Le mosse le annulla il master.';
         if (!storia.length) return 'Non c’è niente da annullare.';
-        const v = JSON.parse(storia.pop()); v.persone = S.persone; v.ep = S.ep; v.n = S.n; v.host = S.host; v.regole = S.regole; v.segreti = S.segreti; v.mappa = Motore.rialza(v.mappa, S.mappa); v.status = S.status; v.icone = S.icone;
+        const v = JSON.parse(storia.pop()); v.persone = S.persone; v.ep = S.ep; v.n = S.n; v.host = S.host; v.regole = S.regole; v.segreti = S.segreti; v.mappa = Motore.rialza(v.mappa, S.mappa); v.status = S.status; v.icone = S.icone; v.armi = S.armi;
         for (const k in v.unita) if (S.unita[k]) v.unita[k].chi = S.unita[k].chi;
         S = v; Motore.segna(S, `${S.persone[id].nome} ha annullato l’ultima mossa`); return '';
       }
-      Motore.esegui(S, id, m); if (m.t === 'scheda') mem.scrivi('arena:schede', S.schede);
+      Motore.esegui(S, id, m); if (m.t === 'scheda') mem.scrivi('arena:schede', S.schede); if (m.t === 'arma') mem.scrivi('arena:armi', S.armi);
       const st = JSON.stringify(S.status); if (st !== salvati) { salvati = st; if (st !== '{}' || m.t === 'stato') mem.scrivi('arena:status', S.status); }
       if (m.t === 'icona') mem.scrivi('arena:icone', S.icone);
       if (!SENZA_STORIA.includes(m.t) && !(m.t === 'muovi' && S.fase === 'prima') && !(m.t === 'decidi' && !m.si)) { storia.push(prima); if (storia.length > 40) storia.shift(); }
@@ -1643,6 +1686,7 @@ const Stanza = (() => {
     const s = Motore.nuovo(codice), m = mem.leggi('arena:schede') || {}, t = mem.leggi('arena:status') || {};
     for (const k in t) if (/^x[0-9a-z]{6,10}$/.test(k)) { const q = Motore.pulisciStato(t[k]); if (q) s.status[k] = q; } Stato.miei = s.status; salvati = JSON.stringify(s.status);
     const ic = mem.leggi('arena:icone') || {}; for (const k in ic) if (Object.prototype.hasOwnProperty.call(STATUS, k) && /^[0-9a-f]{16}$/.test(ic[k])) s.icone[k] = ic[k];
+    const ar = mem.leggi('arena:armi') || {}; for (const k in ar) if (haArma(ARMI, k) || /^a[0-9a-z]{6,10}$/.test(k)) s.armi[k] = Motore.pulisciArma(ar[k]);
     for (const k in m) if (SCHEDE[k] && m[k]) s.schede[k] = { ...m[k], sk: Righe.pulisciTutte(m[k].sk) };
     Allegati.pulizia(new Set([...(mem.leggi('arena:segreti') || []), ...mieImmagini(), ...Object.values(s.schede).map(x => x.img)])); Chiacchiere.apri(codice); tieni(s); ciclo(); return codice; }
   /* rientra: se la stanza l'avevo aperta io e nessuno la tiene, la riapro da dove era */
@@ -1981,7 +2025,7 @@ function statusDi(u) {
     else if (dopo) l.push([D.uno ? '' : dopo, `${M.nomeSt(k)} dal turno dopo`, io, 1, k]);
   }
   if (u.sch === 'alexei' && u.canto) l.push(u.canto < 6 ? [`${u.canto}/6`, 'canto', 1, 0, 'canto'] : ['', 'Unlimited Blade Works', 1, 0, 'canto']);
-  for (const a of u.armi || []) l.push(['', ARMI[a].nome, 1, 0, 'arma']);
+  for (const a of u.armi || []) if (Arma(a)) l.push(['', Arma(a).nome, 1, 0, 'arma']);
   if (u.copia) l.push(['', 'Copia di Het', 1, 0, 'copia']);
   if (u.sign) l.push([u.sign, 'The Sign', 1, 0, 'sign']);
   if (u.follia) l.push([u.follia, 'Madness, turni', 1, 0, 'follia']);
@@ -2086,7 +2130,7 @@ function dettaglio(u, modo) {
   if (Mia.skill === '_zaf') return zafkiel(u);
   if (Mia.skill === '_libera') return `<div class="scelta">${indietro}<h3>Azione libera</h3><p class="note">Racconta cosa fai e tira 1d20: come va ${M.haMaster() ? 'lo decide il master' : 'lo decidete insieme'}.</p><label>Cosa fai<textarea id="testo" rows="2" maxlength="200">${esc(Mia.x)}</textarea></label><button class="b pieno" data-az="libera">Tira 1d20</button></div>`;
   const ex = Mia.skill.startsWith('+') && M.extraDi(u).find(x => x.id === Mia.skill.slice(1));
-  if (ex) { const l = nemiciDi(u).filter(x => x.cyber); return `<div class="scelta">${indietro}<h3>${esc(ex.nome)}</h3><p class="m3">${conIcone(ex.x)}</p><p class="etichetta">Su chi?</p>${l.length ? `<div class="bersagli">${l.map(x => bersaglio(x, u, LONTANO)).join('')}</div>` : '<p class="note">Nessun avversario ha cyberware. Se manca, il master lo segna nella sua scheda.</p>'}<button class="b pieno" data-az="extraVia" ${Mia.bers.length ? '' : 'disabled'}>Usa</button></div>`; }
+  if (ex) { const l = nemiciDi(u).filter(x => x.cyber); return `<div class="scelta">${indietro}<h3>${esc(ex.nome)}</h3><p class="m3">${conIcone(ex.x)}</p><p class="etichetta">Su chi?</p>${l.length ? `<div class="bersagli">${l.map(x => bersaglio(x, u, 0)).join('')}</div>` : '<p class="note">Nessun avversario ha cyberware. Se manca, il master lo segna nella sua scheda.</p>'}<button class="b pieno" data-az="extraVia" ${Mia.bers.length ? '' : 'disabled'}>Usa</button></div>`; }
   const sk = M.skillDi(u).find(k => k.id === Mia.skill); if (!sk) return '';
   const o = M.opzioni(u, sk), secca = !sk.speciale && (!sk.dadi || M.soloDifesa(sk)), vuole = modo === 'attacco' && (secca ? sk.bersaglio : sk.dadi || sk.bersaglio), G = M.gittata(u, sk, Mia.opz);
   const area = vuole && !secca && G.raggio && M.usaMappa() && u.p, attorno = area && G.centro === 'io', offre = modo === 'attacco' && secca && sk.amico, accanto = offre ? amiciDi(u).filter(x => M.arriva(u, x, 1)) : [];
@@ -2113,7 +2157,7 @@ function menuMosse(u, modo) {
   const muovi = modo === 'attacco' && R.mappa ? `<button class="mossa lib" data-az="apriMuovi" ${fermo ? 'aria-disabled="true"' : ''}><span class="m1"><b>Muoviti</b></span><span class="m2"><span class="dd">${segno('passo')}${quanteC(R.passo)}</span></span><span class="m3">Non è un’azione: ${resta > 1 ? `lo puoi fare ${resta} volte` : 'una volta a turno'}, prima o dopo l’attacco</span>${fermo ? `<span class="m4">${fermo}</span>` : ''}</button>` : '';
   return `<div class="mosse">${si.map(k => mossaRiga(u, k, modo)).join('')}${modo === 'attacco' ? `${muovi}<button class="mossa lib" data-az="mossa" data-id="_libera"><span class="m1"><b>Azione libera</b></span><span class="m3">Analizzi, usi l’ambiente, parli: racconti cosa fai e tiri 1d20</span></button>` : ''}</div>${ex}`;
 }
-const extraRiga = u => { const l = M.extraDi(u), z = zafCarta(u); return l.length || z ? `<p class="etichetta">Senza usare l’azione</p><div class="mosse">${z}${l.map(x => `<button class="mossa spe" data-az="extra" data-u="${u.id}" data-id="${x.id}" data-b="${x.bers || ''}" ${x.no ? 'aria-disabled="true"' : ''}><span class="m1"><b>${esc(x.nome)}</b>${costo(x.costo)}</span>${x.x ? `<span class="m3">${conIcone(x.x)}</span>` : ''}${x.bers && S.regole.mappa ? `<span class="m5"><span>${segno('lontano')}Fino a ${quanteC(LONTANO)}</span></span>` : ''}${x.no ? `<span class="m4">${esc(x.no)}</span>` : ''}</button>`).join('')}</div>` : ''; };
+const extraRiga = u => { const l = M.extraDi(u), z = zafCarta(u); return l.length || z ? `<p class="etichetta">Senza usare l’azione</p><div class="mosse">${z}${l.map(x => `<button class="mossa spe" data-az="extra" data-u="${u.id}" data-id="${x.id}" data-b="${x.bers || ''}" ${x.no ? 'aria-disabled="true"' : ''}><span class="m1"><b>${esc(x.nome)}</b>${costo(x.costo)}</span>${x.x ? `<span class="m3">${conIcone(x.x)}</span>` : ''}${x.bers && S.regole.mappa ? `<span class="m5"><span>${segno('lontano')}A qualsiasi distanza, anche oltre i muri</span></span>` : ''}${x.no ? `<span class="m4">${esc(x.no)}</span>` : ''}</button>`).join('')}</div>` : ''; };
 const speedTesto = u => { const l = u.vel.length ? u.vel : u.velT; return `Speed ${elenco(l.map(String))}${u.azMax > 1 ? `, ${M.azioni(u)} ${M.azioni(u) === 1 ? 'azione' : 'azioni'} da usare` : ''}`; };
 const intesta = (u, t, k = '') => `<header class="tocca ${k}">${volto(u)}<div><h2>${t}</h2><p>${pvTesto(u) ? pvTesto(u) + (nascosta(u) ? '' : ' PV') : ''}${u.stMax != null ? `, ${u.st} stamina` : ''}${S.fase === 'gioco' ? `, ${speedTesto(u)}` : ''}</p>${chips(u)}</div></header>`;
 
@@ -2173,9 +2217,9 @@ function azione() {
   const u = S.unita[id], sua = [...S.registro].reverse().find(e => (e.k === 'att' || e.k === 'mossa') && e.da === u.nome); azzeraSe(`t${S.turno}${id}${sua ? sua.i : 0}`);
   /* l'azione è già andata: ci si può ancora muovere, o sparare un proiettile */
   if (M.soloMosse(u)) {
-    const passi = S.regole.mappa && M.movimenti(u) ? M.passi(u).length : 0, io = u.chi === cid;
-    if (!(mio(u) || Mia.altri === id)) return `${intesta(u, `${esc(u.nome)} può ancora ${passi ? 'muoversi' : 'sparare'}`, 'altri')}<p class="aspetta">Ha già usato l’azione.</p>${alSuoPosto(u) ? `<div class="fila sinistra"><button class="b" data-az="fineTurno" data-u="${u.id}">Chiudi il suo turno</button><button class="t" data-az="perAltri" data-u="${u.id}">Gioco io al suo posto</button></div>` : ''}${gliExtra(Object.values(S.unita).filter(x => x.chi === cid))}`;
-    return `${intesta(u, io ? (passi ? 'Puoi ancora muoverti' : 'Puoi ancora sparare') : `${esc(u.nome)} può ancora ${passi ? 'muoversi' : 'sparare'}`)}${Mia.skill ? dettaglio(u, 'attacco') : `<p class="aspetta">L’azione è già usata. ${passi ? `${Mp.aperta ? 'Tocca la casella sulla mappa' : `Ti puoi spostare di ${quanteC(S.regole.passo)}`}, oppure resta dove sei.` : 'Se non spari, il turno è finito.'}</p><div class="fila sinistra">${passi && !Mp.aperta ? '<button class="b giallo" data-az="apriMuovi">Scegli la casella</button>' : ''}<button class="b${passi && !Mp.aperta ? '' : ' giallo'}" data-az="fineTurno" data-u="${u.id}">Fine turno</button></div>${extraRiga(u)}`}`;
+    const passi = S.regole.mappa && M.movimenti(u) ? M.passi(u).length : 0, io = u.chi === cid, ubw = u.ubw === 1, cosa = ubw ? 'evocare l’arsenale' : passi ? 'muoversi' : 'sparare';
+    if (!(mio(u) || Mia.altri === id)) return `${intesta(u, `${esc(u.nome)} può ancora ${cosa}`, 'altri')}<p class="aspetta">Ha già usato l’azione.</p>${alSuoPosto(u) ? `<div class="fila sinistra"><button class="b" data-az="fineTurno" data-u="${u.id}">Chiudi il suo turno</button><button class="t" data-az="perAltri" data-u="${u.id}">Gioco io al suo posto</button></div>` : ''}${gliExtra(Object.values(S.unita).filter(x => x.chi === cid))}`;
+    return `${intesta(u, io ? (ubw ? 'Il canto è finito: evoca l’arsenale' : passi ? 'Puoi ancora muoverti' : 'Puoi ancora sparare') : `${esc(u.nome)} può ancora ${cosa}`)}${Mia.skill ? dettaglio(u, 'attacco') : `${ubw ? `<p class="attenti">Adesso, e solo adesso, evochi tutte le armi senza stamina. Se chiudi il turno, l’occasione è persa.</p><button class="b giallo" data-az="extra" data-u="${u.id}" data-id="ubw" data-b="">Unlimited Blade Works</button>` : ''}<p class="aspetta">L’azione è già usata. ${passi ? `${Mp.aperta ? 'Tocca la casella sulla mappa' : `Ti puoi spostare di ${quanteC(S.regole.passo)}`}, oppure resta dove sei.` : (ubw ? '' : 'Se non spari, il turno è finito.')}</p><div class="fila sinistra">${passi && !Mp.aperta ? `<button class="b${ubw ? '' : ' giallo'}" data-az="apriMuovi">Scegli la casella</button>` : ''}<button class="b${ubw || (passi && !Mp.aperta) ? '' : ' giallo'}" data-az="fineTurno" data-u="${u.id}">Fine turno</button></div>${extraRiga(u)}`}`;
   }
   if (mio(u) || Mia.altri === id) return `${intesta(u, u.chi === cid ? 'Tocca a te' : `Tocca ${ad(u.nome)}`)}${Mia.skill ? dettaglio(u, 'attacco') : `${menuMosse(u, 'attacco')}<button class="t" data-az="passa">Passa: tieni l’azione per un clash</button>`}`;
   const miei = Object.values(S.unita).filter(x => x.chi === cid);
@@ -2199,7 +2243,7 @@ function schiera(q) {
   if (tra && !p && q === 'nemici') return '';
   const titolo = !tra ? (q === 'voi' ? 'Giocatori' : 'Nemici') : !p ? 'In campo' : q === 'nemici' ? 'Avversari' : l.length > 1 ? 'La tua squadra' : 'Tu';
   const guarda = tra && q === 'voi' ? Object.values(S.unita).filter(u => u.lato === 'voi' && u.fuori) : [];
-  return `<header><h2>${titolo}</h2>${!tra && q === 'nemici' && M.daMaster(cid) ? '<button class="t" data-az="nuovoNemico">Aggiungi</button>' : ''}</header>${l.length ? `<ul>${l.map(u => `<li><button class="riga ${tinta(u)}${M.vivo(u) ? '' : ' giu'}" data-az="unita" data-id="${u.id}">${volto(u)}<span class="dati"><span class="r1"><b>${esc(u.nome)}</b><small>${u.lato === 'voi' ? esc(chiE(u)) : ''}</small></span>${barra(u)}<span class="r2">${M.vivo(u) ? `<span>${nascosta(u) ? '' : `${u.pv}/${u.pvMax} PV`}</span>${u.stMax != null ? `<span>${u.st} stamina</span>` : ''}` : '<span>a terra</span>'}</span>${chips(u)}</span></button></li>`).join('')}</ul>` : `<p class="note">${tra ? (q === 'nemici' ? 'Ancora nessun avversario.' : 'Nessuno in campo.') : q === 'voi' ? 'Nessun personaggio in campo.' : 'Nessun nemico in campo.'}</p>`}${guarda.length ? `<p class="note">Guarda${guarda.length > 1 ? 'no' : ''}: ${esc(elenco(guarda.map(u => u.nome)))}</p>` : ''}`;
+  return `<header><h2>${titolo}</h2>${!tra && q === 'nemici' && M.daMaster(cid) ? '<button class="t" data-az="nuovoNemico">Aggiungi</button>' : q === 'voi' && S.fase === 'gioco' ? '<button class="t" data-az="ruoli">Aggiungi un personaggio</button>' : ''}</header>${l.length ? `<ul>${l.map(u => `<li><button class="riga ${tinta(u)}${M.vivo(u) ? '' : ' giu'}" data-az="unita" data-id="${u.id}">${volto(u)}<span class="dati"><span class="r1"><b>${esc(u.nome)}</b><small>${u.lato === 'voi' ? esc(chiE(u)) : ''}</small></span>${barra(u)}<span class="r2">${M.vivo(u) ? `<span>${nascosta(u) ? '' : `${u.pv}/${u.pvMax} PV`}</span>${u.stMax != null ? `<span>${u.st} stamina</span>` : ''}` : '<span>a terra</span>'}</span>${chips(u)}</span></button></li>`).join('')}</ul>` : `<p class="note">${tra ? (q === 'nemici' ? 'Ancora nessun avversario.' : 'Nessuno in campo.') : q === 'voi' ? 'Nessun personaggio in campo.' : 'Nessun nemico in campo.'}</p>`}${guarda.length ? `<p class="note">Guarda${guarda.length > 1 ? 'no' : ''}: ${esc(elenco(guarda.map(u => u.nome)))}</p>` : ''}`;
 }
 function testata() {
   const n = Rete.attive();
@@ -2274,7 +2318,8 @@ function foglioUnita(id) {
         <div class="corr"><label>Status<select id="quale">${Stato.tutti().map(k => `<option value="${k}">${esc(Stato(k).n)}</option>`).join('')}</select></label><label>Count<input id="count" type="number" inputmode="numeric" min="1" value="1"></label><button class="b" data-az="corrSt" data-u="${id}">Aggiungi</button></div>
         ${l.length ? `<div class="fila sinistra">${l.map(k => `<button class="t" data-az="viaSt" data-u="${id}" data-k="${k}">Togli ${esc(M.nomeSt(k))}</button>`).join('')}</div>` : ''}
         ${campi.map(([k, n, max]) => `<div class="passo"><span>${n}</span><button class="b" data-az="campoU" data-u="${id}" data-k="${k}" data-s="-1" aria-label="${n}, meno">−</button><b>${+(u[k] || 0)}</b><button class="b" data-az="campoU" data-u="${id}" data-k="${k}" data-s="1" aria-label="${n}, più">+</button></div>`).join('')}
-        <div class="fila sinistra">${S.fase === 'gioco' ? `<button class="b" data-az="corr" data-u="${id}" data-c="azione" data-s="1">Dai un’altra azione</button>` : ''}<button class="b" data-az="modifica" data-id="${id}">Cambia statistiche e attacchi</button>${sonoMaster() ? `<button class="b" data-az="invisibile" data-id="${id}">${u.inv ? 'Falla vedere ai giocatori' : 'Rendila invisibile'}</button>` : ''}<button class="t pericolo" data-az="togliU" data-id="${id}">Togli dal campo</button></div>` : ''}
+        ${pvp() && S.fase === 'gioco' && u.lato === 'voi' ? (u.fuori ? `<button class="b giallo" data-az="entraOra" data-id="${id}">Entra nello scontro</button>` : u.entrato === S.turno || M.daMaster(cid) ? `<label>Come combatte<select id="sqf-${id}" data-sq="${id}">${[['', 'Da solo'], ['1', 'Squadra 1'], ['2', 'Squadra 2'], ['3', 'Squadra 3']].map(([k, n]) => `<option value="${k}" ${(u.sq || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : '') : ''}
+        <div class="fila sinistra">${S.fase === 'gioco' ? `<button class="b" data-az="corr" data-u="${id}" data-c="azione" data-s="1">Dai un’altra azione</button>` : ''}<button class="b" data-az="modifica" data-id="${id}">Cambia statistiche e attacchi</button>${u.sch === 'alexei' ? '<button class="b" data-az="armi">Armi di Alexei</button>' : ''}${sonoMaster() ? `<button class="b" data-az="invisibile" data-id="${id}">${u.inv ? 'Falla vedere ai giocatori' : 'Rendila invisibile'}</button>` : ''}<button class="t pericolo" data-az="togliU" data-id="${id}">Togli dal campo</button></div>` : ''}
       ${nascosta(u) ? '' : u.segreto && u.chi !== cid && u.di !== cid && !(S.persone[cid] || {}).master ? '<p class="note">È un personaggio segreto: le sue skill si scoprono quando le usa.</p>' : `<h3>Skill</h3><div class="mosse">${M.skillDi(u).filter(k => k.id !== 'libero').map(k => `<div class="mossa ${tipoMossa(k)}"><span class="m1"><b>${esc(k.nome)}</b>${costo(k.costo)}</span>${k.dadi ? `<span class="m2">${dadiRiga(k)}</span>` : ''}${[k.annulla ? 'Solo quando ti attaccano' : '', ...(k.x || [])].filter(Boolean).map(x => `<span class="m3">${conIcone(x)}</span>`).join('')}${portataTesto(u, k) ? `<span class="m5">${portataTesto(u, k)}</span>` : ''}</div>`).join('')}</div>`}
       ${u.sch === 'alexei' ? zafFoglio(u) : ''}
       ${c || (u.pas && u.pas.length && !(u.segreto && u.chi !== cid && u.di !== cid && !sonoMaster()) && !nascosta(u)) ? `<h3>Passive</h3><ul class="lista">${(c ? c.passive : u.pas).map(([n, x]) => `<li><b>${esc(n)}</b> ${conIcone(x)}</li>`).join('')}</ul>` : ''}`;
@@ -2350,7 +2395,7 @@ const AZIONI = {
   subisci(b) { via({ t: 'rispondi', chi: b.dataset.u, modo: 'subisce' }); },
   clash() { const u = corrente(), sk = u && M.skillDi(u).find(k => k.id === Mia.skill); if (sk) via({ t: 'rispondi', chi: u.id, modo: sk.annulla ? 'annulla' : 'skill', skill: sk.id, opz: Mia.opz }); },
   onda(b) { via({ t: 'rispondi', chi: b.dataset.u, modo: 'annulla', skill: b.dataset.id }); },
-  extra(b) { if (b.dataset.b) { Mia.skill = '+' + b.dataset.id; const io = S.unita[b.dataset.u], c = Object.values(S.unita).filter(x => M.vivo(x) && x.cyber && M.contro(x, io) && M.arriva(io, x, LONTANO)); Mia.bers = c.length === 1 ? [c[0].id] : []; Mia.exU = b.dataset.u; tutto(); } else via({ t: 'extra', chi: b.dataset.u, id: b.dataset.id }); },
+  extra(b) { if (b.dataset.b) { Mia.skill = '+' + b.dataset.id; const io = S.unita[b.dataset.u], c = Object.values(S.unita).filter(x => M.vivo(x) && x.cyber && M.contro(x, io)); Mia.bers = c.length === 1 ? [c[0].id] : []; Mia.exU = b.dataset.u; tutto(); } else via({ t: 'extra', chi: b.dataset.u, id: b.dataset.id }); },
   extraVia() { via({ t: 'extra', chi: Mia.exU, id: Mia.skill.slice(1), bers: Mia.bers[0] }); Mia.skill = ''; tutto(); },
   premio(b) { via({ t: 'scegli', v: b.dataset.v }); },
   perAltri(b) { Mia.altri = b.dataset.u || 'si'; tutto(); },
@@ -2704,12 +2749,12 @@ const opz = (l, v) => l.map(([k, n]) => `<option value="${k}" ${String(v) === St
 const numero = (p, v, n, min = 0, k = '') => `<label class="${k}">${n}<input type="number" inputmode="numeric" min="${min}" data-p="${p}" value="${esc(v ?? '')}"></label>`;
 
 function effetto(r, i, z, j) {
-  const p = `sk.${i}.e.${j}.`, conta = z.w === 'colpo' || z.w === 'vinci';
+  const p = `sk.${i}.e.${j}.`, conta = z.w === 'colpo' || z.w === 'vinci' || z.w === 'diretto';
   const quali = r.d.map((t, q) => [q + 1, `dado ${Righe.ROM[q + 1]}`, t]).filter(x => z.w === 'vinci' || x[2] === 'atk');
   const cose = [...Object.entries(Righe.COSE), ...Stato.tutti().filter(k => k !== 'nocyber').map(k => [k, esc(Stato(k).n)]), ['+', 'Un altro status: crealo…']];
   if (!Righe.COSE[z.k] && !Stato(z.k)) return '';
   const frase = Righe.dire(Righe.pulisci({ ...r, e: [z] }, i).e[0]);
-  return `<details class="eff" data-i="${i}" data-j="${j}" ${Bozza.aperte.has(r.id + '/' + j) ? 'open' : ''}><summary>${esc(frase)}</summary><div class="campi"><label>Quando<select data-p="${p}w" data-r="1">${opz(Object.entries(Righe.QUANDO), z.w)}</select></label>
+  return `<details class="eff" data-i="${i}" data-j="${j}" ${Bozza.aperte.has(r.id + '/' + j) ? 'open' : ''}><summary>${esc(frase)}</summary><div class="campi"><label>Quando<select data-p="${p}w" data-r="1">${opz(Object.entries(Righe.QUANDO).filter(([k]) => k !== 'diretto' || Bozza.tipo === 'arma' || z.w === k), z.w)}</select></label>
     ${conta && r.d.length > 1 ? `<label>Con quale dado<select data-p="${p}d">${opz([[0, z.w === 'vinci' ? 'una volta sola' : 'ogni dado'], ...quali], z.d)}</select></label>` : ''}
     ${z.k === 'burst' ? '' : `<label class="corto">Quanto<input type="number" inputmode="numeric" min="1" data-p="${p}n" value="${esc(z.n)}"></label>`}<label>Che cosa<select data-p="${p}k" data-r="1">${opz(cose, z.k)}</select></label>
     ${z.k === 'bonus' ? '' : `<label>A chi<select data-p="${p}a">${opz([['lui', 'al bersaglio'], ['io', 'a chi la usa']], z.a)}</select></label>`}
@@ -2728,11 +2773,37 @@ function skEditor(r, i) {
     <div><p class="etichetta">Dadi, nell’ordine in cui si tirano</p><div class="pezzi">${r.d.map((t, j) => `<button type="button" class="pezzo ${t}" data-az="skVia" data-i="${i}" data-j="${j}" aria-label="Togli il dado ${Righe.ROM[j + 1]}, ${TIPO[t]}">${segno(t)}${Righe.ROM[j + 1]} ${TIPO[t]} <span aria-hidden="true">×</span></button>`).join('')}${r.d.length < 8 ? Object.keys(TIPO).map(t => `<button type="button" class="t" data-az="skDado" data-i="${i}" data-t="${t}">+ ${TIPO[t]}</button>`).join('') : ''}</div></div>
     <div class="effetti"><p class="etichetta">Effetti</p>${r.e.map((z, j) => effetto(r, i, z, j)).join('')}<button type="button" class="t" data-az="skEff" data-i="${i}">Aggiungi un effetto</button></div>
     <div class="spunte">${[['una', 'Una volta per scontro'], ['duro', 'Colpisce anche se perde il clash'], ['amico', 'Nel suo turno si può usare su un alleato accanto']].map(([f, x]) => `<button type="button" class="spunta" role="checkbox" aria-checked="${!!r.f[f]}" data-az="skFlag" data-i="${i}" data-k="${f}"><i></i><span>${x}</span></button>`).join('')}</div>
+    ${r.arma ? `<div class="spunte">${[['l', 'È un lancio: dopo l’uso l’arma si perde'], ['u', 'Dopo un colpo a segno si distrugge']].map(([f, x]) => `<button type="button" class="spunta" role="checkbox" aria-checked="${!!r.arma[f]}" data-az="armaFlag" data-i="${i}" data-k="${f}"><i></i><span>${x}</span></button>`).join('')}</div><label>Fa scattare e cancella tutti gli status del nemico<select data-p="${p}arma.s">${opz([['', 'no'], ['colpo', 'a ogni colpo a segno'], ['diretto', 'solo con un direct hit']], r.arma.s)}</select></label>${r.id === 'calad2' ? '<p class="note">Il raggio scritto qui è quello senza canto: cresce di 1 per ogni riga già detta, fino a 4 in più.</p>' : ''}` : ''}
     <label>Altro, solo testo (lo applicate voi)<textarea data-p="${p}x" rows="${r.x ? 3 : 1}" maxlength="600">${esc(r.x)}</textarea></label>
     ${fisse.length ? `<p class="note">Restano come sulla scheda: ${esc(elenco(fisse))}.</p>` : ''}`}
     <button type="button" class="t pericolo" data-az="skTogli" data-i="${i}">Togli questo attacco</button></div></details>`;
 }
+function editorArma() {
+  const b = Bozza, base = haArma(ARMI, b.k);
+  return `${capo(b.nuova ? 'Arma nuova' : 'Cambia l’arma')}<form data-invio="editor" class="editor">
+    <label>Nome<input data-p="nome" maxlength="60" value="${esc(b.nome)}" required></label>
+    <div class="quattro">${numero('costo', b.costo, 'Stamina per evocarla')}</div>
+    <label>Descrizione<textarea data-p="x" rows="2" maxlength="300">${esc(b.x)}</textarea></label>
+    <h3>Attacchi</h3><p class="note">Si aprono con un tocco: dentro ci sono Base Power, dado, distanza ed effetti.</p><div class="sks">${b.sk.map(skEditor).join('') || '<p class="note">Nessun attacco: l’arma si tiene in mano e basta.</p>'}</div>
+    ${b.sk.length < 6 ? '<button type="button" class="b" data-az="skNuova">Aggiungi un attacco</button>' : ''}
+    <div class="fila"><button type="button" class="b" data-az="armi">Torna senza salvare</button><button class="b pieno" type="submit">Salva l’arma</button></div>
+    ${b.nuova || (base && !haArma(Arma.mie, b.k)) ? '' : `<button type="button" class="t pericolo" data-az="armaVia" data-k="${b.k}">${base ? 'Torna all’arma originale' : 'Elimina l’arma'}</button>`}</form>`;
+}
+function foglioArmi() {
+  const h = () => { const u = Object.values(S.unita).find(x => x.sch === 'alexei'), si = !u || M.comanda(cid, u);
+    return `${capo('Armi di Alexei')}<p>${si ? 'Valgono per tutta la stanza e restano salvate su questo dispositivo.' : 'Le può cambiare chi gioca Alexei, o il master.'}</p>
+    ${Arma.tutte().map(k => { const W = Arma(k); return `<div class="mossa"><span class="m1"><b>${esc(W.nome)}</b>${costo(W.costo)}</span>${W.x ? `<span class="m3">${conIcone(W.x)}</span>` : ''}${W.mosse.map(r => { const s = Righe.aSkill(r); return `<span class="m3"><b>${esc(r.nome)}</b> ${esc(dadiTesto(s))}, ${r.p === 0 ? 'ovunque' : r.p === 1 ? 'da vicino' : `fino a ${quanteC(r.p)}`}</span>`; }).join('')}<span class="m5">${haArma(ARMI, k) ? (haArma(Arma.mie, k) ? 'modificata' : 'originale') : 'nuova'}</span>${si ? `<div class="fila sinistra"><button class="b" data-az="armaCambia" data-k="${k}">Cambia</button></div>` : ''}</div>`; }).join('')}
+    ${si ? '<button class="b pieno" data-az="armaNuova">Aggiungi un’arma</button>' : ''}`; };
+  Bozza = null; Foglio.apri(h(), () => disegna($('#foglio'), h()));
+}
+const mossaArma = n => ({ ...Righe.nuova(n), base: 0, dado: 20, arma: { l: 0, u: 0, s: '' } });
+function salvaArma() {
+  const b = Bozza, sk = Righe.pulisciTutte(b.sk), dati = { nome: b.nome, costo: b.costo, x: b.x, mosse: sk, stati: statiDi(sk) };
+  if (!Stanza.tengo()) { const m = Stanza.mem.leggi('arena:armi') || {}; m[b.k] = dati; Stanza.mem.scrivi('arena:armi', m); }
+  via({ t: 'arma', k: b.k, dati }); foglioArmi();
+}
 function editor() {
+  if (Bozza.tipo === 'arma') return editorArma();
   const b = Bozza, vecchia = b.foto || (b.img && Allegati.foto(b.img)) || (b.sch && VOLTI[b.sch]) || '', mia = Foto.im || b.foto || b.img;
   const t = b.tipo === 'scheda' ? `Scheda di ${SCHEDE[b.sch].breve}` : b.tipo === 'segreto' ? 'Personaggio segreto' : b.id || b.mio ? 'Cambia la scheda' : b.lato === 'nemici' ? 'Nuovo nemico' : 'Un altro personaggio';
   return `${capo(esc(t))}<form data-invio="editor" class="editor">
@@ -2762,7 +2833,7 @@ function apriScheda(k) {
 }
 const datiBozza = () => ({ nome: Bozza.nome, pvMax: Bozza.pvMax, sp: [parseInt(Bozza.sp[0], 10), parseInt(Bozza.sp[1], 10)], stMax: Bozza.stMax, azMax: Bozza.azMax, mov: Bozza.mov, umano: Bozza.umano, cyber: Bozza.cyber, sk: Righe.pulisciTutte(Bozza.sk), pas: Bozza.pas || [], stati: statiDi(Bozza.sk) });
 async function salvaBozza() {
-  const b = Bozza; if (!b) return; const dati = datiBozza(), foto = Foto.im ? Foto.esporta() : '';
+  const b = Bozza; if (!b) return; if (b.tipo === 'arma') return salvaArma(); const dati = datiBozza(), foto = Foto.im ? Foto.esporta() : '';
   if (b.tipo === 'segreto') {
     if (String(b.pw || '').length < 3) return avviso('Scegli una password di almeno tre caratteri.');
     dati.foto = foto || b.foto || ''; const si = await Segreti.salva(dati, b.pw, b.vecchio); Parola = b.pw; Bozza = null; Aperti = await Segreti.prova(Parola); foglioSegreti(); avviso(si ? 'Salvato. Lo apri con la sua password.' : 'La memoria di questo dispositivo è piena: usa “Salva su file”, o si perde.'); return;
@@ -2782,7 +2853,7 @@ function foglioSegreti() {
   const l = Aperti, S1 = Stanza.stato();
   Foglio.apri(`${capo('Personaggi segreti')}<p>Gli altri non li vedono, nemmeno il nome, finché non entrano in campo.</p>
     <form data-invio="segreti" class="fila"><label>Password<input id="pwsegreti" type="password" autocomplete="off"></label><button class="b pieno" type="submit">Apri</button></form>
-    ${l ? (l.length ? `<ul class="segreti">${l.map((x, i) => `<li><span class="volto grande voi">${Allegati.FOTO.test(x.dati.foto || '') ? `<img src="${x.dati.foto}" alt="">` : `<i>${esc((x.dati.nome || '?')[0].toUpperCase())}</i>`}</span><div><b>${esc(x.dati.nome)}</b><p class="note">${esc(`${x.dati.pvMax} PV, Speed ${x.dati.sp[0]}-${x.dati.sp[1]}, ${x.dati.sk.length} attacchi`)}</p><div class="fila sinistra"><button class="b" data-az="segretoUsa" data-i="${i}" data-l="voi">Usalo tu</button>${S1 && M.daMaster(cid) ? `<button class="b" data-az="segretoUsa" data-i="${i}" data-l="nemici">Mettilo tra i nemici</button>` : ''}<button class="t" data-az="segretoCambia" data-i="${i}">Cambia</button><button class="t pericolo" data-az="segretoVia" data-i="${i}">Elimina</button></div></div></li>`).join('')}</ul>` : '<p class="aspetta">Nessun personaggio si apre con questa password.</p>') : ''}
+    ${l ? (l.length ? `<ul class="segreti">${l.map((x, i) => `<li><span class="volto grande voi">${Allegati.FOTO.test(x.dati.foto || '') ? `<img src="${x.dati.foto}" alt="">` : `<i>${esc((x.dati.nome || '?')[0].toUpperCase())}</i>`}</span><div><b>${esc(x.dati.nome)}</b><p class="note">${esc(`${x.dati.pvMax} PV, Speed ${x.dati.sp[0]}-${x.dati.sp[1]}, ${x.dati.sk.length} attacchi`)}</p><div class="fila sinistra"><button class="b" data-az="segretoUsa" data-i="${i}" data-l="voi">Usalo tu</button>${S1 && M.daMaster(cid) && !(pvp() && S.fase !== 'prima') ? `<button class="b" data-az="segretoUsa" data-i="${i}" data-l="nemici">Mettilo tra i nemici</button>` : ''}<button class="t" data-az="segretoCambia" data-i="${i}">Cambia</button><button class="t pericolo" data-az="segretoVia" data-i="${i}">Elimina</button></div></div></li>`).join('')}</ul>` : '<p class="aspetta">Nessun personaggio si apre con questa password.</p>') : ''}
     <button class="b" data-az="segretoNuovo">Crea un personaggio segreto</button>
     <h3>Usarli da un altro dispositivo</h3><p class="note">Restano salvati qui, chiusi con la password. Chi è in questa stanza li apre anche dal suo dispositivo, se la conosce. Altrimenti portali con un file: contiene anche le schede che hai cambiato.</p><p class="note">Su iPhone, iPad e Safari tieni comunque una copia su file: se non apri il sito per una settimana, il browser può cancellare quello che hai salvato.</p>
     <div class="fila sinistra"><button class="b" data-az="esporta">Salva su file</button><label class="b">Carica da file<input type="file" accept=".json,application/json" id="filearena" class="solo-lettori"></label></div>`);
@@ -2797,7 +2868,7 @@ function foglioMio(k) {
 }
 async function esporta() {
   const schede = Stanza.mem.leggi('arena:schede') || {}, status = Stanza.mem.leggi('arena:status') || {}, mie = tuttiMiei(), icone = Stanza.mem.leggi('arena:icone') || {}, immagini = {}; for (const id of [...Object.values(schede), ...Object.values(status), ...Object.values(mie)].map(m => m && m.img).concat(Object.values(icone))) if (id) { const v = Allegati.foto(id); if (v) immagini[id] = v; }
-  const u = URL.createObjectURL(new Blob([JSON.stringify({ arena: 'personaggi', schede, status, icone, miei: mie, immagini, segreti: Segreti.miei().map(x => Allegati.dammi(x, false)).filter(Boolean) })], { type: 'application/json' })), a = document.createElement('a');
+  const u = URL.createObjectURL(new Blob([JSON.stringify({ arena: 'personaggi', schede, armi: Stanza.mem.leggi('arena:armi') || {}, status, icone, miei: mie, immagini, segreti: Segreti.miei().map(x => Allegati.dammi(x, false)).filter(Boolean) })], { type: 'application/json' })), a = document.createElement('a');
   a.href = u; a.download = 'arena-personaggi.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
 }
 async function importa(file) {
@@ -2808,6 +2879,7 @@ async function importa(file) {
     const mic = Stanza.mem.leggi('arena:icone') || {}; for (const [k, id] of Object.entries(o.icone || {})) if (Object.prototype.hasOwnProperty.call(STATUS, k) && /^[0-9a-f]{16}$/.test(id)) { mic[k] = id; if (M.daMaster(cid)) via({ t: 'icona', k, img: id }); } Stanza.mem.scrivi('arena:icone', mic); let nm = 0; for (const d of Object.values(o.miei || {})) if (d && d.nome && Array.isArray(d.sk)) { salvaMio(d); nm++; }
     const n = nm + await Segreti.importa(o.segreti || []), k = Object.keys(o.schede || {}).filter(x => SCHEDE[x] && o.schede[x]);
     if (k.length) { const m = Stanza.mem.leggi('arena:schede') || {}; for (const x of k) { m[x] = o.schede[x]; via({ t: 'scheda', sch: x, dati: o.schede[x] }); } if (!Stanza.tengo()) Stanza.mem.scrivi('arena:schede', m); }
+    const ar = Object.keys(o.armi || {}).filter(x => o.armi[x] && (haArma(ARMI, x) || /^a[0-9a-z]{6,10}$/.test(x))); if (ar.length) { const m = Stanza.mem.leggi('arena:armi') || {}; for (const x of ar) { m[x] = o.armi[x]; via({ t: 'arma', k: x, dati: o.armi[x] }); } if (!Stanza.tengo()) Stanza.mem.scrivi('arena:armi', m); }
     Segreti.condividi(); avviso(`Caricati ${n} ${n === 1 ? 'personaggio' : 'personaggi'}${k.length ? ` e ${k.length} ${k.length === 1 ? 'scheda' : 'schede'}` : ''}.`);
   } catch (e) { avviso('Questo file non è dell’Arena.'); }
 }
@@ -2819,13 +2891,19 @@ Object.assign(AZIONI, {
     const u = S.unita[b.dataset.id]; if (!u) return; if (u.sch) return apriScheda(u.sch);
     apriEditor({ tipo: u.lato === 'nemici' ? 'nemico' : 'eroe', id: u.id, lato: u.lato, nome: u.nome, pvMax: u.pvMax, sp: u.sp.slice(), stMax: u.stMax ?? '', azMax: u.azMax || 1, mov: u.mov ?? 1, umano: u.umano, cyber: u.cyber, img: u.img || '', pas: JSON.parse(JSON.stringify(u.pas || [])), sk: JSON.parse(JSON.stringify(u.sk || [])) });
   },
-  qualeScheda() { Foglio.apri(`${capo('Cambia statistiche e attacchi')}<p>Le modifiche valgono per tutta la stanza e restano salvate sul dispositivo di chi le fa e di chi tiene la stanza.</p><div class="schede">${Object.keys(SCHEDE).map(k => `<button class="scheda" data-az="apriScheda" data-k="${k}"><img src="${figuraDi(k)}" alt=""><span><b>${SCHEDE[k].breve}</b><small>${S.schede[k] ? 'modificata' : 'originale'}</small></span></button>`).join('')}</div>`); },
+  qualeScheda() { Foglio.apri(`${capo('Cambia statistiche e attacchi')}<p>Le modifiche valgono per tutta la stanza e restano salvate sul dispositivo di chi le fa e di chi tiene la stanza.</p><div class="schede">${Object.keys(SCHEDE).map(k => `<button class="scheda" data-az="apriScheda" data-k="${k}"><img src="${figuraDi(k)}" alt=""><span><b>${SCHEDE[k].breve}</b><small>${S.schede[k] ? 'modificata' : 'originale'}</small></span></button>`).join('')}</div><button class="b" data-az="armi">Armi di Alexei</button>`); },
   apriScheda(b) { apriScheda(b.dataset.k); },
+  armi() { foglioArmi(); },
+  entraOra(b) { via({ t: 'squadra', id: b.dataset.id, v: '' }); },
+  armaCambia(b) { const k = b.dataset.k, W = Arma(k); if (W) apriEditor({ tipo: 'arma', k, nome: W.nome, costo: W.costo, x: W.x, sk: JSON.parse(JSON.stringify(W.mosse)) }); },
+  armaNuova() { apriEditor({ tipo: 'arma', nuova: 1, k: 'a' + casuale(8).toLowerCase(), nome: '', costo: 1, x: '', sk: [mossaArma('Colpisci'), { ...mossaArma('Lancia'), p: 5, arma: { l: 1, u: 0, s: '' } }] }); },
+  armaVia(b) { if (!b.dataset.sicuro) { b.dataset.sicuro = 1; b.textContent = haArma(ARMI, b.dataset.k) ? 'Rimetti davvero l’originale' : 'Elimina davvero'; return; } const m = Stanza.mem.leggi('arena:armi') || {}; delete m[b.dataset.k]; Stanza.mem.scrivi('arena:armi', m); via({ t: 'arma', k: b.dataset.k }); foglioArmi(); },
+  armaFlag(b) { const a = Bozza.sk[+b.dataset.i].arma; a[b.dataset.k] = a[b.dataset.k] ? 0 : 1; b.setAttribute('aria-checked', !!a[b.dataset.k]); },
   originale() { const k = Bozza.sch, m = Stanza.mem.leggi('arena:schede') || {}; delete m[k]; Stanza.mem.scrivi('arena:schede', m); via({ t: 'scheda', sch: k }); Bozza = null; Foglio.chiudi(); },
   mio(b) { foglioMio(b.dataset.k); }, mioUsa(b) { const d = tuttiMiei()[b.dataset.k]; if (d && !giaInCampo(d.nome)) via({ t: 'nuova', lato: 'voi', dati: d }); Foglio.chiudi(); vista = 'campo'; ridisegna(); }, mioVia(b) { if (!b.dataset.sicuro) { b.dataset.sicuro = 1; b.textContent = 'Elimina davvero'; return; } const m = tuttiMiei(); delete m[b.dataset.k]; Stanza.mem.scrivi('arena:miei', m); Foglio.chiudi(); ridisegna(); },
   mioCambia(b) { const d = tuttiMiei()[b.dataset.k]; if (d) apriEditor({ ...JSON.parse(JSON.stringify(d)), tipo: 'eroe', lato: 'voi', stMax: d.stMax ?? '', mio: b.dataset.k, prima: d.nome }); },
   bSpunta(b) { Bozza[b.dataset.k] = !Bozza[b.dataset.k]; b.setAttribute('aria-checked', Bozza[b.dataset.k]); },
-  skNuova() { const r = Righe.nuova(`Attacco ${Bozza.sk.length + 1}`); Bozza.sk.push(r); Bozza.aperte.add(r.id); rifaiEditor(); },
+  skNuova() { const n = `Attacco ${Bozza.sk.length + 1}`, r = Bozza.tipo === 'arma' ? mossaArma(n) : Righe.nuova(n); Bozza.sk.push(r); Bozza.aperte.add(r.id); rifaiEditor(); },
   skTogli(b) { Bozza.sk.splice(+b.dataset.i, 1); rifaiEditor(); },
   skDado(b) { Bozza.sk[+b.dataset.i].d.push(b.dataset.t); rifaiEditor(); },
   skVia(b) { const r = Bozza.sk[+b.dataset.i], j = +b.dataset.j + 1; r.d.splice(j - 1, 1); r.e = r.e.filter(z => z.d !== j).map(z => z.d > j ? { ...z, d: z.d - 1 } : z); chiudiEffetti(r); rifaiEditor(); },
